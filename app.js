@@ -27,43 +27,43 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Algal DHA',
       badge: 'Brain Development',
       desc: 'Plant-based Omega-3 from algae that gently nourishes focus, memory, and healthy brain development.',
-      iconBg: 'bg-[#DFDEEF]',
+      iconBg: 'bg-purple-50',
     },
     folic: {
       title: 'Folic Acid',
       badge: 'Health & Growth',
       desc: 'Supports healthy cell renewal, energy metabolism, and steady physical growth during active childhood years.',
-      iconBg: 'bg-[#E8F6E3]',
+      iconBg: 'bg-emerald-50',
     },
     prebiotics: {
       title: 'Prebiotics',
       badge: 'Gut Health',
       desc: 'Natural dietary fibers that feed friendly gut bacteria and support smooth daily nutrient absorption.',
-      iconBg: 'bg-[#EDE2B8]/70',
+      iconBg: 'bg-amber-50',
     },
     moringa: {
       title: 'Moringa',
       badge: 'Immunity',
       desc: 'Traditional Indian superfood leaf rich in plant antioxidants and natural iron to support daily immunity.',
-      iconBg: 'bg-[#E8F6E3]',
+      iconBg: 'bg-emerald-50',
     },
     probiotics: {
       title: 'Probiotics',
       badge: 'Digestive Health',
       desc: 'Kid-friendly active cultures that help keep delicate tummies balanced, comfortable, and happy every day.',
-      iconBg: 'bg-[#DFDEEF]',
+      iconBg: 'bg-pink-50',
     },
     vitamins: {
       title: 'Vitamins',
       badge: 'Overall Health',
       desc: 'Thoughtfully balanced A, B-complex, C, and D vitamins to bridge everyday nutrition gaps for picky eaters.',
-      iconBg: 'bg-[#FDF49B]/70',
+      iconBg: 'bg-orange-50',
     },
     minerals: {
       title: 'Minerals',
       badge: 'Strong Bones',
       desc: 'Bioavailable calcium, zinc, and magnesium to help build strong bones, teeth, and active muscles.',
-      iconBg: 'bg-[#E2F3F4]',
+      iconBg: 'bg-sky-50',
     },
   };
 
@@ -423,11 +423,11 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-pack-option]').forEach((btn) => {
       const id = btn.getAttribute('data-pack-option');
       if (id === selectedPack) {
-        btn.classList.add('border-[#342C80]', 'bg-[#DFDEEF]/45');
-        btn.classList.remove('border-[#D3D0DC]');
+        btn.classList.add('border-[#4C1F77]', 'bg-purple-50/60');
+        btn.classList.remove('border-slate-200');
       } else {
-        btn.classList.remove('border-[#342C80]', 'bg-[#DFDEEF]/45');
-        btn.classList.add('border-[#D3D0DC]');
+        btn.classList.remove('border-[#4C1F77]', 'bg-purple-50/60');
+        btn.classList.add('border-slate-200');
       }
     });
     if (shopQtyVal) shopQtyVal.textContent = String(shopQty);
@@ -498,16 +498,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (cart.length === 0) {
       cartItemsContainer.innerHTML = `
         <div class="text-center py-10 px-4">
-          <div class="w-14 h-14 rounded-full bg-[#DFDEEF] text-[#342C80] mx-auto flex items-center justify-center mb-3">
+          <div class="w-14 h-14 rounded-full bg-purple-50 text-[#4C1F77] mx-auto flex items-center justify-center mb-3">
             <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <circle cx="9" cy="20" r="1.4" />
               <circle cx="18" cy="20" r="1.4" />
               <path d="M2.5 3.5h2.6l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h9.3a1.5 1.5 0 0 0 1.4-1.1l1.5-6.8H6.2" />
             </svg>
           </div>
-          <p class="font-display text-base font-bold text-[#342C80]">Your cart is empty</p>
-          <p class="text-xs text-[#676477] font-semibold mt-1">Add a pack of add8 Superfood Drink Mix to get started.</p>
-          <button type="button" id="empty-shop-btn" class="mt-4 px-5 py-2.5 rounded-full bg-[#61BB46] hover:bg-[#FDF49B] text-[#342C80] font-display font-bold text-xs shadow-sm transition">
+          <p class="font-display text-base font-bold text-[#17154A]">Your cart is empty</p>
+          <p class="text-xs text-slate-500 font-semibold mt-1">Add a pack of add8 Superfood Drink Mix to get started.</p>
+          <button type="button" id="empty-shop-btn" class="mt-4 px-5 py-2.5 rounded-full bg-[#FD6101] text-white font-display font-semibold text-xs shadow-sm">
             Browse Packs
           </button>
         </div>
@@ -521,16 +521,16 @@ document.addEventListener('DOMContentLoaded', () => {
     cartItemsContainer.innerHTML = cart
       .map(
         (item) => `
-      <div class="bg-white border border-[#D3D0DC] rounded-2xl p-3 flex items-center gap-3">
-        <img src="${item.img || 'assets/hero-kids-product.jpg'}" alt="${item.name}" class="w-12 h-12 rounded-xl object-contain bg-[#FAF8F0] p-0.5 shrink-0 border border-[#D3D0DC] shadow-sm" />
+      <div class="bg-[#FFFDF9] border border-amber-100 rounded-2xl p-3 flex items-center gap-3">
+        <img src="${item.img || 'assets/hero-kids-product.jpg'}" alt="${item.name}" class="w-12 h-12 rounded-xl object-contain bg-white p-0.5 shrink-0 border border-slate-100 shadow-sm" />
         <div class="flex-1 min-w-0">
-          <h4 class="text-xs font-extrabold text-[#342C80] truncate">${item.name}</h4>
-          <p class="text-[11px] font-bold text-[#61BB46] mt-0.5">₹${item.price.toLocaleString('en-IN')} each</p>
+          <h4 class="text-xs font-extrabold text-[#17154A] truncate">${item.name}</h4>
+          <p class="text-[11px] font-bold text-[#0C571D] mt-0.5">₹${item.price.toLocaleString('en-IN')} each</p>
           <div class="flex items-center gap-2 mt-2">
-            <button type="button" data-cart-dec="${item.id}" aria-label="Decrease" class="w-6 h-6 rounded-full bg-[#FAF8F0] border border-[#D3D0DC] text-[#342C80] text-xs font-extrabold">-</button>
-            <span class="text-xs font-extrabold text-[#342C80]">${item.qty}</span>
-            <button type="button" data-cart-inc="${item.id}" aria-label="Increase" class="w-6 h-6 rounded-full bg-[#FAF8F0] border border-[#D3D0DC] text-[#342C80] text-xs font-extrabold">+</button>
-            <button type="button" data-cart-rem="${item.id}" class="ml-auto text-[11px] font-bold text-[#66322C] hover:underline">Remove</button>
+            <button type="button" data-cart-dec="${item.id}" aria-label="Decrease" class="w-6 h-6 rounded-full bg-white border border-slate-200 text-xs font-extrabold">-</button>
+            <span class="text-xs font-extrabold text-[#17154A]">${item.qty}</span>
+            <button type="button" data-cart-inc="${item.id}" aria-label="Increase" class="w-6 h-6 rounded-full bg-white border border-slate-200 text-xs font-extrabold">+</button>
+            <button type="button" data-cart-rem="${item.id}" class="ml-auto text-[11px] font-bold text-rose-500 hover:underline">Remove</button>
           </div>
         </div>
       </div>
@@ -613,13 +613,13 @@ document.addEventListener('DOMContentLoaded', () => {
       'Nutrition Facts (Per 1 Sachet — 15g)',
       `
         <p>Formulated to mix effortlessly into 150–200 ml of warm or cold milk.</p>
-        <div class="border border-[#D3D0DC] rounded-2xl overflow-hidden text-xs">
-          <div class="flex justify-between px-3 py-2 bg-[#DFDEEF]/60 font-extrabold text-[#342C80]"><span>Nutrient</span><span>Per Sachet</span></div>
-          <div class="flex justify-between px-3 py-2 border-t border-[#D3D0DC]/60"><span>Added Refined Sugar</span><span class="text-[#61BB46] font-extrabold">0 g</span></div>
-          <div class="flex justify-between px-3 py-2 border-t border-[#D3D0DC]/60"><span>Algal DHA (Omega-3)</span><span>40 mg</span></div>
-          <div class="flex justify-between px-3 py-2 border-t border-[#D3D0DC]/60"><span>Moringa &amp; Amla Blend</span><span>250 mg</span></div>
-          <div class="flex justify-between px-3 py-2 border-t border-[#D3D0DC]/60"><span>Prebiotic Fiber + Probiotics</span><span>1.5 g + 1B CFU</span></div>
-          <div class="flex justify-between px-3 py-2 border-t border-[#D3D0DC]/60"><span>Folic Acid, Vitamins &amp; Minerals</span><span>14 Key Micros</span></div>
+        <div class="border border-slate-200 rounded-2xl overflow-hidden text-xs">
+          <div class="flex justify-between px-3 py-2 bg-purple-50 font-extrabold text-[#4C1F77]"><span>Nutrient</span><span>Per Sachet</span></div>
+          <div class="flex justify-between px-3 py-2 border-t border-slate-100"><span>Added Refined Sugar</span><span class="text-[#0C571D] font-extrabold">0 g</span></div>
+          <div class="flex justify-between px-3 py-2 border-t border-slate-100"><span>Algal DHA (Omega-3)</span><span>40 mg</span></div>
+          <div class="flex justify-between px-3 py-2 border-t border-slate-100"><span>Moringa &amp; Amla Blend</span><span>250 mg</span></div>
+          <div class="flex justify-between px-3 py-2 border-t border-slate-100"><span>Prebiotic Fiber + Probiotics</span><span>1.5 g + 1B CFU</span></div>
+          <div class="flex justify-between px-3 py-2 border-t border-slate-100"><span>Folic Acid, Vitamins &amp; Minerals</span><span>14 Key Micros</span></div>
         </div>
       `
     );
@@ -631,7 +631,7 @@ document.addEventListener('DOMContentLoaded', () => {
       `
         <p>As a healthcare professional trained in clinical nutrition, Dr. Monisha noticed how many popular kids' drink mixes rely heavily on refined sugar, maltodextrin, and artificial flavors.</p>
         <p>She founded <strong>ADD8 Nutraceuticals</strong> to bridge real clinical nutrition with flavours kids genuinely love — pairing Indian superfoods like moringa and amla with algal DHA, prebiotics, probiotics, and essential vitamins &amp; minerals.</p>
-        <div class="bg-[#FDF49B]/55 border border-[#EDE2B8] rounded-2xl p-3 text-[#342C80]">
+        <div class="bg-[#FFF9DC] border border-amber-200 rounded-2xl p-3 text-[#17154A]">
           <strong>Clean-Label Promise:</strong> Zero refined sugar, zero artificial preservatives, and thoughtfully calibrated for growing bodies aged 3–12 years.
         </div>
       `
@@ -746,10 +746,10 @@ document.addEventListener('DOMContentLoaded', () => {
     navLinks.forEach((link) => {
       const targetId = link.getAttribute('href')?.replace('#', '');
       const isActive = targetId === activeId;
-      link.classList.toggle('bg-[#342C80]', isActive);
-      link.classList.toggle('text-[#FAF8F0]', isActive);
+      link.classList.toggle('bg-[#4C1F77]', isActive);
+      link.classList.toggle('text-white', isActive);
       link.classList.toggle('shadow-sm', isActive);
-      link.classList.toggle('text-[#342C80]', !isActive);
+      link.classList.toggle('text-[#17154A]', !isActive);
     });
   }
 
@@ -1131,8 +1131,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 class="w-full h-[185px] sm:h-[195px] object-contain transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-1" />
             </div>
 
-            <h3 class="mt-3 font-display text-[17px] sm:text-[18px] lg:text-[20px] font-bold text-[#342C80] leading-snug">${p.name}</h3>
-            <p class="mt-0.5 text-[12.5px] sm:text-[13.5px] lg:text-[16px] font-bold text-[#676477]">${p.subtitle}</p>
+            <h3 class="mt-3 font-display text-[17px] sm:text-[18px] lg:text-[20px] font-bold text-[#17154A] leading-snug">${p.name}</h3>
+            <p class="mt-0.5 text-[12.5px] sm:text-[13.5px] lg:text-[16px] font-bold text-slate-600">${p.subtitle}</p>
 
             <div class="product-audience-pill mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11.5px] sm:text-[12.5px] lg:text-[14.5px] font-extrabold">
               ${getAudienceAvatarSvg(p.avatar)}
@@ -1140,14 +1140,14 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
 
             <div class="mt-3 font-ui flex flex-wrap items-center gap-2">
-              <span class="text-[20px] lg:text-[22px] font-extrabold text-[#342C80]">₹${Number(p.price).toLocaleString('en-IN')}</span>
-              <span class="text-[13px] lg:text-[14.5px] font-bold text-[#676477]/70 line-through">₹${Number(p.mrp).toLocaleString('en-IN')}</span>
-              <span class="px-2 py-0.5 rounded-full bg-[#E8F6E3] border border-[#61BB46]/40 text-[11.5px] lg:text-[12.5px] font-extrabold text-[#342C80]">${p.discount}</span>
+              <span class="text-[20px] lg:text-[22px] font-extrabold text-[#17154A]">₹${Number(p.price).toLocaleString('en-IN')}</span>
+              <span class="text-[13px] lg:text-[14.5px] font-bold text-slate-400 line-through">₹${Number(p.mrp).toLocaleString('en-IN')}</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#DCFCE7] border border-emerald-200/80 text-[11.5px] lg:text-[12.5px] font-extrabold text-[#0C571D]">${p.discount}</span>
             </div>
           </div>
 
           <button type="button" data-add-product="${p.id}"
-            class="product-add-btn btn-sheen mt-4 w-full py-2.5 rounded-full font-display font-bold text-[13.5px] lg:text-[15.5px] flex items-center justify-center gap-2 active:scale-[0.98]">
+            class="product-add-btn btn-sheen mt-4 w-full py-2.5 rounded-full font-display font-semibold text-[13.5px] lg:text-[15.5px] flex items-center justify-center gap-2 active:scale-[0.98]">
             ${cartIconMarkup}
             <span>Add to Cart</span>
           </button>
