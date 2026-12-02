@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <radialGradient id="sh5" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#17154A" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#17154A" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="purpleTub5" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#351158" />
+      <stop offset="25%" stop-color="#6B2FA8" />
+      <stop offset="74%" stop-color="#4C1F77" />
+      <stop offset="100%" stop-color="#2E0E4D" />
+    </linearGradient>
+    <linearGradient id="whiteCap5" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DCE1EC" />
+      <stop offset="25%" stop-color="#FFFFFF" />
+      <stop offset="76%" stop-color="#F8FAFC" />
+      <stop offset="100%" stop-color="#CBD5E1" />
+    </linearGradient>
+    <clipPath id="tubClip5">
+      <rect x="64" y="56" width="112" height="152" rx="15" />
+    </clipPath>
+  </defs>
+
+  <ellipse cx="120" cy="214" rx="58" ry="9" fill="url(#sh5)" />
+
+  <g clip-path="url(#tubClip5)">
+    <rect x="64" y="56" width="112" height="152" fill="url(#purpleTub5)" />
+    <rect x="64" y="56" width="112" height="22" fill="#FFFFFF" opacity="0.12" />
+
+    <!-- Veg Dot -->
+    <rect x="157" y="64" width="9" height="9" rx="1.5" fill="#FFFFFF" stroke="#138808" stroke-width="1.2" />
+    <circle cx="161.5" cy="68.5" r="2.4" fill="#138808" />
+
+    <!-- Brand -->
+    <text x="116" y="92" text-anchor="middle" font-family="Fredoka, Arial, sans-serif" font-weight="700" font-size="26" letter-spacing="-0.8">
+      <tspan fill="#FFFFFF">add</tspan><tspan fill="#FEDF02">8</tspan>
+    </text>
+    <circle cx="132" cy="70" r="1.9" fill="#FD6101" />
+    <circle cx="138" cy="68.5" r="2.1" fill="#FEDF02" />
+    <circle cx="144" cy="70" r="1.9" fill="#FD6101" />
+
+    <!-- Sunny Yellow Pill Band -->
+    <rect x="75" y="102" width="90" height="18" rx="9" fill="#FEDF02" />
+    <text x="120" y="113.8" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="7.6" letter-spacing="0.3" fill="#17154A">GROWTH PROTEIN</text>
+
+    <!-- Wholesome Milk Glass & Growth Bars -->
+    <rect x="82" y="132" width="76" height="60" rx="12" fill="#FFFFFF" opacity="0.96" />
+    <path d="M97 148h20l-2.5 30h-15L97 148Z" fill="#E0F2FE" stroke="#4C1F77" stroke-width="1.6" stroke-linejoin="round" />
+    <path d="M98 158h18l-1.5 19h-15L98 158Z" fill="#FFFFFF" />
+    <rect x="126" y="166" width="6" height="12" rx="1.5" fill="#84CC16" />
+    <rect x="135" y="158" width="6" height="20" rx="1.5" fill="#22C55E" />
+    <rect x="144" y="149" width="6" height="29" rx="1.5" fill="#FD6101" />
+
+    <rect x="70" y="56" width="12" height="152" fill="#FFFFFF" opacity="0.18" />
+  </g>
+
+  <!-- White Lid -->
+  <rect x="61" y="30" width="118" height="30" rx="8" fill="url(#whiteCap5)" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="67" y="34" width="106" height="4.5" rx="2.2" fill="#FFFFFF" />
+</svg>

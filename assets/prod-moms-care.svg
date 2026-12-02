@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 230" fill="none">
+  <defs>
+    <radialGradient id="ps8" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#17154A" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#17154A" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="plum8" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#531025" />
+      <stop offset="26%" stop-color="#8F2647" />
+      <stop offset="74%" stop-color="#7A1E3A" />
+      <stop offset="100%" stop-color="#480D1F" />
+    </linearGradient>
+    <linearGradient id="plumLid8" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#470D1F" />
+      <stop offset="28%" stop-color="#7F203E" />
+      <stop offset="76%" stop-color="#66162F" />
+      <stop offset="100%" stop-color="#3B0A19" />
+    </linearGradient>
+    <clipPath id="pc8">
+      <rect x="106" y="48" width="110" height="150" rx="16" />
+    </clipPath>
+  </defs>
+
+  <ellipse cx="160" cy="203" rx="108" ry="11" fill="url(#ps8)" />
+
+  <!-- Moms Care Canister (Center) -->
+  <g clip-path="url(#pc8)">
+    <rect x="106" y="48" width="110" height="150" fill="url(#plum8)" />
+    <rect x="106" y="78" width="110" height="94" fill="#FFF7F9" />
+    <rect x="106" y="78" width="110" height="4" fill="#F9A8D4" />
+    <rect x="197" y="57" width="9" height="9" rx="1.4" fill="#FFFFFF" stroke="#138808" stroke-width="1.2" />
+    <circle cx="201.5" cy="61.5" r="2.4" fill="#138808" />
+
+    <text x="157" y="105" text-anchor="middle" font-family="Fredoka, Arial, sans-serif" font-weight="700" font-size="25" letter-spacing="-0.8">
+      <tspan fill="#7A1E3A">add</tspan><tspan fill="#FD6101">8</tspan>
+    </text>
+    <circle cx="173" cy="84" r="1.8" fill="#FD6101" />
+    <circle cx="179" cy="82.5" r="2" fill="#FD6101" />
+    <circle cx="185" cy="84" r="1.8" fill="#FD6101" />
+
+    <text x="161" y="121" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="9.8" letter-spacing="0.5" fill="#7A1E3A">MOMS CARE</text>
+
+    <path d="M161 162s-12-7.5-15-15.5c-2-5.4 1.8-11 7.2-11 3.4 0 6 1.8 7.8 4.4 1.8-2.6 4.4-4.4 7.8-4.4 5.4 0 9.2 5.6 7.2 11-3 8-15 15.5-15 15.5Z" fill="#F43F5E" opacity="0.9" />
+    <path d="M149 150c4-4 10-5 14-2" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.8" />
+    <text x="161" y="188" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="7.2" fill="#FFE4E6">IRON • FOLATE • HERBS</text>
+    <rect x="112" y="48" width="11" height="150" fill="#FFFFFF" opacity="0.18" />
+  </g>
+  <rect x="104" y="23" width="114" height="29" rx="9" fill="url(#plumLid8)" />
+  <rect x="110" y="27" width="102" height="4" rx="2" fill="#FFFFFF" opacity="0.2" />
+
+  <!-- Warm Saffron-Vanilla Milk Glass (Left) -->
+  <g>
+    <path d="M42 112h44l-4 84c-.4 4-3.5 7-7.5 7h-21c-4 0-7.1-3-7.5-7l-4-84Z" fill="#FFFFFF" fill-opacity="0.72" stroke="#CBD5E1" stroke-width="1.3" />
+    <path d="M44 124h40l-3 70c-.3 3-2.8 5-6 5h-22c-3.2 0-5.7-2-6-5l-3-70Z" fill="#FDE68A" />
+    <ellipse cx="64" cy="124" rx="20" ry="4" fill="#FEF3C7" />
+    <path d="M58 123c4-1 8 0 11 2" stroke="#DC2626" stroke-width="1.5" stroke-linecap="round" />
+    <rect x="47" y="118" width="5.5" height="76" rx="2.7" fill="#FFFFFF" opacity="0.45" />
+  </g>
+
+  <!-- Botanical Leaves & Almonds (Right) -->
+  <g>
+    <path d="M234 188c6-12 19-16 29-12-3 11-14 18-29 12Z" fill="#4BA82D" stroke="#2D7018" stroke-width="1" />
+    <ellipse cx="246" cy="194" rx="12" ry="7.5" transform="rotate(-18 246 194)" fill="#B47232" stroke="#784212" stroke-width="1" />
+    <ellipse cx="268" cy="196" rx="11" ry="7" transform="rotate(14 268 196)" fill="#9C5D22" stroke="#6B3A0E" stroke-width="1" />
+  </g>
+</svg>

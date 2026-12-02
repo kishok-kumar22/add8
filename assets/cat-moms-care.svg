@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <radialGradient id="sh6" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#17154A" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#17154A" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="plumBody6" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#531025" />
+      <stop offset="26%" stop-color="#8F2647" />
+      <stop offset="74%" stop-color="#7A1E3A" />
+      <stop offset="100%" stop-color="#480D1F" />
+    </linearGradient>
+    <linearGradient id="plumLid6" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#470D1F" />
+      <stop offset="28%" stop-color="#7F203E" />
+      <stop offset="76%" stop-color="#66162F" />
+      <stop offset="100%" stop-color="#3B0A19" />
+    </linearGradient>
+    <clipPath id="tubClip6">
+      <rect x="66" y="58" width="108" height="150" rx="16" />
+    </clipPath>
+  </defs>
+
+  <ellipse cx="120" cy="214" rx="56" ry="9" fill="url(#sh6)" />
+
+  <g clip-path="url(#tubClip6)">
+    <rect x="66" y="58" width="108" height="150" fill="url(#plumBody6)" />
+    <!-- Cream-Blush Center Label -->
+    <rect x="66" y="88" width="108" height="94" fill="#FFF7F9" />
+    <rect x="66" y="88" width="108" height="4" fill="#F9A8D4" />
+
+    <!-- Veg Dot -->
+    <rect x="157" y="67" width="9" height="9" rx="1.5" fill="#FFFFFF" stroke="#138808" stroke-width="1.2" />
+    <circle cx="161.5" cy="71.5" r="2.4" fill="#138808" />
+
+    <!-- Brand -->
+    <text x="116" y="115" text-anchor="middle" font-family="Fredoka, Arial, sans-serif" font-weight="700" font-size="25" letter-spacing="-0.8">
+      <tspan fill="#7A1E3A">add</tspan><tspan fill="#FD6101">8</tspan>
+    </text>
+    <circle cx="132" cy="94" r="1.9" fill="#FD6101" />
+    <circle cx="138" cy="92.5" r="2.1" fill="#FD6101" />
+    <circle cx="144" cy="94" r="1.9" fill="#FD6101" />
+
+    <text x="120" y="131" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="10" letter-spacing="0.5" fill="#7A1E3A">MOMS CARE</text>
+
+    <!-- Botanical Leaf + Heart Emblem -->
+    <path d="M120 172s-12-7.5-15-15.5c-2-5.4 1.8-11 7.2-11 3.4 0 6 1.8 7.8 4.4 1.8-2.6 4.4-4.4 7.8-4.4 5.4 0 9.2 5.6 7.2 11-3 8-15 15.5-15 15.5Z" fill="#F43F5E" opacity="0.9" />
+    <path d="M108 160c4-4 10-5 14-2" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.8" />
+
+    <text x="120" y="198" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="7.5" fill="#FFE4E6">IRON • FOLATE • HERBS</text>
+    <rect x="72" y="58" width="11" height="150" fill="#FFFFFF" opacity="0.18" />
+  </g>
+
+  <!-- Matching Matte Lid -->
+  <rect x="64" y="32" width="112" height="30" rx="9" fill="url(#plumLid6)" />
+  <rect x="70" y="36" width="100" height="4.5" rx="2.2" fill="#FFFFFF" opacity="0.2" />
+</svg>

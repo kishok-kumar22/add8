@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <radialGradient id="sh4" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#17154A" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#17154A" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="tubWhite4" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E4E9F2" />
+      <stop offset="22%" stop-color="#FFFFFF" />
+      <stop offset="76%" stop-color="#FAFBFE" />
+      <stop offset="100%" stop-color="#D6DEEC" />
+    </linearGradient>
+    <linearGradient id="navyCap4" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F0E35" />
+      <stop offset="28%" stop-color="#272473" />
+      <stop offset="74%" stop-color="#17154A" />
+      <stop offset="100%" stop-color="#0B0A29" />
+    </linearGradient>
+    <clipPath id="tubClip4">
+      <rect x="66" y="54" width="108" height="154" rx="14" />
+    </clipPath>
+  </defs>
+
+  <ellipse cx="120" cy="214" rx="56" ry="9" fill="url(#sh4)" />
+
+  <g clip-path="url(#tubClip4)">
+    <rect x="66" y="54" width="108" height="154" fill="url(#tubWhite4)" />
+    <!-- Dynamic Sports Stripes -->
+    <path d="M66 132L174 98v24L66 156v-24Z" fill="#FD6101" />
+    <path d="M66 156L174 122v18L66 174v-18Z" fill="#1D6FE8" />
+
+    <!-- Veg Dot -->
+    <rect x="157" y="64" width="9" height="9" rx="1.5" fill="#FFFFFF" stroke="#138808" stroke-width="1.2" />
+    <circle cx="161.5" cy="68.5" r="2.4" fill="#138808" />
+
+    <!-- Brand -->
+    <text x="116" y="88" text-anchor="middle" font-family="Fredoka, Arial, sans-serif" font-weight="700" font-size="25" letter-spacing="-0.8">
+      <tspan fill="#17154A">add</tspan><tspan fill="#FD6101">8</tspan>
+    </text>
+    <circle cx="132" cy="67" r="1.9" fill="#FD6101" />
+    <circle cx="138" cy="65.5" r="2.1" fill="#FD6101" />
+    <circle cx="144" cy="67" r="1.9" fill="#FD6101" />
+
+    <text x="120" y="102" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="9.5" letter-spacing="0.4" fill="#17154A">ACTIVE KIDS</text>
+
+    <!-- Energy Lightning & Star -->
+    <circle cx="150" cy="177" r="13" fill="#FFF7ED" stroke="#FD6101" stroke-width="1.4" />
+    <path d="M151.5 168l-6 9.5h4.5l-.8 7.5 6-9.5h-4.5l.8-7.5Z" fill="#FEDF02" stroke="#FD6101" stroke-width="1" stroke-linejoin="round" />
+
+    <text x="103" y="177" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="7.2" fill="#17154A">STAMINA</text>
+    <text x="103" y="187" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="6.4" fill="#1D6FE8">+ ELECTROLYTES</text>
+
+    <rect x="71" y="54" width="12" height="154" fill="#FFFFFF" opacity="0.4" />
+  </g>
+
+  <rect x="66" y="54" width="108" height="154" rx="14" stroke="#CBD5E1" stroke-width="1.2" />
+
+  <!-- Navy Cap -->
+  <rect x="63" y="28" width="114" height="30" rx="8" fill="url(#navyCap4)" />
+  <rect x="68" y="32" width="104" height="4.5" rx="2.2" fill="#FFFFFF" opacity="0.22" />
+</svg>
