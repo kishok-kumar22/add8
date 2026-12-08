@@ -1,7 +1,8 @@
 // --- Feature Flags ---
-// Flip `categories` to `true` when product categories are ready to launch.
+// Flip `categories` or `placeOrder` to `true` when ready to enable them.
 const ADD8_FEATURES = {
   categories: false,
+  placeOrder: false,
   ...(window.ADD8_FEATURES || {}),
 };
 window.ADD8_FEATURES = ADD8_FEATURES;
@@ -67,9 +68,74 @@ document.addEventListener('DOMContentLoaded', () => {
     },
   };
 
+  const fallbackProducts = [
+    { id: 'add8-superfood-choco-30', name: 'Superfood Drink Mix', subtitle: 'Double Chocolate • 450 g (30 Sachets)', audience: 'Kids • 4–12 Yrs', avatar: 'boy', price: 1299, mrp: 1499, discount: '13% off', category: 'superfood-mix', group: 'drinks', image: 'assets/prod-superfood-choco.svg' },
+    { id: 'add8-junior-trial-15', name: 'Junior Superfood Starter', subtitle: 'Rich Chocolate • 225 g (15 Sachets)', audience: 'Junior • 2–6 Yrs', avatar: 'toddler', price: 749, mrp: 849, discount: '12% off', category: 'junior-packs', group: 'drinks', image: 'assets/prod-junior-starter.svg' },
+    { id: 'add8-growth-protein', name: 'Growth+ Supermilk Mix', subtitle: 'Belgian Cocoa • 400 g', audience: 'Kids • 7–14 Yrs', avatar: 'girl', price: 899, mrp: 999, discount: '10% off', category: 'growth-protein', group: 'growth', image: 'assets/prod-growth-protein.svg' },
+    { id: 'add8-kids-gummies', name: 'Daily Immunity Gummies', subtitle: 'Mixed Berry • 60 Gummies', audience: 'Kids • 3–12 Yrs', avatar: 'girl', price: 549, mrp: 649, discount: '15% off', category: 'kids-gummies', group: 'snacks', image: 'assets/prod-kids-gummies.svg' },
+    { id: 'add8-choco-spread', name: 'Superfood Choco Spread', subtitle: 'Hazelnut Cocoa • 300 g', audience: 'Family • 2+ Yrs', avatar: 'boy', price: 449, mrp: 525, discount: '14% off', category: 'choco-spread', group: 'snacks', image: 'assets/prod-choco-spread.svg' },
+    { id: 'add8-active-kids', name: 'Active Kids Energy Mix', subtitle: 'Choco Malt • 400 g', audience: 'Active • 8–14 Yrs', avatar: 'boy', price: 849, mrp: 949, discount: '11% off', category: 'active-kids', group: 'growth', image: 'assets/prod-active-kids.svg' },
+    { id: 'add8-hydration', name: 'Sparkling Hydration Mix', subtitle: 'Tangy Orange • 10 Sachets', audience: 'Playtime • 4–14 Yrs', avatar: 'girl', price: 399, mrp: 460, discount: '13% off', category: 'hydration', group: 'wellness', image: 'assets/prod-hydration.svg' },
+    { id: 'add8-moms-care', name: 'Moms Daily Care Mix', subtitle: 'Saffron Vanilla • 400 g', audience: 'Moms • Daily Care', avatar: 'mom', price: 949, mrp: 1099, discount: '14% off', category: 'moms-care', group: 'wellness', image: 'assets/prod-moms-care.svg' },
+  ];
+
+  let catalogProducts = [...fallbackProducts];
+
   const packs = {
-    15: { id: '15', name: 'add8 15-Day Pack (15 Sachets)', price: 749 },
-    30: { id: '30', name: 'add8 30-Day Pack (30 Sachets)', price: 1299 },
+    15: {
+      id: 'add8-junior-trial-15',
+      packKey: '15',
+      name: 'Junior Superfood Starter',
+      subtitle: 'Rich Chocolate • 225 g (15 Sachets)',
+      price: 749,
+      mrp: 849,
+      img: 'assets/prod-junior-starter.svg',
+    },
+    30: {
+      id: 'add8-superfood-choco-30',
+      packKey: '30',
+      name: 'Superfood Drink Mix',
+      subtitle: 'Double Chocolate • 450 g (30 Sachets)',
+      price: 1299,
+      mrp: 1499,
+      img: 'assets/prod-superfood-choco.svg',
+    },
+  };
+
+  const FREE_SHIPPING_THRESHOLD = 999;
+  const BUNDLE_DISCOUNT_THRESHOLD = 1799;
+  const BUNDLE_DISCOUNT_RATE = 0.05;
+  const STANDARD_SHIPPING_FEE = 49;
+  const EXPRESS_SHIPPING_FEE = 79;
+  const COD_HANDLING_FEE = 29;
+
+  const COUPONS = {
+    ADD8FIRST: {
+      code: 'ADD8FIRST',
+      type: 'percent',
+      value: 10,
+      maxDiscount: 250,
+      minOrder: 699,
+      label: 'First Order Offer',
+      desc: '10% off orders ₹699+ (up to ₹250)',
+    },
+    SUPER150: {
+      code: 'SUPER150',
+      type: 'flat',
+      value: 150,
+      minOrder: 1199,
+      label: 'Superfood Saver',
+      desc: 'Flat ₹150 off orders ₹1,199+',
+    },
+    GROW20: {
+      code: 'GROW20',
+      type: 'percent',
+      value: 20,
+      maxDiscount: 500,
+      minOrder: 1999,
+      label: 'Family Pack Deal',
+      desc: '20% off orders ₹1,999+ (up to ₹500)',
+    },
   };
 
   // --- State ---
@@ -77,6 +143,10 @@ document.addEventListener('DOMContentLoaded', () => {
   let selectedPack = '30';
   let shopQty = 1;
   let toastTimer = null;
+  let appliedCouponCode = null;
+  let deliveryMethod = 'standard';
+  let paymentMethod = 'upi';
+  let couponFeedback = { text: '', isError: false };
 
   // --- Elements ---
   const navPillBar = document.getElementById('nav-pill-bar');
@@ -87,6 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const storyModal = document.getElementById('story-modal');
   const modalTitle = document.getElementById('modal-title');
   const modalBody = document.getElementById('modal-body');
+  const checkoutModal = document.getElementById('checkout-modal');
 
   const desktopShopWrapper = document.getElementById('desktop-shop-wrapper');
   const desktopShopBtn = document.getElementById('desktop-shop-btn');
@@ -98,9 +169,34 @@ document.addEventListener('DOMContentLoaded', () => {
   const searchInput = document.getElementById('search-input');
 
   const cartBadge = document.getElementById('cart-badge');
+  const cartCountPill = document.getElementById('cart-count-pill');
   const cartItemsContainer = document.getElementById('cart-items-container');
   const cartSubtotalEl = document.getElementById('cart-subtotal');
   const shippingNote = document.getElementById('shipping-note');
+  const cartProgressFill = document.getElementById('cart-progress-fill');
+  const cartMilestoneShip = document.getElementById('cart-milestone-ship');
+  const cartMilestoneBundle = document.getElementById('cart-milestone-bundle');
+  const cartUpsellTrack = document.getElementById('cart-upsell-track');
+  const cartUpsellSection = document.getElementById('cart-upsell-section');
+  const cartAppliedCouponBanner = document.getElementById('cart-applied-coupon-banner');
+  const cartAppliedCodeEl = document.getElementById('cart-applied-code');
+  const cartAppliedSavingsText = document.getElementById('cart-applied-savings-text');
+  const cartRemoveCouponBtn = document.getElementById('cart-remove-coupon-btn');
+  const cartCouponInput = document.getElementById('cart-coupon-input');
+  const cartCouponApplyBtn = document.getElementById('cart-coupon-apply-btn');
+  const cartCouponFeedback = document.getElementById('cart-coupon-feedback');
+  const cartCouponList = document.getElementById('cart-coupon-list');
+  const cartMrpEl = document.getElementById('cart-mrp');
+  const cartProductDiscountEl = document.getElementById('cart-product-discount');
+  const cartBundleRow = document.getElementById('cart-bundle-row');
+  const cartBundleDiscountEl = document.getElementById('cart-bundle-discount');
+  const cartCouponRow = document.getElementById('cart-coupon-row');
+  const cartSummaryCouponCode = document.getElementById('cart-summary-coupon-code');
+  const cartCouponDiscountEl = document.getElementById('cart-coupon-discount');
+  const cartDeliveryFeeEl = document.getElementById('cart-delivery-fee');
+  const cartSavingsPill = document.getElementById('cart-savings-pill');
+  const cartFooterSummary = document.getElementById('cart-footer-summary');
+  const checkoutBtn = document.getElementById('checkout-btn');
 
   const shopQtyVal = document.getElementById('shop-qty-val');
   const addToCartBtn = document.getElementById('add-to-cart-btn');
@@ -154,6 +250,8 @@ document.addEventListener('DOMContentLoaded', () => {
     cartDrawer.setAttribute('aria-hidden', 'true');
     storyModal.classList.remove('is-open');
     storyModal.setAttribute('aria-hidden', 'true');
+    checkoutModal?.classList.remove('is-open');
+    checkoutModal?.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
 
@@ -470,116 +568,463 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // --- Cart State & Rendering ---
-  function renderCart() {
+  // --- Cart Pricing, Discounts, Coupons, Upsells & Checkout ---
+  function formatInr(amount) {
+    return `₹${Math.max(0, Math.round(amount)).toLocaleString('en-IN')}`;
+  }
+
+  function calculateCartTotals() {
     const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+    const totalMrp = cart.reduce((sum, item) => sum + (item.mrp || item.price) * item.qty, 0);
     const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    const productDiscount = Math.max(0, totalMrp - subtotal);
 
-    if (cartBadge) {
-      cartBadge.textContent = String(totalItems);
-    }
+    const bundleDiscount =
+      subtotal >= BUNDLE_DISCOUNT_THRESHOLD ? Math.round(subtotal * BUNDLE_DISCOUNT_RATE) : 0;
 
-    if (cartSubtotalEl) {
-      cartSubtotalEl.textContent = `₹${subtotal.toLocaleString('en-IN')}`;
-    }
-
-    if (shippingNote) {
-      if (subtotal === 0) {
-        shippingNote.textContent = 'Add ₹999+ for FREE priority delivery across India!';
-      } else if (subtotal >= 999) {
-        shippingNote.textContent = 'Yay! Your order qualifies for FREE priority delivery!';
-      } else {
-        shippingNote.textContent = `Add ₹${(999 - subtotal).toLocaleString('en-IN')} more for FREE priority delivery.`;
+    let couponObj = appliedCouponCode ? COUPONS[appliedCouponCode] || null : null;
+    if (couponObj && subtotal < couponObj.minOrder) {
+      if (subtotal > 0) {
+        couponFeedback = {
+          text: `${couponObj.code} removed — requires min order ${formatInr(couponObj.minOrder)}.`,
+          isError: true,
+        };
       }
+      appliedCouponCode = null;
+      couponObj = null;
     }
 
-    if (!cartItemsContainer) return;
+    let couponDiscount = 0;
+    if (couponObj && subtotal > 0) {
+      const discountableBase = Math.max(0, subtotal - bundleDiscount);
+      if (couponObj.type === 'percent') {
+        const raw = Math.round((discountableBase * couponObj.value) / 100);
+        couponDiscount = couponObj.maxDiscount ? Math.min(raw, couponObj.maxDiscount) : raw;
+      } else {
+        couponDiscount = couponObj.value;
+      }
+      couponDiscount = Math.min(couponDiscount, discountableBase);
+    }
 
-    if (cart.length === 0) {
-      cartItemsContainer.innerHTML = `
-        <div class="text-center py-10 px-4">
-          <div class="w-14 h-14 rounded-full bg-[#DFDEEF] text-[#342C80] mx-auto flex items-center justify-center mb-3">
-            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <circle cx="9" cy="20" r="1.4" />
-              <circle cx="18" cy="20" r="1.4" />
-              <path d="M2.5 3.5h2.6l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h9.3a1.5 1.5 0 0 0 1.4-1.1l1.5-6.8H6.2" />
-            </svg>
-          </div>
-          <p class="font-display text-base font-bold text-[#342C80]">Your cart is empty</p>
-          <p class="text-xs text-[#676477] font-semibold mt-1">Add a pack of add8 Superfood Drink Mix to get started.</p>
-          <button type="button" id="empty-shop-btn" class="mt-4 px-5 py-2.5 rounded-full bg-[#61BB46] hover:bg-[#FDF49B] text-[#342C80] font-display font-bold text-xs shadow-sm transition">
-            Browse Packs
-          </button>
-        </div>
-      `;
-      document.getElementById('empty-shop-btn')?.addEventListener('click', () => {
-        openOverlay(shopSheet);
+    const netMerchandise = Math.max(0, subtotal - bundleDiscount - couponDiscount);
+    const shippingFee =
+      totalItems === 0
+        ? 0
+        : deliveryMethod === 'express'
+          ? EXPRESS_SHIPPING_FEE
+          : subtotal >= FREE_SHIPPING_THRESHOLD
+            ? 0
+            : STANDARD_SHIPPING_FEE;
+    const codFee = totalItems > 0 && paymentMethod === 'cod' ? COD_HANDLING_FEE : 0;
+    const grandTotal = netMerchandise + shippingFee + codFee;
+    const totalSavings = productDiscount + bundleDiscount + couponDiscount;
+
+    return {
+      totalItems,
+      totalMrp,
+      subtotal,
+      productDiscount,
+      bundleDiscount,
+      couponDiscount,
+      couponObj,
+      shippingFee,
+      codFee,
+      totalSavings,
+      grandTotal,
+      freeShipRemaining: Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal),
+      bundleRemaining: Math.max(0, BUNDLE_DISCOUNT_THRESHOLD - subtotal),
+    };
+  }
+
+  function addCatalogProductToCart(productOrPack, qty = 1, { openCart = false, toastMsg = '' } = {}) {
+    const product =
+      typeof productOrPack === 'string'
+        ? catalogProducts.find((item) => item.id === productOrPack)
+        : productOrPack;
+    if (!product) return;
+
+    const existing = cart.find((item) => item.id === product.id);
+    if (existing) {
+      existing.qty = Math.min(20, existing.qty + qty);
+    } else {
+      cart.push({
+        id: product.id,
+        name: product.name,
+        subtitle: product.subtitle || '',
+        price: Number(product.price),
+        mrp: Number(product.mrp || product.price),
+        qty,
+        img: product.image || product.img || 'assets/hero-kids-product.jpg',
       });
+    }
+
+    couponFeedback = { text: '', isError: false };
+    renderCart();
+    bumpCartBadge();
+    if (openCart) {
+      openOverlay(cartDrawer);
+    }
+    showToast(toastMsg || `Added add8 ${product.name} to cart!`);
+  }
+
+  function applyCouponCode(rawCode) {
+    const code = String(rawCode || '').trim().toUpperCase();
+    if (!code) {
+      couponFeedback = { text: 'Enter a promo code to apply.', isError: true };
+      renderCart();
       return;
     }
 
-    cartItemsContainer.innerHTML = cart
-      .map(
-        (item) => `
-      <div class="bg-white border border-[#D3D0DC] rounded-2xl p-3 flex items-center gap-3">
-        <img src="${item.img || 'assets/hero-kids-product.jpg'}" alt="${item.name}" class="w-12 h-12 rounded-xl object-contain bg-[#FAF8F0] p-0.5 shrink-0 border border-[#D3D0DC] shadow-sm" />
-        <div class="flex-1 min-w-0">
-          <h4 class="text-xs font-extrabold text-[#342C80] truncate">${item.name}</h4>
-          <p class="text-[11px] font-bold text-[#61BB46] mt-0.5">₹${item.price.toLocaleString('en-IN')} each</p>
-          <div class="flex items-center gap-2 mt-2">
-            <button type="button" data-cart-dec="${item.id}" aria-label="Decrease" class="w-6 h-6 rounded-full bg-[#FAF8F0] border border-[#D3D0DC] text-[#342C80] text-xs font-extrabold">-</button>
-            <span class="text-xs font-extrabold text-[#342C80]">${item.qty}</span>
-            <button type="button" data-cart-inc="${item.id}" aria-label="Increase" class="w-6 h-6 rounded-full bg-[#FAF8F0] border border-[#D3D0DC] text-[#342C80] text-xs font-extrabold">+</button>
-            <button type="button" data-cart-rem="${item.id}" class="ml-auto text-[11px] font-bold text-[#66322C] hover:underline">Remove</button>
+    const coupon = COUPONS[code];
+    if (!coupon) {
+      couponFeedback = { text: `Code "${code}" is not valid. Try ADD8FIRST, SUPER150, or GROW20.`, isError: true };
+      renderCart();
+      return;
+    }
+
+    const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    if (subtotal === 0) {
+      couponFeedback = { text: 'Add at least 1 product before applying a coupon.', isError: true };
+      renderCart();
+      return;
+    }
+
+    if (subtotal < coupon.minOrder) {
+      couponFeedback = {
+        text: `Add ${formatInr(coupon.minOrder - subtotal)} more to unlock ${coupon.code}.`,
+        isError: true,
+      };
+      renderCart();
+      return;
+    }
+
+    appliedCouponCode = coupon.code;
+    const totals = calculateCartTotals();
+    couponFeedback = {
+      text: `${coupon.code} applied! Saved ${formatInr(totals.couponDiscount)}.`,
+      isError: false,
+    };
+    if (cartCouponInput) cartCouponInput.value = '';
+    const coInput = document.getElementById('checkout-coupon-input');
+    if (coInput) coInput.value = '';
+    renderCart();
+    showToast(`${coupon.code} applied — saved ${formatInr(totals.couponDiscount)}!`);
+  }
+
+  function removeCoupon() {
+    if (!appliedCouponCode) return;
+    const prev = appliedCouponCode;
+    appliedCouponCode = null;
+    couponFeedback = { text: `Removed coupon ${prev}.`, isError: false };
+    renderCart();
+    showToast(`Coupon ${prev} removed.`);
+  }
+
+  function getUpsellProducts() {
+    const inCartIds = new Set(cart.map((item) => item.id));
+    return catalogProducts.filter((p) => !inCartIds.has(p.id)).slice(0, 4);
+  }
+
+  function renderCartUpsells() {
+    if (!cartUpsellTrack || !cartUpsellSection) return;
+    const suggestions = getUpsellProducts();
+    if (suggestions.length === 0) {
+      cartUpsellSection.classList.add('hidden');
+      return;
+    }
+    cartUpsellSection.classList.remove('hidden');
+
+    cartUpsellTrack.innerHTML = suggestions
+      .map((p) => {
+        const savings = Math.max(0, (p.mrp || p.price) - p.price);
+        return `
+          <div class="upsell-card shrink-0 snap-start w-[212px] rounded-2xl p-2.5 flex items-center gap-2.5">
+            <img src="${p.image}" alt="${p.name}" class="w-12 h-12 rounded-xl object-contain bg-[#FAF8F0] p-1 border border-[#D3D0DC] shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="text-[11.5px] font-extrabold text-[#342C80] truncate">${p.name}</div>
+              <div class="text-[10px] font-bold text-[#676477] truncate">${p.subtitle}</div>
+              <div class="flex items-center justify-between gap-1.5 mt-1">
+                <div class="flex items-baseline gap-1">
+                  <span class="text-xs font-extrabold text-[#342C80]">${formatInr(p.price)}</span>
+                  ${savings > 0 ? `<span class="text-[10px] text-[#676477]/70 line-through">${formatInr(p.mrp)}</span>` : ''}
+                </div>
+                <button type="button" data-upsell-add="${p.id}"
+                  class="px-2.5 py-1 rounded-full bg-[#61BB46] hover:bg-[#FDF49B] text-[#342C80] text-[10.5px] font-extrabold transition active:scale-95">
+                  + Add
+                </button>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-    `
-      )
+        `;
+      })
       .join('');
 
-    cartItemsContainer.querySelectorAll('[data-cart-dec]').forEach((btn) => {
+    cartUpsellTrack.querySelectorAll('[data-upsell-add]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-cart-dec');
-        const item = cart.find((i) => i.id === id);
-        if (!item) return;
-        item.qty -= 1;
-        if (item.qty <= 0) cart = cart.filter((i) => i.id !== id);
-        renderCart();
-      });
-    });
-
-    cartItemsContainer.querySelectorAll('[data-cart-inc]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-cart-inc');
-        const item = cart.find((i) => i.id === id);
-        if (!item) return;
-        item.qty += 1;
-        renderCart();
-      });
-    });
-
-    cartItemsContainer.querySelectorAll('[data-cart-rem]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-cart-rem');
-        cart = cart.filter((i) => i.id !== id);
-        renderCart();
+        const id = btn.getAttribute('data-upsell-add');
+        if (id) addCatalogProductToCart(id, 1);
       });
     });
   }
 
+  function renderCartCoupons(totals) {
+    if (cartAppliedCouponBanner) {
+      if (totals.couponObj && totals.couponDiscount > 0) {
+        cartAppliedCouponBanner.classList.remove('hidden');
+        if (cartAppliedCodeEl) cartAppliedCodeEl.textContent = totals.couponObj.code;
+        if (cartAppliedSavingsText) {
+          cartAppliedSavingsText.textContent = `Extra ${formatInr(totals.couponDiscount)} instant discount applied!`;
+        }
+      } else {
+        cartAppliedCouponBanner.classList.add('hidden');
+      }
+    }
+
+    if (cartCouponFeedback) {
+      if (couponFeedback.text) {
+        cartCouponFeedback.classList.remove('hidden');
+        cartCouponFeedback.textContent = couponFeedback.text;
+        cartCouponFeedback.className = `mt-1.5 text-[11px] font-bold ${
+          couponFeedback.isError ? 'text-[#B91C1C]' : 'text-[#61BB46]'
+        }`;
+      } else {
+        cartCouponFeedback.classList.add('hidden');
+      }
+    }
+
+    if (!cartCouponList) return;
+    cartCouponList.innerHTML = Object.values(COUPONS)
+      .map((c) => {
+        const isApplied = appliedCouponCode === c.code;
+        const isEligible = totals.subtotal >= c.minOrder;
+        const missing = Math.max(0, c.minOrder - totals.subtotal);
+        return `
+          <button type="button" data-apply-coupon="${c.code}"
+            class="coupon-ticket ${isApplied ? 'is-applied' : ''} w-full rounded-xl px-3 py-2 text-left flex items-center justify-between gap-2.5">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-md bg-[#342C80] text-[#FDF49B] text-[10px] font-extrabold tracking-wider">${c.code}</span>
+                <span class="text-[11px] font-extrabold text-[#342C80]">${c.label}</span>
+              </div>
+              <p class="text-[10.5px] font-bold text-[#676477] mt-0.5">${c.desc}</p>
+            </div>
+            <span class="shrink-0 text-[10.5px] font-extrabold ${
+              isApplied
+                ? 'text-[#61BB46]'
+                : isEligible
+                  ? 'px-2.5 py-1 rounded-full bg-[#DFDEEF] text-[#342C80]'
+                  : 'text-[#676477]'
+            }">
+              ${isApplied ? 'Applied ✓' : isEligible ? 'Apply' : `Add ${formatInr(missing)}`}
+            </span>
+          </button>
+        `;
+      })
+      .join('');
+
+    cartCouponList.querySelectorAll('[data-apply-coupon]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const code = btn.getAttribute('data-apply-coupon');
+        if (!code) return;
+        if (appliedCouponCode === code) {
+          removeCoupon();
+        } else {
+          applyCouponCode(code);
+        }
+      });
+    });
+  }
+
+  function renderCart() {
+    const totals = calculateCartTotals();
+
+    if (cartBadge) {
+      cartBadge.textContent = String(totals.totalItems);
+    }
+    if (cartCountPill) {
+      cartCountPill.textContent = `${totals.totalItems} ${totals.totalItems === 1 ? 'item' : 'items'}`;
+    }
+
+    if (shippingNote) {
+      if (totals.subtotal === 0) {
+        shippingNote.textContent = 'Add ₹999+ for FREE delivery & ₹1,799+ for an extra 5% bundle discount!';
+      } else if (totals.freeShipRemaining > 0) {
+        shippingNote.textContent = `Add ${formatInr(totals.freeShipRemaining)} more to unlock FREE priority delivery!`;
+      } else if (totals.bundleRemaining > 0) {
+        shippingNote.textContent = `FREE delivery unlocked! Add ${formatInr(totals.bundleRemaining)} more for an extra 5% bundle discount.`;
+      } else {
+        shippingNote.textContent = 'FREE delivery + Extra 5% Bundle Discount unlocked!';
+      }
+    }
+
+    if (cartProgressFill) {
+      const pct = Math.min(100, Math.round((totals.subtotal / BUNDLE_DISCOUNT_THRESHOLD) * 100));
+      cartProgressFill.style.width = `${pct}%`;
+    }
+    if (cartMilestoneShip) {
+      const unlocked = totals.subtotal >= FREE_SHIPPING_THRESHOLD;
+      cartMilestoneShip.textContent = unlocked ? '✓ Free Delivery' : '₹999 Free Delivery';
+      cartMilestoneShip.className = unlocked ? 'text-[#342C80] font-extrabold' : 'text-[#676477]';
+    }
+    if (cartMilestoneBundle) {
+      const unlocked = totals.subtotal >= BUNDLE_DISCOUNT_THRESHOLD;
+      cartMilestoneBundle.textContent = unlocked ? '✓ Extra 5% Off' : '₹1,799 Extra 5% Off';
+      cartMilestoneBundle.className = unlocked ? 'text-[#342C80] font-extrabold' : 'text-[#676477]';
+    }
+
+    if (cartItemsContainer) {
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `
+          <div class="text-center py-6 px-4 bg-white border border-[#D3D0DC] rounded-2xl">
+            <div class="w-12 h-12 rounded-full bg-[#DFDEEF] text-[#342C80] mx-auto flex items-center justify-center mb-2.5">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="9" cy="20" r="1.4" />
+                <circle cx="18" cy="20" r="1.4" />
+                <path d="M2.5 3.5h2.6l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h9.3a1.5 1.5 0 0 0 1.4-1.1l1.5-6.8H6.2" />
+              </svg>
+            </div>
+            <p class="font-display text-base font-bold text-[#342C80]">Your cart is empty</p>
+            <p class="text-xs text-[#676477] font-semibold mt-1">Add a pack below or browse our superfood add-ons.</p>
+            <button type="button" id="empty-shop-btn" class="mt-3 px-5 py-2 rounded-full bg-[#61BB46] hover:bg-[#FDF49B] text-[#342C80] font-display font-bold text-xs shadow-sm transition">
+              Browse Packs
+            </button>
+          </div>
+        `;
+        document.getElementById('empty-shop-btn')?.addEventListener('click', () => {
+          openOverlay(shopSheet);
+        });
+      } else {
+        cartItemsContainer.innerHTML = cart
+          .map((item) => {
+            const linePrice = item.price * item.qty;
+            const lineMrp = (item.mrp || item.price) * item.qty;
+            const lineSaved = Math.max(0, lineMrp - linePrice);
+            return `
+              <div class="bg-white border border-[#D3D0DC] rounded-2xl p-3 flex items-start gap-3">
+                <img src="${item.img || 'assets/hero-kids-product.jpg'}" alt="${item.name}" class="w-14 h-14 rounded-xl object-contain bg-[#FAF8F0] p-1 shrink-0 border border-[#D3D0DC]" />
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <h4 class="text-xs font-extrabold text-[#342C80] truncate">${item.name}</h4>
+                      ${item.subtitle ? `<p class="text-[10.5px] font-bold text-[#676477] truncate">${item.subtitle}</p>` : ''}
+                    </div>
+                    <button type="button" data-cart-rem="${item.id}" aria-label="Remove ${item.name}" class="text-[10.5px] font-bold text-[#66322C] hover:underline shrink-0">Remove</button>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-2 mt-2">
+                    <div class="flex items-center border border-[#D3D0DC] rounded-full px-1.5 py-0.5 bg-[#FAF8F0]">
+                      <button type="button" data-cart-dec="${item.id}" aria-label="Decrease" class="w-5 h-5 rounded-full bg-white border border-[#D3D0DC] text-[#342C80] text-xs font-extrabold flex items-center justify-center">-</button>
+                      <span class="w-6 text-center text-xs font-extrabold text-[#342C80]">${item.qty}</span>
+                      <button type="button" data-cart-inc="${item.id}" aria-label="Increase" class="w-5 h-5 rounded-full bg-white border border-[#D3D0DC] text-[#342C80] text-xs font-extrabold flex items-center justify-center">+</button>
+                    </div>
+
+                    <div class="text-right">
+                      <div class="flex items-baseline justify-end gap-1.5">
+                        ${lineSaved > 0 ? `<span class="text-[10.5px] font-bold text-[#676477]/75 line-through">${formatInr(lineMrp)}</span>` : ''}
+                        <span class="text-xs sm:text-sm font-extrabold text-[#342C80]">${formatInr(linePrice)}</span>
+                      </div>
+                      ${lineSaved > 0 ? `<span class="text-[10px] font-extrabold text-[#61BB46]">Saved ${formatInr(lineSaved)}</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        cartItemsContainer.querySelectorAll('[data-cart-dec]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-cart-dec');
+            const item = cart.find((i) => i.id === id);
+            if (!item) return;
+            item.qty -= 1;
+            if (item.qty <= 0) cart = cart.filter((i) => i.id !== id);
+            renderCart();
+          });
+        });
+
+        cartItemsContainer.querySelectorAll('[data-cart-inc]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-cart-inc');
+            const item = cart.find((i) => i.id === id);
+            if (!item) return;
+            item.qty = Math.min(20, item.qty + 1);
+            renderCart();
+          });
+        });
+
+        cartItemsContainer.querySelectorAll('[data-cart-rem]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-cart-rem');
+            cart = cart.filter((i) => i.id !== id);
+            renderCart();
+          });
+        });
+      }
+    }
+
+    renderCartUpsells();
+    renderCartCoupons(totals);
+
+    // Sticky Footer Breakdown
+    if (cartFooterSummary) {
+      cartFooterSummary.classList.toggle('opacity-70', cart.length === 0);
+    }
+    if (cartMrpEl) cartMrpEl.textContent = formatInr(totals.totalMrp);
+    if (cartProductDiscountEl) cartProductDiscountEl.textContent = `-${formatInr(totals.productDiscount)}`;
+    if (cartBundleRow) cartBundleRow.classList.toggle('hidden', totals.bundleDiscount <= 0);
+    if (cartBundleDiscountEl) cartBundleDiscountEl.textContent = `-${formatInr(totals.bundleDiscount)}`;
+    if (cartCouponRow) cartCouponRow.classList.toggle('hidden', totals.couponDiscount <= 0);
+    if (cartSummaryCouponCode && totals.couponObj) cartSummaryCouponCode.textContent = totals.couponObj.code;
+    if (cartCouponDiscountEl) cartCouponDiscountEl.textContent = `-${formatInr(totals.couponDiscount)}`;
+
+    if (cartDeliveryFeeEl) {
+      if (totals.totalItems === 0) {
+        cartDeliveryFeeEl.textContent = 'FREE';
+        cartDeliveryFeeEl.className = 'font-extrabold text-[#676477]';
+      } else {
+        const stdFee = totals.subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE;
+        cartDeliveryFeeEl.textContent = stdFee === 0 ? 'FREE' : formatInr(stdFee);
+        cartDeliveryFeeEl.className = stdFee === 0 ? 'font-extrabold text-[#61BB46]' : 'font-extrabold text-[#342C80]';
+      }
+    }
+
+    if (cartSavingsPill) {
+      if (totals.totalSavings > 0) {
+        cartSavingsPill.classList.remove('hidden');
+        cartSavingsPill.textContent = `You save ${formatInr(totals.totalSavings)} on this order!`;
+      } else {
+        cartSavingsPill.classList.add('hidden');
+      }
+    }
+
+    const cartTotalWithoutMethodFees =
+      totals.totalItems === 0
+        ? 0
+        : Math.max(0, totals.subtotal - totals.bundleDiscount - totals.couponDiscount) +
+          (totals.subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE);
+
+    if (cartSubtotalEl) {
+      cartSubtotalEl.textContent = formatInr(cartTotalWithoutMethodFees);
+    }
+    if (checkoutBtn) {
+      checkoutBtn.textContent =
+        totals.totalItems === 0
+          ? 'Proceed to Checkout →'
+          : `Proceed to Checkout — ${formatInr(cartTotalWithoutMethodFees)} →`;
+    }
+
+    if (checkoutModal?.classList.contains('is-open')) {
+      renderCheckout();
+    }
+  }
+
   addToCartBtn?.addEventListener('click', () => {
     const pack = packs[selectedPack];
-    const existing = cart.find((item) => item.id === pack.id);
-    if (existing) {
-      existing.qty += shopQty;
-    } else {
-      cart.push({ id: pack.id, name: pack.name, price: pack.price, qty: shopQty });
-    }
-    renderCart();
-    bumpCartBadge();
-    openOverlay(cartDrawer);
-    showToast(`Added ${shopQty}× ${pack.id}-Sachet Pack to cart!`);
+    addCatalogProductToCart(pack, shopQty, {
+      openCart: true,
+      toastMsg: `Added ${shopQty}× ${pack.name} to cart!`,
+    });
   });
 
   document.getElementById('cart-open-btn')?.addEventListener('click', () => {
@@ -589,16 +1034,312 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('cart-close-btn')?.addEventListener('click', closeAllOverlays);
 
-  document.getElementById('checkout-btn')?.addEventListener('click', () => {
+  cartCouponApplyBtn?.addEventListener('click', () => applyCouponCode(cartCouponInput?.value));
+  cartCouponInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      applyCouponCode(cartCouponInput.value);
+    }
+  });
+  cartRemoveCouponBtn?.addEventListener('click', removeCoupon);
+
+  // --- Checkout Modal Controller ---
+  const checkoutMainView = document.getElementById('checkout-main-view');
+  const checkoutSuccessView = document.getElementById('checkout-success');
+  const checkoutForm = document.getElementById('checkout-form');
+  const checkoutItemsList = document.getElementById('checkout-items-list');
+  const checkoutItemCount = document.getElementById('checkout-item-count');
+  const checkoutAppliedCoupon = document.getElementById('checkout-applied-coupon');
+  const checkoutAppliedCouponText = document.getElementById('checkout-applied-coupon-text');
+  const checkoutRemoveCouponBtn = document.getElementById('checkout-remove-coupon-btn');
+  const checkoutCouponInput = document.getElementById('checkout-coupon-input');
+  const checkoutCouponApplyBtn = document.getElementById('checkout-coupon-apply-btn');
+  const checkoutCouponFeedback = document.getElementById('checkout-coupon-feedback');
+  const checkoutUpsellWrap = document.getElementById('checkout-upsell-wrap');
+  const checkoutUpsellList = document.getElementById('checkout-upsell-list');
+  const checkoutMrpEl = document.getElementById('checkout-mrp');
+  const checkoutProductDiscountEl = document.getElementById('checkout-product-discount');
+  const checkoutBundleRow = document.getElementById('checkout-bundle-row');
+  const checkoutBundleDiscountEl = document.getElementById('checkout-bundle-discount');
+  const checkoutCouponRow = document.getElementById('checkout-coupon-row');
+  const checkoutSummaryCouponCode = document.getElementById('checkout-summary-coupon-code');
+  const checkoutCouponDiscountEl = document.getElementById('checkout-coupon-discount');
+  const checkoutDeliveryFeeEl = document.getElementById('checkout-delivery-fee');
+  const checkoutCodRow = document.getElementById('checkout-cod-row');
+  const checkoutCodFeeEl = document.getElementById('checkout-cod-fee');
+  const checkoutSavingsPill = document.getElementById('checkout-savings-pill');
+  const checkoutGrandTotalEl = document.getElementById('checkout-grand-total');
+  const checkoutStandardFeeLabel = document.getElementById('co-standard-fee-label');
+  const placeOrderBtn = document.getElementById('place-order-btn');
+  const checkoutFormError = document.getElementById('co-form-error');
+
+  function syncCheckoutRadioCards() {
+    document.querySelectorAll('[data-delivery-card]').forEach((card) => {
+      card.classList.toggle('is-selected', card.getAttribute('data-delivery-card') === deliveryMethod);
+    });
+    document.querySelectorAll('[data-payment-card]').forEach((card) => {
+      card.classList.toggle('is-selected', card.getAttribute('data-payment-card') === paymentMethod);
+    });
+  }
+
+  function renderCheckout() {
+    if (!checkoutModal) return;
+    const totals = calculateCartTotals();
+    syncCheckoutRadioCards();
+
+    if (checkoutItemCount) {
+      checkoutItemCount.textContent = `${totals.totalItems} ${totals.totalItems === 1 ? 'item' : 'items'}`;
+    }
+
+    if (checkoutItemsList) {
+      checkoutItemsList.innerHTML = cart
+        .map((item) => {
+          const linePrice = item.price * item.qty;
+          const lineMrp = (item.mrp || item.price) * item.qty;
+          const saved = Math.max(0, lineMrp - linePrice);
+          return `
+            <div class="flex items-center gap-2.5 bg-[#FAF8F0] border border-[#D3D0DC]/80 rounded-xl p-2">
+              <img src="${item.img || 'assets/hero-kids-product.jpg'}" alt="${item.name}" class="w-11 h-11 rounded-lg object-contain bg-white p-0.5 border border-[#D3D0DC] shrink-0" />
+              <div class="flex-1 min-w-0">
+                <div class="text-xs font-extrabold text-[#342C80] truncate">${item.name}</div>
+                <div class="text-[10.5px] font-bold text-[#676477]">Qty ${item.qty}${saved > 0 ? ` • Saved ${formatInr(saved)}` : ''}</div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-xs font-extrabold text-[#342C80]">${formatInr(linePrice)}</div>
+                ${saved > 0 ? `<div class="text-[10px] text-[#676477]/75 line-through">${formatInr(lineMrp)}</div>` : ''}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    if (checkoutAppliedCoupon) {
+      if (totals.couponObj && totals.couponDiscount > 0) {
+        checkoutAppliedCoupon.classList.remove('hidden');
+        if (checkoutAppliedCouponText) {
+          checkoutAppliedCouponText.textContent = `${totals.couponObj.code} • Saved ${formatInr(totals.couponDiscount)}`;
+        }
+      } else {
+        checkoutAppliedCoupon.classList.add('hidden');
+      }
+    }
+
+    if (checkoutCouponFeedback) {
+      if (couponFeedback.text) {
+        checkoutCouponFeedback.classList.remove('hidden');
+        checkoutCouponFeedback.textContent = couponFeedback.text;
+        checkoutCouponFeedback.className = `text-[11px] font-bold ${
+          couponFeedback.isError ? 'text-[#B91C1C]' : 'text-[#61BB46]'
+        }`;
+      } else {
+        checkoutCouponFeedback.classList.add('hidden');
+      }
+    }
+
+    if (checkoutUpsellWrap && checkoutUpsellList) {
+      const upsells = getUpsellProducts().slice(0, 2);
+      if (upsells.length === 0) {
+        checkoutUpsellWrap.classList.add('hidden');
+      } else {
+        checkoutUpsellWrap.classList.remove('hidden');
+        checkoutUpsellList.innerHTML = upsells
+          .map(
+            (p) => `
+            <div class="flex items-center justify-between gap-2 bg-[#FAF8F0] border border-[#D3D0DC] rounded-xl px-2.5 py-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <img src="${p.image}" alt="${p.name}" class="w-9 h-9 rounded-lg object-contain bg-white p-0.5 border border-[#D3D0DC] shrink-0" />
+                <div class="min-w-0">
+                  <div class="text-[11px] font-extrabold text-[#342C80] truncate">${p.name}</div>
+                  <div class="text-[10.5px] font-bold text-[#676477]">${formatInr(p.price)} <span class="text-[#61BB46]">(${p.discount})</span></div>
+                </div>
+              </div>
+              <button type="button" data-checkout-upsell="${p.id}"
+                class="shrink-0 px-2.5 py-1 rounded-full bg-[#61BB46] hover:bg-[#FDF49B] text-[#342C80] text-[10.5px] font-extrabold transition active:scale-95">
+                + Add
+              </button>
+            </div>
+          `
+          )
+          .join('');
+
+        checkoutUpsellList.querySelectorAll('[data-checkout-upsell]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-checkout-upsell');
+            if (id) addCatalogProductToCart(id, 1);
+          });
+        });
+      }
+    }
+
+    if (checkoutStandardFeeLabel) {
+      const isStdFree = totals.subtotal >= FREE_SHIPPING_THRESHOLD;
+      checkoutStandardFeeLabel.textContent = isStdFree ? 'FREE' : formatInr(STANDARD_SHIPPING_FEE);
+      checkoutStandardFeeLabel.className = isStdFree ? 'text-xs font-extrabold text-[#61BB46]' : 'text-xs font-extrabold text-[#342C80]';
+    }
+
+    if (checkoutMrpEl) checkoutMrpEl.textContent = formatInr(totals.totalMrp);
+    if (checkoutProductDiscountEl) checkoutProductDiscountEl.textContent = `-${formatInr(totals.productDiscount)}`;
+    if (checkoutBundleRow) checkoutBundleRow.classList.toggle('hidden', totals.bundleDiscount <= 0);
+    if (checkoutBundleDiscountEl) checkoutBundleDiscountEl.textContent = `-${formatInr(totals.bundleDiscount)}`;
+    if (checkoutCouponRow) checkoutCouponRow.classList.toggle('hidden', totals.couponDiscount <= 0);
+    if (checkoutSummaryCouponCode && totals.couponObj) checkoutSummaryCouponCode.textContent = totals.couponObj.code;
+    if (checkoutCouponDiscountEl) checkoutCouponDiscountEl.textContent = `-${formatInr(totals.couponDiscount)}`;
+
+    if (checkoutDeliveryFeeEl) {
+      checkoutDeliveryFeeEl.textContent = totals.shippingFee === 0 ? 'FREE' : formatInr(totals.shippingFee);
+      checkoutDeliveryFeeEl.className = totals.shippingFee === 0 ? 'font-extrabold text-[#61BB46]' : 'font-extrabold text-[#342C80]';
+    }
+
+    if (checkoutCodRow) checkoutCodRow.classList.toggle('hidden', totals.codFee <= 0);
+    if (checkoutCodFeeEl) checkoutCodFeeEl.textContent = `+${formatInr(totals.codFee)}`;
+
+    if (checkoutSavingsPill) {
+      if (totals.totalSavings > 0) {
+        checkoutSavingsPill.classList.remove('hidden');
+        checkoutSavingsPill.textContent = `Total Savings on Order: ${formatInr(totals.totalSavings)}`;
+      } else {
+        checkoutSavingsPill.classList.add('hidden');
+      }
+    }
+
+    if (checkoutGrandTotalEl) checkoutGrandTotalEl.textContent = formatInr(totals.grandTotal);
+    if (placeOrderBtn) {
+      placeOrderBtn.type = ADD8_FEATURES.placeOrder ? 'submit' : 'button';
+      placeOrderBtn.textContent = `Place Order — ${formatInr(totals.grandTotal)} →`;
+    }
+  }
+
+  checkoutBtn?.addEventListener('click', () => {
+    if (!ADD8_FEATURES.placeOrder) return;
     if (cart.length === 0) {
-      showToast('Add a pack to your cart first!');
+      showToast('Add a product to your cart first!');
       return;
     }
-    const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-    cart = [];
+    checkoutMainView?.classList.remove('hidden');
+    checkoutSuccessView?.classList.add('hidden');
+    checkoutFormError?.classList.add('hidden');
+    renderCheckout();
+    openOverlay(checkoutModal);
+  });
+
+  document.getElementById('checkout-close-btn')?.addEventListener('click', closeAllOverlays);
+  document.getElementById('checkout-back-btn')?.addEventListener('click', () => {
     renderCart();
+    openOverlay(cartDrawer);
+  });
+
+  document.querySelectorAll('input[name="deliveryMethod"]').forEach((radio) => {
+    radio.addEventListener('change', (e) => {
+      deliveryMethod = e.target.value;
+      renderCheckout();
+    });
+  });
+
+  document.querySelectorAll('input[name="paymentMethod"]').forEach((radio) => {
+    radio.addEventListener('change', (e) => {
+      paymentMethod = e.target.value;
+      renderCheckout();
+    });
+  });
+
+  checkoutCouponApplyBtn?.addEventListener('click', () => applyCouponCode(checkoutCouponInput?.value));
+  checkoutCouponInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      applyCouponCode(checkoutCouponInput.value);
+    }
+  });
+  checkoutRemoveCouponBtn?.addEventListener('click', removeCoupon);
+
+  checkoutForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!ADD8_FEATURES.placeOrder) return;
+    if (cart.length === 0) {
+      showToast('Your cart is empty!');
+      return;
+    }
+
+    const nameEl = document.getElementById('co-name');
+    const phoneEl = document.getElementById('co-phone');
+    const emailEl = document.getElementById('co-email');
+    const addressEl = document.getElementById('co-address');
+    const cityEl = document.getElementById('co-city');
+    const pincodeEl = document.getElementById('co-pincode');
+    const stateEl = document.getElementById('co-state');
+
+    const fields = [nameEl, phoneEl, emailEl, addressEl, cityEl, pincodeEl, stateEl];
+    fields.forEach((el) => el?.classList.remove('is-invalid'));
+
+    const checks = [
+      { el: nameEl, ok: Boolean(nameEl?.value.trim().length >= 2), msg: 'Please enter your full name.' },
+      { el: phoneEl, ok: /^[6-9]\d{9}$/.test((phoneEl?.value || '').trim()), msg: 'Please enter a valid 10-digit Indian mobile number.' },
+      { el: emailEl, ok: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((emailEl?.value || '').trim()), msg: 'Please enter a valid email address.' },
+      { el: addressEl, ok: Boolean(addressEl?.value.trim().length >= 5), msg: 'Please enter your complete street address.' },
+      { el: cityEl, ok: Boolean(cityEl?.value.trim().length >= 2), msg: 'Please enter your city.' },
+      { el: pincodeEl, ok: /^\d{6}$/.test((pincodeEl?.value || '').trim()), msg: 'Please enter a valid 6-digit pincode.' },
+      { el: stateEl, ok: Boolean(stateEl?.value.trim().length >= 2), msg: 'Please enter your state.' },
+    ];
+
+    const failed = checks.find((c) => !c.ok);
+    if (failed) {
+      failed.el?.classList.add('is-invalid');
+      failed.el?.focus();
+      if (checkoutFormError) {
+        checkoutFormError.textContent = failed.msg;
+        checkoutFormError.classList.remove('hidden');
+      }
+      return;
+    }
+
+    checkoutFormError?.classList.add('hidden');
+    const totals = calculateCartTotals();
+    const orderId = `#ADD8-${Math.floor(100000 + Math.random() * 900000)}`;
+    const paymentLabels = { upi: 'UPI (Instant)', card: 'Credit / Debit Card', cod: 'Cash on Delivery' };
+
+    const orderIdEl = document.getElementById('co-success-order-id');
+    const metaEl = document.getElementById('co-success-meta');
+    const summaryEl = document.getElementById('co-success-summary');
+
+    if (orderIdEl) orderIdEl.textContent = orderId;
+    if (metaEl) {
+      metaEl.textContent = `Delivering to ${nameEl.value.trim()}, ${cityEl.value.trim()} (${pincodeEl.value.trim()}) • Paid via ${paymentLabels[paymentMethod] || 'UPI'}`;
+    }
+    if (summaryEl) {
+      summaryEl.innerHTML = `
+        <div class="space-y-1.5 pb-2 border-b border-[#D3D0DC]/70">
+          ${cart
+            .map(
+              (item) => `
+            <div class="flex justify-between gap-2">
+              <span class="truncate">${item.qty}× ${item.name}</span>
+              <span class="shrink-0">${formatInr(item.price * item.qty)}</span>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+        <div class="flex justify-between"><span>Total Paid</span><span class="text-[#342C80] font-extrabold">${formatInr(totals.grandTotal)}</span></div>
+        ${
+          totals.totalSavings > 0
+            ? `<div class="flex justify-between text-[#61BB46]"><span>You Saved</span><span class="font-extrabold">${formatInr(totals.totalSavings)}</span></div>`
+            : ''
+        }
+      `;
+    }
+
+    checkoutMainView?.classList.add('hidden');
+    checkoutSuccessView?.classList.remove('hidden');
+
+    cart = [];
+    appliedCouponCode = null;
+    couponFeedback = { text: '', isError: false };
+    renderCart();
+    showToast(`Order ${orderId} confirmed! Total ${formatInr(totals.grandTotal)}`);
+  });
+
+  document.getElementById('co-continue-btn')?.addEventListener('click', () => {
     closeAllOverlays();
-    showToast(`Order placed! Total ₹${subtotal.toLocaleString('en-IN')} — Thank you!`);
   });
 
   // --- Founder Story & Nutrition Facts Modal ---
@@ -624,6 +1365,165 @@ document.addEventListener('DOMContentLoaded', () => {
       `
     );
   }
+
+  // --- What's Inside Every add8 Scoop Interactive Showcase ---
+  const scoopIngredientsData = {
+    moringa: {
+      title: 'Moringa & Amla — Plant Superfoods',
+      tag: '250 mg Per Sachet • Immunity',
+      img: 'assets/ing-moringa-amla.png',
+      summary:
+        'Whole-leaf Indian moringa paired with natural amla extract brings everyday vitamin C, plant iron, and gentle antioxidants in every serving.',
+      highlights: [
+        'Supports natural daily immunity and healthy energy metabolism',
+        'Sourced from clean Indian botanicals with zero synthetic dyes',
+        'Blends smoothly into rich cocoa without any bitter aftertaste',
+      ],
+    },
+    dha: {
+      title: 'Algal DHA (Omega-3) — Brain Support',
+      tag: '40 mg Per Sachet • Brain Focus',
+      img: 'assets/ing-algal-dha.png',
+      summary:
+        '100% vegetarian microalgae-derived Omega-3 DHA designed to nourish memory, attention, and early learning years without fishy taste or odor.',
+      highlights: [
+        'Clean plant-based DHA from fermented microalgae',
+        'Supports cognitive focus, school readiness, and vision',
+        'Kid-approved creamy chocolate flavour with zero aftertaste',
+      ],
+    },
+    probiotics: {
+      title: 'Prebiotics + Probiotics — Gentle Gut Care',
+      tag: '1.5 g Fiber + 1B CFU • Gut Health',
+      img: 'assets/ing-probiotics.png',
+      summary:
+        'Prebiotic dietary fibers work alongside 1 billion CFU of hardy kid-friendly probiotic cultures to support digestion and smooth nutrient uptake.',
+      highlights: [
+        'Helps keep growing tummies comfortable and regular every day',
+        'Nourishes beneficial gut flora for better mineral absorption',
+        'Calm, easy-to-digest formula with zero artificial thickeners',
+      ],
+    },
+    vitamins: {
+      title: 'Vitamins & Minerals — 14 Essentials',
+      tag: '14 Micros + Folic Acid • Daily Growth',
+      img: 'assets/ing-vitamins-minerals.png',
+      summary:
+        'Thoughtfully calibrated Vitamin D3, Folic Acid, B-complex, Calcium, Iron, and Zinc help bridge everyday nutrition gaps for active kids and picky eaters.',
+      highlights: [
+        'Vitamin D3 & Calcium partner to support strong bones & teeth',
+        'Zinc, Iron & Folic Acid aid healthy growth and cell renewal',
+        'Zero refined white sugar, maltodextrin, or preservatives',
+      ],
+    },
+  };
+
+  function initScoopScience() {
+    const stage = document.getElementById('scoop-stage');
+    if (!stage) return;
+
+    const pins = Array.from(stage.querySelectorAll('[data-scoop-pin]'));
+    const cards = Array.from(stage.querySelectorAll('[data-scoop-card]'));
+    const lines = Array.from(stage.querySelectorAll('[data-scoop-line]'));
+    const svg = document.getElementById('scoop-connectors-svg');
+
+    function setActiveScoopIngredient(key) {
+      if (!scoopIngredientsData[key]) return;
+      pins.forEach((pin) => pin.classList.toggle('is-active', pin.getAttribute('data-scoop-pin') === key));
+      cards.forEach((card) => card.classList.toggle('is-active', card.getAttribute('data-scoop-card') === key));
+      lines.forEach((line) => line.classList.toggle('is-active', line.getAttribute('data-scoop-line') === key));
+    }
+
+    function updateScoopConnectorLines() {
+      if (!svg || window.innerWidth < 1024) return;
+      const stageRect = stage.getBoundingClientRect();
+      if (!stageRect.width || !stageRect.height) return;
+
+      const vbW = 1200;
+      const vbH = 480;
+      const toX = (px) => ((px - stageRect.left) / stageRect.width) * vbW;
+      const toY = (px) => ((px - stageRect.top) / stageRect.height) * vbH;
+
+      lines.forEach((line) => {
+        const key = line.getAttribute('data-scoop-line');
+        const card = stage.querySelector(`[data-scoop-card="${key}"]`);
+        const pin = stage.querySelector(`[data-scoop-pin="${key}"]`);
+        if (!card || !pin) return;
+
+        const cRect = card.getBoundingClientRect();
+        const pRect = pin.getBoundingClientRect();
+        const isLeft = cRect.left + cRect.width / 2 < stageRect.left + stageRect.width / 2;
+        const isTop = key === 'moringa' || key === 'dha';
+
+        const startX = toX(isLeft ? cRect.right : cRect.left);
+        const startY = toY(cRect.top + cRect.height * (isTop ? 0.34 : 0.66));
+        const endX = toX(pRect.left + pRect.width / 2);
+        const endY = toY(pRect.top + pRect.height / 2);
+
+        line.setAttribute('d', `M ${startX.toFixed(1)} ${startY.toFixed(1)} L ${endX.toFixed(1)} ${startY.toFixed(1)} L ${endX.toFixed(1)} ${endY.toFixed(1)}`);
+      });
+    }
+
+    pins.forEach((pin) => {
+      pin.addEventListener('click', () => {
+        const key = pin.getAttribute('data-scoop-pin');
+        if (key) setActiveScoopIngredient(key);
+      });
+    });
+
+    cards.forEach((card) => {
+      const key = card.getAttribute('data-scoop-card');
+      if (!key) return;
+      card.addEventListener('mouseenter', () => setActiveScoopIngredient(key));
+      card.addEventListener('focus', () => setActiveScoopIngredient(key));
+      card.addEventListener('click', (e) => {
+        if (!e.target.closest('[data-scoop-more]')) {
+          setActiveScoopIngredient(key);
+        }
+      });
+    });
+
+    stage.querySelectorAll('[data-scoop-more]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const key = btn.getAttribute('data-scoop-more');
+        const info = scoopIngredientsData[key];
+        if (!info) return;
+        setActiveScoopIngredient(key);
+        openInfoModal(
+          info.title,
+          `
+            <div class="flex items-center gap-3 bg-white border border-[#D3D0DC] rounded-2xl p-3">
+              <img src="${info.img}" alt="${info.title}" class="w-14 h-14 rounded-full object-cover border border-[#EDE2B8] shrink-0" />
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#E8F6E3] text-[10.5px] font-extrabold text-[#342C80]">${info.tag}</span>
+                <p class="mt-1 text-xs font-bold text-[#342C80] leading-snug">${info.summary}</p>
+              </div>
+            </div>
+            <ul class="space-y-1.5 text-xs font-semibold text-[#676477] pl-1">
+              ${info.highlights.map((item) => `<li class="flex items-start gap-2"><span class="text-[#61BB46] font-extrabold">✓</span><span>${item}</span></li>`).join('')}
+            </ul>
+            <button type="button" id="modal-open-full-nutrition"
+              class="w-full py-2.5 rounded-full bg-[#61BB46] hover:bg-[#FDF49B] text-[#342C80] font-display font-bold text-xs shadow-sm transition">
+              View Full Nutrition Facts →
+            </button>
+          `
+        );
+        document.getElementById('modal-open-full-nutrition')?.addEventListener('click', showNutritionFacts);
+      });
+    });
+
+    document.getElementById('open-scoop-ingredients-btn')?.addEventListener('click', showNutritionFacts);
+
+    setActiveScoopIngredient('moringa');
+    requestAnimationFrame(updateScoopConnectorLines);
+    window.addEventListener('resize', updateScoopConnectorLines, { passive: true });
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(updateScoopConnectorLines).observe(stage);
+    }
+  }
+
+  initScoopScience();
 
   document.getElementById('open-story-btn')?.addEventListener('click', () => {
     openInfoModal(
@@ -965,17 +1865,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --- JSON-Driven Product Cards Catalog ---
-  const fallbackProducts = [
-    { id: 'add8-superfood-choco-30', name: 'Superfood Drink Mix', subtitle: 'Double Chocolate • 450 g (30 Sachets)', audience: 'Kids • 4–12 Yrs', avatar: 'boy', price: 1299, mrp: 1499, discount: '13% off', category: 'superfood-mix', group: 'drinks', image: 'assets/prod-superfood-choco.svg' },
-    { id: 'add8-junior-trial-15', name: 'Junior Superfood Starter', subtitle: 'Rich Chocolate • 225 g (15 Sachets)', audience: 'Junior • 2–6 Yrs', avatar: 'toddler', price: 749, mrp: 849, discount: '12% off', category: 'junior-packs', group: 'drinks', image: 'assets/prod-junior-starter.svg' },
-    { id: 'add8-growth-protein', name: 'Growth+ Supermilk Mix', subtitle: 'Belgian Cocoa • 400 g', audience: 'Kids • 7–14 Yrs', avatar: 'girl', price: 899, mrp: 999, discount: '10% off', category: 'growth-protein', group: 'growth', image: 'assets/prod-growth-protein.svg' },
-    { id: 'add8-kids-gummies', name: 'Daily Immunity Gummies', subtitle: 'Mixed Berry • 60 Gummies', audience: 'Kids • 3–12 Yrs', avatar: 'girl', price: 549, mrp: 649, discount: '15% off', category: 'kids-gummies', group: 'snacks', image: 'assets/prod-kids-gummies.svg' },
-    { id: 'add8-choco-spread', name: 'Superfood Choco Spread', subtitle: 'Hazelnut Cocoa • 300 g', audience: 'Family • 2+ Yrs', avatar: 'boy', price: 449, mrp: 525, discount: '14% off', category: 'choco-spread', group: 'snacks', image: 'assets/prod-choco-spread.svg' },
-    { id: 'add8-active-kids', name: 'Active Kids Energy Mix', subtitle: 'Choco Malt • 400 g', audience: 'Active • 8–14 Yrs', avatar: 'boy', price: 849, mrp: 949, discount: '11% off', category: 'active-kids', group: 'growth', image: 'assets/prod-active-kids.svg' },
-    { id: 'add8-hydration', name: 'Sparkling Hydration Mix', subtitle: 'Tangy Orange • 10 Sachets', audience: 'Playtime • 4–14 Yrs', avatar: 'girl', price: 399, mrp: 460, discount: '13% off', category: 'hydration', group: 'wellness', image: 'assets/prod-hydration.svg' },
-    { id: 'add8-moms-care', name: 'Moms Daily Care Mix', subtitle: 'Saffron Vanilla • 400 g', audience: 'Moms • Daily Care', avatar: 'mom', price: 949, mrp: 1099, discount: '14% off', category: 'moms-care', group: 'wellness', image: 'assets/prod-moms-care.svg' },
-  ];
-
   const cartIconMarkup = `
     <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <circle cx="9" cy="20" r="1.4" />
@@ -1011,6 +1900,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const parsed = await res.json();
         if (Array.isArray(parsed) && parsed.length > 0) {
           products = parsed;
+          catalogProducts = parsed;
+          renderCart();
         }
       }
     } catch (_) {
@@ -1168,22 +2059,7 @@ document.addEventListener('DOMContentLoaded', () => {
           const product = products.find((item) => item.id === id);
           if (!product) return;
 
-          const existing = cart.find((item) => item.id === product.id);
-          if (existing) {
-            existing.qty += 1;
-          } else {
-            cart.push({
-              id: product.id,
-              name: product.name,
-              price: product.price,
-              qty: 1,
-              img: product.image,
-            });
-          }
-
-          renderCart();
-          bumpCartBadge();
-          showToast(`Added add8 ${product.name} to cart!`);
+          addCatalogProductToCart(product, 1);
 
           btn.classList.add('is-added');
           btn.innerHTML = '<span>Added to Cart ✓</span>';

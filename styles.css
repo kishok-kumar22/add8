@@ -1176,6 +1176,198 @@ html:not([data-categories-enabled="true"]) [data-feature="categories"] {
   transition: width 0.15s ease, transform 0.15s ease;
 }
 
+/* Side Cart Progress, Upsells, Coupons & Checkout Modal */
+.cart-progress-track {
+  background: var(--milk);
+  overflow: hidden;
+}
+
+.cart-progress-fill {
+  background: linear-gradient(90deg, #342C80 0%, #61BB46 100%);
+  transition: width 0.38s var(--ease-out-expo);
+}
+
+.upsell-card {
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  transition: transform 0.22s var(--ease-out-expo), border-color 0.2s ease, box-shadow 0.22s ease;
+}
+
+@media (hover: hover) {
+  .upsell-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(52, 44, 128, 0.35);
+    box-shadow: 0 8px 18px rgba(52, 44, 128, 0.08);
+  }
+}
+
+.coupon-ticket {
+  background: #ffffff;
+  border: 1.5px dashed rgba(52, 44, 128, 0.32);
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.coupon-ticket:hover:not(:disabled) {
+  background: rgba(223, 222, 239, 0.32);
+  border-color: var(--blue);
+}
+
+.coupon-ticket.is-applied {
+  background: #E8F6E3;
+  border: 1.5px solid var(--green);
+}
+
+.checkout-modal {
+  opacity: 0;
+  transform: translateY(-50%) scale(0.96);
+  pointer-events: none;
+  transition: opacity 0.26s ease, transform 0.32s var(--ease-spring);
+}
+
+.checkout-modal.is-open {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+  pointer-events: auto;
+}
+
+.checkout-radio-card {
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.checkout-radio-card:hover {
+  border-color: rgba(52, 44, 128, 0.45);
+}
+
+.checkout-radio-card.is-selected {
+  background: rgba(223, 222, 239, 0.45);
+  border: 2px solid var(--blue);
+  box-shadow: 0 4px 12px rgba(52, 44, 128, 0.08);
+}
+
+.checkout-input {
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  color: var(--blue);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.checkout-input::placeholder {
+  color: rgba(103, 100, 119, 0.72);
+}
+
+.checkout-input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(52, 44, 128, 0.12);
+}
+
+.checkout-input.is-invalid {
+  border-color: #B91C1C;
+  background: #FEF2F2;
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.1);
+}
+
+@keyframes checkoutPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.checkout-success-badge {
+  animation: checkoutPop 0.48s var(--ease-spring) both;
+}
+
+/* What's Inside Every add8 Scoop Interactive Diagram */
+.scoop-bowl-frame {
+  aspect-ratio: 1 / 1;
+  border-radius: 9999px;
+  border: 6px solid #ffffff;
+  background: #FAF8F0;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 0 0 10px rgba(237, 226, 184, 0.32),
+    0 18px 44px rgba(52, 44, 128, 0.12);
+}
+
+@keyframes scoopPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(97, 187, 70, 0.52), 0 4px 12px rgba(52, 44, 128, 0.25);
+  }
+  65% {
+    box-shadow: 0 0 0 10px rgba(97, 187, 70, 0), 0 4px 12px rgba(52, 44, 128, 0.25);
+  }
+}
+
+.scoop-pin {
+  background: var(--blue);
+  color: var(--custard);
+  border: 2.5px solid #FAF8F0;
+  box-shadow: 0 4px 12px rgba(52, 44, 128, 0.28);
+  transition: transform 0.22s var(--ease-spring), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.scoop-pin:hover,
+.scoop-pin:focus-visible {
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+.scoop-pin.is-active {
+  background: var(--green);
+  color: var(--blue);
+  border-color: #ffffff;
+  transform: translate(-50%, -50%) scale(1.16);
+  animation: scoopPulse 2.2s ease-out infinite;
+}
+
+.scoop-card {
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  transition: transform 0.24s var(--ease-out-expo), border-color 0.22s ease, box-shadow 0.24s ease, background-color 0.22s ease;
+}
+
+@media (hover: hover) {
+  .scoop-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(52, 44, 128, 0.45);
+    box-shadow: 0 12px 26px rgba(52, 44, 128, 0.09);
+  }
+}
+
+.scoop-card.is-active {
+  background: linear-gradient(135deg, #ffffff 0%, rgba(223, 222, 239, 0.34) 100%);
+  border-color: var(--blue);
+  box-shadow: 0 12px 28px rgba(52, 44, 128, 0.11);
+}
+
+.scoop-connector-line {
+  stroke: #342C80;
+  stroke-opacity: 0.72;
+  stroke-width: 2;
+  stroke-dasharray: 4 5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 2px rgba(250, 248, 240, 0.96)) drop-shadow(0 0 3px rgba(255, 255, 255, 0.85));
+  transition: stroke 0.22s ease, stroke-width 0.22s ease, stroke-opacity 0.22s ease, filter 0.22s ease;
+}
+
+.scoop-connector-line.is-active {
+  stroke: var(--green);
+  stroke-opacity: 1;
+  stroke-width: 2.6;
+  stroke-dasharray: 5 4;
+  filter: drop-shadow(0 0 2.5px rgba(250, 248, 240, 0.98)) drop-shadow(0 0 4px rgba(253, 244, 155, 0.75));
+}
+
 /* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
   html,
@@ -1238,7 +1430,9 @@ html:not([data-categories-enabled="true"]) [data-feature="categories"] {
   .trust-badge-2,
   .trust-badge-3,
   .heart-beat,
-  .trusted-glass-pill::after {
+  .trusted-glass-pill::after,
+  .checkout-success-badge,
+  .scoop-pin.is-active {
     animation: none !important;
   }
   .hero-underline-path {
@@ -1272,6 +1466,14 @@ html:not([data-categories-enabled="true"]) [data-feature="categories"] {
   .drawer-right,
   .sheet-bottom,
   .modal-center,
+  .checkout-modal,
+  .cart-progress-fill,
+  .upsell-card,
+  .coupon-ticket,
+  .checkout-radio-card,
+  .scoop-pin,
+  .scoop-card,
+  .scoop-connector-line,
   .overlay-backdrop,
   .desktop-dropdown,
   .toast-pill,

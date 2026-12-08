@@ -43,7 +43,7 @@
     };
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body class="bg-[#FAF8F0] text-[#342C80] antialiased overflow-x-clip">
   <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
@@ -858,37 +858,8 @@
 
             <!-- DESKTOP SEMICIRCULAR ARC (lg+) -->
             <div class="hidden lg:block relative h-[385px] xl:h-[415px]">
-              <!-- Signature Left -> Curve -> Right Rainbow Arc SVG -->
+              <!-- Decorative Corner Twinkle Stars (No Rainbow Curve) -->
               <svg id="essentials-arc-svg" viewBox="0 0 600 400" class="absolute inset-0 w-full h-full pointer-events-none select-none z-[5]" aria-hidden="true">
-                <defs>
-                  <linearGradient id="essentialsRainbowGrad" x1="0%" y1="50%" x2="100%" y2="50%">
-                    <stop offset="0%" stop-color="#FDF49B" />
-                    <stop offset="18%" stop-color="#61BB46" />
-                    <stop offset="35%" stop-color="#A3D6D9" />
-                    <stop offset="50%" stop-color="#342C80" />
-                    <stop offset="68%" stop-color="#A3D6D9" />
-                    <stop offset="84%" stop-color="#61BB46" />
-                    <stop offset="100%" stop-color="#EDE2B8" />
-                  </linearGradient>
-                  <filter id="essentialsArcGlow" x="-20%" y="-20%" width="140%" height="140%">
-                    <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#61BB46" flood-opacity="0.55" />
-                  </filter>
-                </defs>
-
-                <!-- Soft Dashed Rainbow Track -->
-                <path class="essentials-arc-track" d="M 68 312 C 42 182, 134 38, 300 38 C 466 38, 558 182, 532 312"
-                  fill="none" stroke="url(#essentialsRainbowGrad)" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 9" opacity="0.55" />
-
-                <!-- Active Progress Curve Sweeping Left -> Curve -> Right -->
-                <path id="essentials-arc-progress" class="essentials-arc-glow" d="M 68 312 C 42 182, 134 38, 300 38 C 466 38, 558 182, 532 312"
-                  fill="none" stroke="url(#essentialsRainbowGrad)" stroke-width="5.5" stroke-linecap="round" filter="url(#essentialsArcGlow)" />
-
-                <!-- Travelling Golden Sparkle Comet -->
-                <g id="essentials-arc-comet" class="essentials-arc-comet" transform="translate(68, 312)" opacity="0">
-                  <circle cx="0" cy="0" r="10" fill="#FDF49B" opacity="0.55" />
-                  <path d="M0 -8 L2.2 -2.2 L8 0 L2.2 2.2 L0 8 L-2.2 2.2 L-8 0 L-2.2 -2.2 Z" fill="#FFFFFF" stroke="#342C80" stroke-width="1.4" stroke-linejoin="round" />
-                </g>
-
                 <!-- Twinkling Kid-Friendly Decorative Corner Stars -->
                 <g class="sparkle-twinkle" style="--twinkle-delay: 0.2s" transform="translate(52, 42)">
                   <path d="M0 -7 L1.8 -1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8 -1.8 Z" fill="#61BB46" />
@@ -1215,6 +1186,185 @@
       </div>
     </section>
 
+    <!-- 5B. WHAT'S INSIDE EVERY ADD8 SCOOP -->
+    <section id="scoop-science" class="py-10 lg:py-14 bg-[#FAF8F0] scroll-mt-20 overflow-x-clip reveal">
+      <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
+        <!-- Centered Section Header -->
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#E8F6E3] border border-[#61BB46]/40 text-[11.5px] sm:text-xs lg:text-[13.5px] font-extrabold text-[#342C80]">
+            Pediatrician-Crafted Formula
+          </span>
+          <h2 class="mt-2.5 font-arco text-[20px] sm:text-[26px] lg:text-[31px] xl:text-[34px] leading-tight text-[#342C80]">
+            WHAT'S INSIDE EVERY <span class="text-[#61BB46]">ADD8 SCOOP</span>
+          </h2>
+          <p class="mt-2 text-xs sm:text-[15.5px] lg:text-[18.5px] font-bold text-[#676477]">
+            Only purposeful, clean-label nutrition your growing child needs — zero refined sugar, zero artificial fillers.
+          </p>
+          <div class="mt-4">
+            <button id="open-scoop-ingredients-btn" type="button"
+              class="btn-sheen btn-arrow inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-full bg-[#61BB46] hover:bg-[#FDF49B] text-[#342C80] font-display font-bold text-xs sm:text-sm lg:text-[15.5px] shadow-sm shadow-[#61BB46]/30 active:scale-95 transition">
+              <span>Explore Full Label</span>
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10h12M11 5l5 5-5 5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Responsive Interactive Diagram Stage -->
+        <div id="scoop-stage" class="relative mt-8 lg:mt-11 max-w-[1220px] mx-auto">
+          <!-- Desktop Orthogonal Dotted Connector SVG Overlay (z-20: sits cleanly over bowl edge & cocoa powder, below z-30 pins) -->
+          <svg id="scoop-connectors-svg" aria-hidden="true"
+            class="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-20 overflow-visible"
+            viewBox="0 0 1200 480" preserveAspectRatio="none">
+            <path data-scoop-line="moringa" d="M 388 125 L 542 125 L 542 175" fill="none" class="scoop-connector-line is-active" />
+            <path data-scoop-line="dha" d="M 812 125 L 664 125 L 664 182" fill="none" class="scoop-connector-line" />
+            <path data-scoop-line="probiotics" d="M 388 355 L 528 355 L 528 298" fill="none" class="scoop-connector-line" />
+            <path data-scoop-line="vitamins" d="M 812 355 L 650 355 L 650 305" fill="none" class="scoop-connector-line" />
+          </svg>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 items-stretch lg:items-center gap-3.5 sm:gap-4 lg:gap-7 relative">
+            <!-- Center Visual: Overhead Chocolate Superfood Blend Bowl (Top on Mobile/Tablet, Center on Desktop) -->
+            <div class="order-1 sm:col-span-2 lg:order-none lg:col-start-5 lg:col-span-4 lg:row-start-1 lg:row-span-2 flex flex-col items-center justify-center mb-1 sm:mb-2 lg:mb-0">
+              <div id="scoop-bowl-wrap" class="relative w-[232px] h-[232px] sm:w-[276px] sm:h-[276px] lg:w-[300px] lg:h-[300px] xl:w-[344px] xl:h-[344px] shrink-0">
+                <div class="scoop-bowl-frame relative z-10 w-full h-full overflow-hidden">
+                  <img src="assets/scoop-blend-overhead.png" alt="Overhead view of add8 rich chocolate superfood drink mix powder blend" width="760" height="760" loading="lazy"
+                    class="w-full h-full object-cover select-none pointer-events-none" />
+                </div>
+
+                <!-- Interactive Hotspot Pins (Numbers 1-4, z-30 above lines) -->
+                <button type="button" data-scoop-pin="moringa" aria-label="Highlight Moringa and Amla"
+                  style="top: 28%; left: 34%; transform: translate(-50%, -50%);"
+                  class="scoop-pin is-active absolute w-7 h-7 sm:w-8 sm:h-8 rounded-full font-ui text-[11px] sm:text-xs font-extrabold flex items-center justify-center z-30">
+                  1
+                </button>
+                <button type="button" data-scoop-pin="dha" aria-label="Highlight Algal DHA Omega-3"
+                  style="top: 30%; left: 68%; transform: translate(-50%, -50%);"
+                  class="scoop-pin absolute w-7 h-7 sm:w-8 sm:h-8 rounded-full font-ui text-[11px] sm:text-xs font-extrabold flex items-center justify-center z-30">
+                  2
+                </button>
+                <button type="button" data-scoop-pin="probiotics" aria-label="Highlight Prebiotics and Probiotics"
+                  style="top: 64%; left: 30%; transform: translate(-50%, -50%);"
+                  class="scoop-pin absolute w-7 h-7 sm:w-8 sm:h-8 rounded-full font-ui text-[11px] sm:text-xs font-extrabold flex items-center justify-center z-30">
+                  3
+                </button>
+                <button type="button" data-scoop-pin="vitamins" aria-label="Highlight Vitamins and Minerals"
+                  style="top: 66%; left: 64%; transform: translate(-50%, -50%);"
+                  class="scoop-pin absolute w-7 h-7 sm:w-8 sm:h-8 rounded-full font-ui text-[11px] sm:text-xs font-extrabold flex items-center justify-center z-30">
+                  4
+                </button>
+              </div>
+              <p class="mt-3 text-[11.5px] sm:text-xs lg:hidden font-bold text-[#676477]">Tap pins 1–4 or cards below to inspect ingredients</p>
+            </div>
+
+            <!-- Card 1: Moringa & Amla (Mobile #1, Tablet R1C1, Desktop Top-Left) -->
+            <article data-scoop-card="moringa" tabindex="0"
+              class="order-2 lg:order-none lg:col-start-1 lg:col-span-4 lg:row-start-1 scoop-card is-active relative z-10 rounded-[22px] p-4 sm:p-5 cursor-pointer focus:outline-none">
+              <div class="flex items-start gap-3.5">
+                <div class="relative shrink-0">
+                  <img src="assets/ing-moringa-amla.png" alt="Fresh green moringa leaves and Indian amla gooseberries" width="120" height="120" loading="lazy"
+                    class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-[#EDE2B8] bg-[#FAF8F0] shadow-sm" />
+                  <span class="absolute -top-1 -left-1 w-5 h-5 rounded-full bg-[#342C80] text-[#FDF49B] text-[10px] font-extrabold flex items-center justify-center border border-white">01</span>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-display text-base sm:text-[17px] lg:text-[19px] font-bold text-[#342C80] leading-snug">Moringa &amp; Amla</h3>
+                    <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-[#E8F6E3] text-[10px] font-extrabold text-[#342C80]">Immunity</span>
+                  </div>
+                  <p class="mt-1 text-xs sm:text-[13px] lg:text-[15px] font-semibold text-[#676477] leading-relaxed">
+                    Indian plant superfoods rich in natural vitamin C, iron, and gentle antioxidants for everyday immunity.
+                  </p>
+                  <button type="button" data-scoop-more="moringa"
+                    class="mt-2 inline-flex items-center gap-1 text-xs sm:text-[13px] font-extrabold text-[#342C80] underline decoration-[#61BB46] decoration-2 underline-offset-4 hover:text-[#61BB46] transition">
+                    <span>Know More</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2: Algal DHA (Mobile #2, Tablet R1C2, Desktop Top-Right) -->
+            <article data-scoop-card="dha" tabindex="0"
+              class="order-3 lg:order-none lg:col-start-9 lg:col-span-4 lg:row-start-1 scoop-card relative z-10 rounded-[22px] p-4 sm:p-5 cursor-pointer focus:outline-none">
+              <div class="flex items-start gap-3.5">
+                <div class="relative shrink-0">
+                  <img src="assets/ing-algal-dha.png" alt="Plant-based microalgae Omega-3 DHA" width="120" height="120" loading="lazy"
+                    class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-[#EDE2B8] bg-[#FAF8F0] shadow-sm" />
+                  <span class="absolute -top-1 -left-1 w-5 h-5 rounded-full bg-[#342C80] text-[#FDF49B] text-[10px] font-extrabold flex items-center justify-center border border-white">02</span>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-display text-base sm:text-[17px] lg:text-[19px] font-bold text-[#342C80] leading-snug">Algal DHA (Omega-3)</h3>
+                    <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-[#E2F3F4] text-[10px] font-extrabold text-[#342C80]">Brain Focus</span>
+                  </div>
+                  <p class="mt-1 text-xs sm:text-[13px] lg:text-[15px] font-semibold text-[#676477] leading-relaxed">
+                    100% vegetarian microalgae Omega-3 crafted to support growing focus, memory, and brain development.
+                  </p>
+                  <button type="button" data-scoop-more="dha"
+                    class="mt-2 inline-flex items-center gap-1 text-xs sm:text-[13px] font-extrabold text-[#342C80] underline decoration-[#61BB46] decoration-2 underline-offset-4 hover:text-[#61BB46] transition">
+                    <span>Know More</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3: Prebiotics + Probiotics (Mobile #3, Tablet R2C1, Desktop Bottom-Left) -->
+            <article data-scoop-card="probiotics" tabindex="0"
+              class="order-4 lg:order-none lg:col-start-1 lg:col-span-4 lg:row-start-2 scoop-card relative z-10 rounded-[22px] p-4 sm:p-5 cursor-pointer focus:outline-none">
+              <div class="flex items-start gap-3.5">
+                <div class="relative shrink-0">
+                  <img src="assets/ing-probiotics.png" alt="Creamy probiotic cultures with prebiotic oat fiber" width="120" height="120" loading="lazy"
+                    class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-[#EDE2B8] bg-[#FAF8F0] shadow-sm" />
+                  <span class="absolute -top-1 -left-1 w-5 h-5 rounded-full bg-[#342C80] text-[#FDF49B] text-[10px] font-extrabold flex items-center justify-center border border-white">03</span>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-display text-base sm:text-[17px] lg:text-[19px] font-bold text-[#342C80] leading-snug">Prebiotics + Probiotics</h3>
+                    <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-[#DFDEEF] text-[10px] font-extrabold text-[#342C80]">Gut Health</span>
+                  </div>
+                  <p class="mt-1 text-xs sm:text-[13px] lg:text-[15px] font-semibold text-[#676477] leading-relaxed">
+                    Dietary fiber paired with 1B kid-friendly active cultures for happy tummies and smooth nutrient absorption.
+                  </p>
+                  <button type="button" data-scoop-more="probiotics"
+                    class="mt-2 inline-flex items-center gap-1 text-xs sm:text-[13px] font-extrabold text-[#342C80] underline decoration-[#61BB46] decoration-2 underline-offset-4 hover:text-[#61BB46] transition">
+                    <span>Know More</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 4: Vitamins & Minerals (Mobile #4, Tablet R2C2, Desktop Bottom-Right) -->
+            <article data-scoop-card="vitamins" tabindex="0"
+              class="order-5 lg:order-none lg:col-start-9 lg:col-span-4 lg:row-start-2 scoop-card relative z-10 rounded-[22px] p-4 sm:p-5 cursor-pointer focus:outline-none">
+              <div class="flex items-start gap-3.5">
+                <div class="relative shrink-0">
+                  <img src="assets/ing-vitamins-minerals.png" alt="Natural whole food sources of vitamins and minerals" width="120" height="120" loading="lazy"
+                    class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-[#EDE2B8] bg-[#FAF8F0] shadow-sm" />
+                  <span class="absolute -top-1 -left-1 w-5 h-5 rounded-full bg-[#342C80] text-[#FDF49B] text-[10px] font-extrabold flex items-center justify-center border border-white">04</span>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-display text-base sm:text-[17px] lg:text-[19px] font-bold text-[#342C80] leading-snug">Vitamins &amp; Minerals</h3>
+                    <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-[#FDF49B] text-[10px] font-extrabold text-[#342C80]">Daily Growth</span>
+                  </div>
+                  <p class="mt-1 text-xs sm:text-[13px] lg:text-[15px] font-semibold text-[#676477] leading-relaxed">
+                    14 balanced micronutrients including Vitamin D3, Folic Acid, Calcium, and Zinc for steady daily growth.
+                  </p>
+                  <button type="button" data-scoop-more="vitamins"
+                    class="mt-2 inline-flex items-center gap-1 text-xs sm:text-[13px] font-extrabold text-[#342C80] underline decoration-[#61BB46] decoration-2 underline-offset-4 hover:text-[#61BB46] transition">
+                    <span>Know More</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 6. FOUNDER AND TRUST -->
     <section id="our-story" class="founder-trust-band relative py-7 lg:py-9 scroll-mt-20 overflow-x-clip reveal">
       <!-- Top-Right & Bottom-Left Natural Botanical Leaf Accents -->
@@ -1316,70 +1466,69 @@
     </section>
 
     <!-- 7. HOW IT WORKS: A SIMPLE DAILY RITUAL -->
-    <section id="how-it-works" class="py-6 lg:py-8 bg-[#FAF8F0] scroll-mt-20 overflow-x-clip reveal">
-      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
+    <section id="how-it-works" class="py-10 lg:py-14 bg-[#FAF8F0] scroll-mt-20 overflow-x-clip reveal">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
+        <!-- Editorial Section Heading -->
+        <h2 class="reveal-left font-arco text-[22px] sm:text-[28px] lg:text-[34px] leading-tight text-center sm:text-left text-[#342C80]">
+          HOW IT WORKS: <span class="text-[#61BB46]">A SIMPLE DAILY RITUAL.</span>
+        </h2>
 
-        <!-- Left: 3 Step Cards with Arrows -->
-        <div class="lg:col-span-8">
-          <h2 class="reveal-left font-arco text-[18px] sm:text-[22px] lg:text-[25px] text-center lg:text-left text-[#342C80]">
-            How It Works: <span class="text-[#61BB46]">A Simple Daily Ritual</span>
-          </h2>
-
-          <div class="stagger-group stagger-ltr grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5 mt-4">
-            <!-- Step 1 -->
-            <div class="stagger-item why-card card-lift card-shadow bg-white rounded-[18px] p-3 border border-[#D3D0DC] flex items-center gap-2.5 relative">
-              <span class="w-6 h-6 rounded-full bg-[#342C80] text-[#FDF49B] text-xs font-extrabold flex items-center justify-center shrink-0 shadow-sm">1</span>
-              <img src="assets/ritual-scoop.jpg" alt="Scoop the add8 superfood sachet" loading="lazy"
-                class="w-14 h-14 rounded-xl object-contain mix-blend-multiply shrink-0" />
-              <div class="min-w-0">
-                <h3 class="font-display text-[14px] lg:text-[16.5px] font-bold text-[#342C80] leading-tight">Scoop the Sachet</h3>
-              </div>
-              <span aria-hidden="true" class="hidden sm:flex w-6 h-6 rounded-full bg-[#FAF8F0] border border-[#D3D0DC] text-[#61BB46] items-center justify-center absolute -right-4 top-1/2 -translate-y-1/2 z-10 shadow-sm">
-                <svg class="w-3.5 h-3.5 step-arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 10h10M11 6l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
+        <!-- 3 Square Editorial Ritual Photo Cards -->
+        <div class="stagger-group stagger-ltr grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-5 lg:gap-7 mt-6 sm:mt-7">
+          <!-- Step 1: Scoop -->
+          <figure class="stagger-item group max-w-[360px] sm:max-w-none w-full mx-auto">
+            <div class="bg-white rounded-[24px] sm:rounded-[28px] aspect-square overflow-hidden border border-[#D3D0DC]/65 shadow-[0_10px_28px_rgba(52,44,128,0.06)] transition-transform duration-300 group-hover:-translate-y-1.5 flex items-center justify-center">
+              <img src="assets/ritual-scoop.jpg" alt="Wooden scoop pouring add8 chocolate superfood powder into a white ceramic bowl" loading="lazy"
+                class="w-full h-full object-contain p-3 sm:p-4 select-none transition-transform duration-300 group-hover:scale-[1.03]" />
             </div>
+            <figcaption class="mt-3 sm:mt-3.5 px-0.5">
+              <h3 class="font-display text-[19px] sm:text-[20px] lg:text-[23px] font-bold text-[#342C80] leading-tight">Scoop</h3>
+              <p class="mt-0.5 text-xs sm:text-[13.5px] lg:text-[15.5px] font-semibold text-[#676477]">Scoop 1 sachet</p>
+            </figcaption>
+          </figure>
 
-            <!-- Step 2 -->
-            <div class="stagger-item why-card card-lift card-shadow bg-white rounded-[18px] p-3 border border-[#D3D0DC] flex items-center gap-2.5 relative">
-              <span class="w-6 h-6 rounded-full bg-[#342C80] text-[#FDF49B] text-xs font-extrabold flex items-center justify-center shrink-0 shadow-sm">2</span>
-              <img src="assets/ritual-stir.jpg" alt="Stir into 150 to 200 ml milk" loading="lazy"
-                class="w-14 h-14 rounded-xl object-contain mix-blend-multiply shrink-0" />
-              <div class="min-w-0">
-                <h3 class="font-display text-[14px] lg:text-[16.5px] font-bold text-[#342C80] leading-tight">Stir into (150–200 ml)</h3>
-              </div>
-              <span aria-hidden="true" class="hidden sm:flex w-6 h-6 rounded-full bg-[#FAF8F0] border border-[#D3D0DC] text-[#61BB46] items-center justify-center absolute -right-4 top-1/2 -translate-y-1/2 z-10 shadow-sm">
-                <svg class="w-3.5 h-3.5 step-arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 10h10M11 6l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
+          <!-- Step 2: Stir -->
+          <figure class="stagger-item group max-w-[360px] sm:max-w-none w-full mx-auto">
+            <div class="bg-white rounded-[24px] sm:rounded-[28px] aspect-square overflow-hidden border border-[#D3D0DC]/65 shadow-[0_10px_28px_rgba(52,44,128,0.06)] transition-transform duration-300 group-hover:-translate-y-1.5 flex items-center justify-center">
+              <img src="assets/ritual-stir.jpg" alt="Spoon swirling smooth add8 chocolate drink inside a glass of milk" loading="lazy"
+                class="w-full h-full object-contain p-2 sm:p-3 select-none transition-transform duration-300 group-hover:scale-[1.03]" />
             </div>
+            <figcaption class="mt-3 sm:mt-3.5 px-0.5">
+              <h3 class="font-display text-[19px] sm:text-[20px] lg:text-[23px] font-bold text-[#342C80] leading-tight">Stir</h3>
+              <p class="mt-0.5 text-xs sm:text-[13.5px] lg:text-[15.5px] font-semibold text-[#676477]">Stir into 150–200 ml milk</p>
+            </figcaption>
+          </figure>
 
-            <!-- Step 3 -->
-            <div class="stagger-item why-card card-lift card-shadow bg-white rounded-[18px] p-3 border border-[#D3D0DC] flex items-center gap-2.5">
-              <span class="w-6 h-6 rounded-full bg-[#342C80] text-[#FDF49B] text-xs font-extrabold flex items-center justify-center shrink-0 shadow-sm">3</span>
-              <img src="assets/ritual-enjoy.jpg" alt="Happy child enjoying add8 chocolate drink" loading="lazy"
-                class="w-14 h-14 rounded-xl object-cover shrink-0" />
-              <div class="min-w-0">
-                <h3 class="font-display text-[14px] lg:text-[16.5px] font-bold text-[#342C80] leading-tight">Enjoy daily!</h3>
-              </div>
+          <!-- Step 3: Enjoy -->
+          <figure class="stagger-item group max-w-[360px] sm:max-w-none w-full mx-auto">
+            <div class="bg-white rounded-[24px] sm:rounded-[28px] aspect-square overflow-hidden border border-[#D3D0DC]/65 shadow-[0_10px_28px_rgba(52,44,128,0.06)] transition-transform duration-300 group-hover:-translate-y-1.5 flex items-center justify-center">
+              <img src="assets/ritual-enjoy.jpg" alt="Happy child smiling and sipping add8 chocolate superfood milk through a straw" loading="lazy"
+                class="w-full h-full object-cover object-top select-none transition-transform duration-300 group-hover:scale-[1.03]" />
             </div>
-          </div>
+            <figcaption class="mt-3 sm:mt-3.5 px-0.5">
+              <h3 class="font-display text-[19px] sm:text-[20px] lg:text-[23px] font-bold text-[#342C80] leading-tight">Enjoy</h3>
+              <p class="mt-0.5 text-xs sm:text-[13.5px] lg:text-[15.5px] font-semibold text-[#676477]">Enjoy daily!</p>
+            </figcaption>
+          </figure>
         </div>
 
-        <!-- Right: Best Start in Life Callout -->
-        <div class="reveal-right lg:col-span-4 flex items-center justify-center gap-3 text-center bg-[#EDE2B8]/50 rounded-[22px] px-5 py-4 lg:py-5 border border-[#D3D0DC] card-shadow">
-          <img src="assets/leaf-single.png" alt="" aria-hidden="true" loading="lazy" class="w-7 h-7 object-contain shrink-0" />
-          <div>
-            <p class="font-display text-[15px] sm:text-[17px] lg:text-[19px] font-bold text-[#342C80] leading-snug">
+        <!-- Bottom Row: Back to the top + Best start in life pill -->
+        <div class="mt-7 sm:mt-8 flex flex-col sm:flex-row items-center sm:items-center justify-between gap-4">
+          <a href="#home"
+            class="inline-flex items-center gap-1 text-sm sm:text-base lg:text-[17px] font-bold text-[#342C80] underline decoration-[#342C80]/75 underline-offset-4 hover:text-[#61BB46] hover:decoration-[#61BB46] transition">
+            Back to the top
+          </a>
+
+          <div class="reveal-right bg-[#EDE2B8]/50 rounded-full px-4 sm:px-5 py-2.5 border border-[#D3D0DC] inline-flex items-center gap-2.5 text-center shadow-sm">
+            <img src="assets/leaf-single.png" alt="" aria-hidden="true" loading="lazy" class="w-6 h-6 object-contain shrink-0" />
+            <p class="font-display text-[13.5px] sm:text-[15px] lg:text-[16.5px] font-bold text-[#342C80] leading-snug">
               Give your child the <span class="text-[#61BB46]">best start in life</span> with <span class="text-[#342C80] underline decoration-[#61BB46] decoration-2">add8!</span>
             </p>
-            <svg class="w-32 h-2 mx-auto mt-0.5 text-[#61BB46]" viewBox="0 0 130 8" preserveAspectRatio="none" fill="none">
-              <path d="M2 6C40 1.5 90 1.5 128 5.5" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+            <svg class="w-5 h-5 text-[#61BB46] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M12 20s-6.5-4-8.2-8.4C2.7 8.8 4.8 5.8 7.7 5.8c1.8 0 3.2 1 4.3 2.4 1.1-1.4 2.5-2.4 4.3-2.4 2.9 0 5 3 3.9 5.8C18.5 16 12 20 12 20Z" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
-          <svg class="w-6 h-6 text-[#61BB46] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M12 20s-6.5-4-8.2-8.4C2.7 8.8 4.8 5.8 7.7 5.8c1.8 0 3.2 1 4.3 2.4 1.1-1.4 2.5-2.4 4.3-2.4 2.9 0 5 3 3.9 5.8C18.5 16 12 20 12 20Z" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
         </div>
-
       </div>
     </section>
 
@@ -1714,31 +1863,116 @@
 
   <!-- 10C. SLIDE-OVER CART DRAWER -->
   <aside id="cart-drawer" aria-label="Shopping Cart" aria-hidden="true"
-    class="drawer-right fixed top-0 right-0 h-full w-[88%] max-w-[380px] bg-[#FAF8F0] z-50 shadow-2xl flex flex-col justify-between p-5">
-    <div class="flex items-center justify-between pb-4 border-b border-[#D3D0DC]">
-      <h3 class="font-display text-lg font-bold text-[#342C80]">Your Cart</h3>
-      <button id="cart-close-btn" type="button" aria-label="Close Cart"
-        class="w-8 h-8 rounded-full bg-[#DFDEEF] flex items-center justify-center text-[#342C80] hover:bg-[#EDE2B8] transition">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-          <path d="M6 6l12 12M18 6L6 18" />
-        </svg>
-      </button>
+    class="drawer-right fixed top-0 right-0 h-full w-[94%] max-w-[440px] bg-[#FAF8F0] z-50 shadow-2xl border-l border-[#D3D0DC] flex flex-col">
+    <!-- Fixed Header & Dual Milestone Progress -->
+    <div class="shrink-0 px-4 sm:px-5 pt-4 pb-3 border-b border-[#D3D0DC] bg-[#FAF8F0]">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <h3 class="font-arco text-[18px] text-[#342C80]">Your Cart</h3>
+          <span id="cart-count-pill" class="px-2.5 py-0.5 rounded-full bg-[#DFDEEF] text-[#342C80] text-[11px] font-extrabold">0 items</span>
+        </div>
+        <button id="cart-close-btn" type="button" aria-label="Close Cart"
+          class="w-8 h-8 rounded-full bg-[#DFDEEF] flex items-center justify-center text-[#342C80] hover:bg-[#EDE2B8] transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="cart-shipping-banner" class="mt-2.5 bg-[#E8F6E3] border border-[#61BB46]/40 rounded-2xl px-3 py-2">
+        <p id="shipping-note" class="text-[11.5px] font-bold text-[#342C80] leading-snug">Add ₹999+ for FREE priority delivery across India!</p>
+        <div class="cart-progress-track w-full h-2 rounded-full mt-1.5">
+          <div id="cart-progress-fill" class="cart-progress-fill h-full rounded-full" style="width: 0%;"></div>
+        </div>
+        <div class="flex items-center justify-between text-[10px] font-extrabold text-[#676477] mt-1">
+          <span id="cart-milestone-ship">₹999 Free Delivery</span>
+          <span id="cart-milestone-bundle">₹1,799 Extra 5% Off</span>
+        </div>
+      </div>
     </div>
 
-    <div class="mt-3 bg-[#E8F6E3] border border-[#61BB46]/40 rounded-2xl px-3.5 py-2.5">
-      <p id="shipping-note" class="text-[11.5px] font-bold text-[#342C80]">Add ₹999+ for FREE priority delivery across India!</p>
+    <!-- Scrollable Content: Cart Products, Upsell Rail, Coupons -->
+    <div class="flex-1 overflow-y-auto px-4 sm:px-5 py-3.5 space-y-4">
+      <!-- Cart Products List -->
+      <div id="cart-items-container" class="space-y-2.5"></div>
+
+      <!-- Upsell Section -->
+      <section id="cart-upsell-section" aria-label="Recommended Add-ons" class="pt-3 border-t border-[#D3D0DC]/80">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h4 class="font-display text-sm font-bold text-[#342C80]">Pair With Your Pack</h4>
+          <span class="px-2 py-0.5 rounded-full bg-[#FDF49B] text-[#342C80] text-[10px] font-extrabold">Popular Add-ons</span>
+        </div>
+        <div id="cart-upsell-track" class="h-scroll-rail no-scrollbar gap-2.5 py-0.5"></div>
+      </section>
+
+      <!-- Coupons & Offers Section -->
+      <section id="cart-coupon-section" aria-label="Coupons and Offers" class="pt-3 border-t border-[#D3D0DC]/80">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h4 class="font-display text-sm font-bold text-[#342C80]">Coupons &amp; Offers</h4>
+          <span class="text-[10.5px] font-bold text-[#676477]">Tap to apply</span>
+        </div>
+
+        <div id="cart-applied-coupon-banner" class="hidden mb-2.5 rounded-xl bg-[#E8F6E3] border border-[#61BB46] px-3 py-2 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-[#342C80] truncate">
+              <span id="cart-applied-code"></span> Applied
+            </div>
+            <div id="cart-applied-savings-text" class="text-[11px] font-bold text-[#61BB46]"></div>
+          </div>
+          <button id="cart-remove-coupon-btn" type="button"
+            class="shrink-0 px-2.5 py-1 rounded-full bg-white border border-[#D3D0DC] text-[10.5px] font-extrabold text-[#66322C] hover:bg-[#EDE2B8]/50 transition">
+            Remove
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <input id="cart-coupon-input" type="text" placeholder="Enter code (e.g. SUPER150)" autocomplete="off"
+            class="checkout-input flex-1 min-w-0 px-3 py-2 rounded-xl text-xs font-bold uppercase tracking-wide" />
+          <button id="cart-coupon-apply-btn" type="button"
+            class="shrink-0 px-3.5 py-2 rounded-xl bg-[#342C80] hover:bg-[#61BB46] text-[#FDF49B] hover:text-[#342C80] text-xs font-extrabold transition active:scale-95">
+            Apply
+          </button>
+        </div>
+        <p id="cart-coupon-feedback" class="hidden mt-1.5 text-[11px] font-bold"></p>
+
+        <div id="cart-coupon-list" class="mt-2.5 space-y-2"></div>
+      </section>
     </div>
 
-    <div id="cart-items-container" class="flex-1 overflow-y-auto py-4 space-y-3"></div>
+    <!-- Sticky Bottom Price Breakdown & Checkout CTA -->
+    <div id="cart-footer-summary" class="shrink-0 px-4 sm:px-5 pt-3 pb-4 border-t border-[#D3D0DC] bg-white/95 shadow-[0_-8px_24px_rgba(52,44,128,0.06)]">
+      <div id="cart-price-breakdown" class="space-y-1 text-xs font-bold text-[#676477] mb-2">
+        <div class="flex items-center justify-between">
+          <span>Total MRP</span>
+          <span id="cart-mrp" class="text-[#342C80]">₹0</span>
+        </div>
+        <div id="cart-product-discount-row" class="flex items-center justify-between">
+          <span>Product Discount</span>
+          <span id="cart-product-discount" class="text-[#61BB46] font-extrabold">-₹0</span>
+        </div>
+        <div id="cart-bundle-row" class="hidden flex items-center justify-between">
+          <span>Auto Bundle Discount (5%)</span>
+          <span id="cart-bundle-discount" class="text-[#61BB46] font-extrabold">-₹0</span>
+        </div>
+        <div id="cart-coupon-row" class="hidden flex items-center justify-between">
+          <span>Coupon (<span id="cart-summary-coupon-code"></span>)</span>
+          <span id="cart-coupon-discount" class="text-[#61BB46] font-extrabold">-₹0</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span>Delivery</span>
+          <span id="cart-delivery-fee" class="font-extrabold text-[#342C80]">FREE</span>
+        </div>
+      </div>
 
-    <div class="pt-4 border-t border-[#D3D0DC]">
-      <div class="flex items-center justify-between text-sm font-extrabold text-[#342C80] mb-3">
-        <span>Subtotal</span>
+      <div id="cart-savings-pill" class="hidden mb-2 px-3 py-1.5 rounded-xl bg-[#FDF49B] border border-[#EDE2B8] text-[11.5px] font-extrabold text-[#342C80] text-center"></div>
+
+      <div class="flex items-center justify-between text-sm sm:text-base font-extrabold text-[#342C80] mb-2.5 pt-1 border-t border-[#D3D0DC]/70">
+        <span>Total Payable</span>
         <span id="cart-subtotal">₹0</span>
       </div>
       <button id="checkout-btn" type="button"
-        class="w-full py-3.5 rounded-full bg-[#342C80] hover:bg-[#61BB46] text-[#FDF49B] hover:text-[#342C80] font-display font-bold text-sm shadow-md active:scale-95 transition">
-        Proceed to Checkout
+        class="btn-sheen w-full py-3 rounded-full bg-[#61BB46] hover:bg-[#FDF49B] text-[#342C80] font-display font-bold text-sm shadow-md shadow-[#61BB46]/25 active:scale-95 transition">
+        Proceed to Checkout →
       </button>
     </div>
   </aside>
@@ -1758,6 +1992,271 @@
     <div id="modal-body" class="mt-3 text-xs sm:text-sm leading-relaxed text-[#676477] font-semibold space-y-3"></div>
   </div>
 
+  <!-- 10F. CHECKOUT MODAL -->
+  <div id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title" aria-hidden="true"
+    class="checkout-modal fixed inset-x-3 sm:inset-x-6 top-1/2 max-w-[960px] mx-auto bg-[#FAF8F0] z-50 rounded-[26px] shadow-2xl border border-[#D3D0DC] max-h-[92vh] flex flex-col overflow-hidden">
+    <!-- Top Header Bar -->
+    <div class="shrink-0 px-4 sm:px-6 py-3.5 border-b border-[#D3D0DC] bg-white/95 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img src="assets/add8-logo.svg?v=2" alt="add8" width="84" height="32" class="h-6 sm:h-7 w-auto block shrink-0" />
+        <span class="text-[#D3D0DC] select-none">|</span>
+        <h3 id="checkout-modal-title" class="font-arco text-[15px] sm:text-[18px] text-[#342C80] truncate">Secure Checkout</h3>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="checkout-back-btn" type="button"
+          class="px-3 py-1.5 rounded-full bg-[#DFDEEF]/75 hover:bg-[#EDE2B8] text-[#342C80] text-[11.5px] sm:text-xs font-extrabold transition">
+          ← Back to Cart
+        </button>
+        <button id="checkout-close-btn" type="button" aria-label="Close Checkout"
+          class="w-8 h-8 rounded-full bg-[#DFDEEF] flex items-center justify-center text-[#342C80] hover:bg-[#EDE2B8] transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Checkout Form + Synced Summary View -->
+    <div id="checkout-main-view" class="flex-1 overflow-y-auto p-4 sm:p-6">
+      <div class="grid grid-cols-1 lg:grid-cols-[1.12fr_0.88fr] gap-5 items-start">
+        <!-- Left Column: Shipping, Delivery & Payment Form -->
+        <form id="checkout-form" novalidate class="space-y-4">
+          <!-- Contact & Shipping Details -->
+          <div class="bg-white border border-[#D3D0DC] rounded-[20px] p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-display text-sm sm:text-base font-bold text-[#342C80]">1. Contact &amp; Delivery Address</h4>
+              <span class="text-[11px] font-bold text-[#61BB46]">Fast Dispatch</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="sm:col-span-2">
+                <label for="co-name" class="block text-[11.5px] font-extrabold text-[#342C80] mb-1">Full Name *</label>
+                <input id="co-name" name="name" type="text" placeholder="e.g. Priya Sharma" autocomplete="name" required
+                  class="checkout-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold" />
+              </div>
+
+              <div>
+                <label for="co-phone" class="block text-[11.5px] font-extrabold text-[#342C80] mb-1">Mobile Number *</label>
+                <input id="co-phone" name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel" required
+                  class="checkout-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold" />
+              </div>
+
+              <div>
+                <label for="co-email" class="block text-[11.5px] font-extrabold text-[#342C80] mb-1">Email Address *</label>
+                <input id="co-email" name="email" type="email" placeholder="parent@example.com" autocomplete="email" required
+                  class="checkout-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold" />
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="co-address" class="block text-[11.5px] font-extrabold text-[#342C80] mb-1">House No., Building, Street Address *</label>
+                <input id="co-address" name="address" type="text" placeholder="Flat / Door No., Street, Landmark" autocomplete="street-address" required
+                  class="checkout-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold" />
+              </div>
+
+              <div>
+                <label for="co-city" class="block text-[11.5px] font-extrabold text-[#342C80] mb-1">City *</label>
+                <input id="co-city" name="city" type="text" placeholder="e.g. Bengaluru" autocomplete="address-level2" required
+                  class="checkout-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold" />
+              </div>
+
+              <div>
+                <label for="co-pincode" class="block text-[11.5px] font-extrabold text-[#342C80] mb-1">Pincode *</label>
+                <input id="co-pincode" name="pincode" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit pincode" autocomplete="postal-code" required
+                  class="checkout-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold" />
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="co-state" class="block text-[11.5px] font-extrabold text-[#342C80] mb-1">State *</label>
+                <input id="co-state" name="state" type="text" placeholder="e.g. Karnataka" autocomplete="address-level1" required
+                  class="checkout-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Delivery Option -->
+          <div class="bg-white border border-[#D3D0DC] rounded-[20px] p-4 sm:p-5 space-y-2.5">
+            <h4 class="font-display text-sm sm:text-base font-bold text-[#342C80]">2. Delivery Method</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label data-delivery-card="standard" class="checkout-radio-card is-selected rounded-2xl p-3 cursor-pointer flex items-start gap-2.5">
+                <input type="radio" name="deliveryMethod" value="standard" checked class="mt-0.5 accent-[#342C80]" />
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="text-xs font-extrabold text-[#342C80]">Standard Delivery</span>
+                    <span id="co-standard-fee-label" class="text-xs font-extrabold text-[#61BB46]">FREE</span>
+                  </div>
+                  <p class="text-[11px] font-semibold text-[#676477] mt-0.5">2–4 business days • Free ≥ ₹999</p>
+                </div>
+              </label>
+
+              <label data-delivery-card="express" class="checkout-radio-card rounded-2xl p-3 cursor-pointer flex items-start gap-2.5">
+                <input type="radio" name="deliveryMethod" value="express" class="mt-0.5 accent-[#342C80]" />
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="text-xs font-extrabold text-[#342C80]">Express Priority</span>
+                    <span class="text-xs font-extrabold text-[#342C80]">₹79</span>
+                  </div>
+                  <p class="text-[11px] font-semibold text-[#676477] mt-0.5">Next-day priority dispatch</p>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Payment Method -->
+          <div class="bg-white border border-[#D3D0DC] rounded-[20px] p-4 sm:p-5 space-y-2.5">
+            <h4 class="font-display text-sm sm:text-base font-bold text-[#342C80]">3. Payment Method</h4>
+            <div class="space-y-2">
+              <label data-payment-card="upi" class="checkout-radio-card is-selected rounded-2xl p-3 cursor-pointer flex items-center justify-between gap-2">
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <input type="radio" name="paymentMethod" value="upi" checked class="accent-[#342C80]" />
+                  <span>
+                    <span class="block text-xs font-extrabold text-[#342C80]">UPI — GPay / PhonePe / Paytm</span>
+                    <span class="block text-[11px] font-semibold text-[#676477]">Instant verification • Zero extra fee</span>
+                  </span>
+                </span>
+                <span class="px-2 py-0.5 rounded-full bg-[#E8F6E3] text-[#342C80] text-[10px] font-extrabold shrink-0">Recommended</span>
+              </label>
+
+              <label data-payment-card="card" class="checkout-radio-card rounded-2xl p-3 cursor-pointer flex items-center justify-between gap-2">
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <input type="radio" name="paymentMethod" value="card" class="accent-[#342C80]" />
+                  <span>
+                    <span class="block text-xs font-extrabold text-[#342C80]">Credit / Debit Card</span>
+                    <span class="block text-[11px] font-semibold text-[#676477]">Visa, Mastercard, RuPay accepted</span>
+                  </span>
+                </span>
+                <span class="text-[11px] font-extrabold text-[#61BB46] shrink-0">No Fee</span>
+              </label>
+
+              <label data-payment-card="cod" class="checkout-radio-card rounded-2xl p-3 cursor-pointer flex items-center justify-between gap-2">
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <input type="radio" name="paymentMethod" value="cod" class="accent-[#342C80]" />
+                  <span>
+                    <span class="block text-xs font-extrabold text-[#342C80]">Cash on Delivery</span>
+                    <span class="block text-[11px] font-semibold text-[#676477]">Pay in cash or UPI at doorstep</span>
+                  </span>
+                </span>
+                <span class="text-[11px] font-extrabold text-[#66322C] shrink-0">+₹29 fee</span>
+              </label>
+            </div>
+          </div>
+
+          <p id="co-form-error" role="alert" class="hidden rounded-xl bg-[#FEF2F2] border border-[#FECACA] px-3.5 py-2 text-xs font-extrabold text-[#B91C1C]"></p>
+        </form>
+
+        <!-- Right Column: Synced Order Summary, Coupons, Quick Upsell & Totals -->
+        <div class="bg-white border border-[#D3D0DC] rounded-[20px] p-4 sm:p-5 space-y-4 lg:sticky lg:top-0">
+          <div class="flex items-center justify-between">
+            <h4 class="font-display text-sm sm:text-base font-bold text-[#342C80]">Order Summary</h4>
+            <span id="checkout-item-count" class="px-2.5 py-0.5 rounded-full bg-[#DFDEEF] text-[#342C80] text-[11px] font-extrabold">0 items</span>
+          </div>
+
+          <!-- Products List -->
+          <div id="checkout-items-list" class="space-y-2.5 max-h-52 overflow-y-auto pr-1"></div>
+
+          <!-- Coupon Input & Applied Badge (Synced with Side Cart) -->
+          <div class="pt-3 border-t border-[#D3D0DC]/80 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-[#342C80]">Promo Code</span>
+              <span class="text-[10.5px] font-bold text-[#676477]">ADD8FIRST • SUPER150 • GROW20</span>
+            </div>
+
+            <div id="checkout-applied-coupon" class="hidden rounded-xl bg-[#E8F6E3] border border-[#61BB46] px-3 py-1.5 flex items-center justify-between gap-2">
+              <span id="checkout-applied-coupon-text" class="text-[11.5px] font-extrabold text-[#342C80]"></span>
+              <button id="checkout-remove-coupon-btn" type="button" class="text-[11px] font-extrabold text-[#66322C] hover:underline">Remove</button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <input id="checkout-coupon-input" type="text" placeholder="Have a coupon code?" autocomplete="off"
+                class="checkout-input flex-1 min-w-0 px-3 py-2 rounded-xl text-xs font-bold uppercase tracking-wide" />
+              <button id="checkout-coupon-apply-btn" type="button"
+                class="shrink-0 px-3.5 py-2 rounded-xl bg-[#342C80] hover:bg-[#61BB46] text-[#FDF49B] hover:text-[#342C80] text-xs font-extrabold transition">
+                Apply
+              </button>
+            </div>
+            <p id="checkout-coupon-feedback" class="hidden text-[11px] font-bold"></p>
+          </div>
+
+          <!-- Quick Add-On Upsell -->
+          <div id="checkout-upsell-wrap" class="pt-3 border-t border-[#D3D0DC]/80 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-[#342C80]">Quick Add-ons</span>
+              <span class="text-[10px] font-extrabold text-[#61BB46]">1-Click Pair</span>
+            </div>
+            <div id="checkout-upsell-list" class="space-y-2"></div>
+          </div>
+
+          <!-- Discounts & Payable Breakdown -->
+          <div id="checkout-totals" class="pt-3 border-t border-[#D3D0DC]/80 space-y-1.5 text-xs font-bold text-[#676477]">
+            <div class="flex items-center justify-between">
+              <span>Total MRP</span>
+              <span id="checkout-mrp" class="text-[#342C80]">₹0</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span>Product Discount</span>
+              <span id="checkout-product-discount" class="text-[#61BB46] font-extrabold">-₹0</span>
+            </div>
+            <div id="checkout-bundle-row" class="hidden flex items-center justify-between">
+              <span>Auto Bundle Discount (5%)</span>
+              <span id="checkout-bundle-discount" class="text-[#61BB46] font-extrabold">-₹0</span>
+            </div>
+            <div id="checkout-coupon-row" class="hidden flex items-center justify-between">
+              <span>Coupon (<span id="checkout-summary-coupon-code"></span>)</span>
+              <span id="checkout-coupon-discount" class="text-[#61BB46] font-extrabold">-₹0</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span>Delivery Fee</span>
+              <span id="checkout-delivery-fee" class="font-extrabold text-[#342C80]">FREE</span>
+            </div>
+            <div id="checkout-cod-row" class="hidden flex items-center justify-between">
+              <span>COD Handling Fee</span>
+              <span id="checkout-cod-fee" class="text-[#66322C] font-extrabold">+₹29</span>
+            </div>
+          </div>
+
+          <div id="checkout-savings-pill" class="hidden px-3 py-1.5 rounded-xl bg-[#FDF49B] border border-[#EDE2B8] text-[11.5px] font-extrabold text-[#342C80] text-center"></div>
+
+          <div class="flex items-center justify-between text-base font-extrabold text-[#342C80] pt-1 border-t border-[#D3D0DC]/70">
+            <span>Amount Payable</span>
+            <span id="checkout-grand-total">₹0</span>
+          </div>
+
+          <button id="place-order-btn" type="button" form="checkout-form"
+            class="btn-sheen w-full py-3.5 rounded-full bg-[#61BB46] hover:bg-[#FDF49B] text-[#342C80] font-display font-bold text-sm shadow-md shadow-[#61BB46]/25 active:scale-95 transition">
+            Place Order — ₹0 →
+          </button>
+
+          <p class="text-[10.5px] font-bold text-[#676477] text-center">
+            100% Authentic • Pediatrician-Formulated • Easy 7-Day Returns
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Confirmation View -->
+    <div id="checkout-success" class="hidden flex-1 overflow-y-auto p-6 sm:p-10 text-center">
+      <div class="max-w-md mx-auto space-y-4">
+        <div class="checkout-success-badge w-16 h-16 rounded-full bg-[#61BB46] text-[#342C80] mx-auto flex items-center justify-center shadow-lg shadow-[#61BB46]/30">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12.5 9.5 17 19 7" />
+          </svg>
+        </div>
+
+        <div>
+          <span id="co-success-order-id" class="inline-block px-3 py-1 rounded-full bg-[#DFDEEF] text-[#342C80] text-xs font-extrabold tracking-wide"></span>
+          <h4 class="font-arco text-xl sm:text-2xl text-[#342C80] mt-2">Order Confirmed!</h4>
+          <p id="co-success-meta" class="text-xs sm:text-sm font-bold text-[#676477] mt-1.5"></p>
+        </div>
+
+        <div id="co-success-summary" class="bg-white border border-[#D3D0DC] rounded-2xl p-4 text-left space-y-2 text-xs font-bold text-[#342C80]"></div>
+
+        <button id="co-continue-btn" type="button"
+          class="btn-sheen w-full sm:w-auto px-8 py-3 rounded-full bg-[#61BB46] hover:bg-[#FDF49B] text-[#342C80] font-display font-bold text-sm shadow-md active:scale-95 transition">
+          Continue Shopping →
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- FLOATING BACK TO TOP BUTTON -->
   <button id="back-to-top-btn" type="button" aria-label="Back to top"
     class="back-to-top fixed bottom-5 right-4 sm:right-6 z-40 w-11 h-11 rounded-full bg-[#342C80] hover:bg-[#61BB46] text-[#FDF49B] hover:text-[#342C80] shadow-lg border-2 border-[#EDE2B8] flex items-center justify-center active:scale-95">
@@ -1771,6 +2270,6 @@
     class="toast-pill fixed bottom-5 left-1/2 z-[60] bg-[#342C80] text-[#FDF49B] border border-[#EDE2B8]/35 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-xl whitespace-nowrap max-w-[90vw] truncate">
   </div>
 
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=17"></script>
 </body>
 </html>
