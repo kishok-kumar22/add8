@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <symbol id="nutrition" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 12.5c0-4 2.7-7 6.5-7.4-.2 3.8-2.9 6.8-6.5 7.4Z" fill="#61BB46" stroke="#166534" stroke-width="1.5" />
+    <path d="M10.2 12.5c-.5-2.6-2.3-4.3-5-4.7.4 2.6 2.1 4.3 5 4.7Z" fill="#4ADE80" stroke="#166534" stroke-width="1.5" />
+    <circle cx="8.8" cy="10.2" r="2.2" fill="#E11D48" stroke="#9F1239" stroke-width="1.3" />
+    <path d="M3.2 12.5h17.6c-.5 4.7-4.1 8-8.8 8s-8.3-3.3-8.8-8Z" fill="#FF7A45" stroke="#9A3412" stroke-width="1.5" />
+    <path d="M6.2 14.5h5.2" stroke="#FFD6BA" stroke-width="1.6" />
+  </symbol>
+  <symbol id="growth" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="12" cy="20.4" rx="6.2" ry="1.8" fill="#8D5524" />
+    <path d="M12 20V11" stroke="#15803D" stroke-width="2.2" />
+    <path d="M12 12.2c0-4.2 3-7.2 7.4-7.4-.2 4.3-3.2 7.2-7.4 7.4Z" fill="#4ADE80" stroke="#14532D" stroke-width="1.5" />
+    <path d="M12 15c0-3.2-2.3-5.6-6-5.8.2 3.5 2.6 5.6 6 5.8Z" fill="#16A34A" stroke="#14532D" stroke-width="1.5" />
+    <path d="M6 4.2l.7 1.4 1.4.7-1.4.7L6 8.4l-.7-1.4-1.4-.7 1.4-.7Z" fill="#FACC15" />
+  </symbol>
+  <symbol id="immunity" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2.8 19.4 5.8v5.4c0 4.6-3.1 8.4-7.4 10-4.3-1.6-7.4-5.4-7.4-10V5.8L12 2.8Z" fill="#F472B6" stroke="#9D174D" stroke-width="1.5" />
+    <path d="M12 2.8v18.4c4.3-1.6 7.4-5.4 7.4-10V5.8L12 2.8Z" fill="#DB2777" />
+    <path d="M12 2.8 19.4 5.8v5.4c0 4.6-3.1 8.4-7.4 10-4.3-1.6-7.4-5.4-7.4-10V5.8L12 2.8Z" stroke="#9D174D" stroke-width="1.5" />
+    <path d="m8.8 12.1 2.3 2.3 4.3-4.5" stroke="#FFFFFF" stroke-width="2.4" />
+  </symbol>
+  <symbol id="energy" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13.8 2.4 5.4 13.4h5.7l-1.2 8.2 8.7-11h-5.8l1-8.2Z" fill="#FDE047" stroke="#92400E" stroke-width="1.5" />
+    <path d="M12.8 10.6h5.8l-8.7 11 1.2-8.2H9.6l3.2-2.8Z" fill="#F59E0B" />
+    <path d="M13.8 2.4 5.4 13.4h5.7l-1.2 8.2 8.7-11h-5.8l1-8.2Z" stroke="#92400E" stroke-width="1.5" />
+  </symbol>
+  <symbol id="learning" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2.6" y="6.2" width="18.8" height="13.8" rx="2" fill="#342C80" />
+    <path d="M3.8 5.2c2.8-.9 5.5-.5 8.2 1.2v12.4c-2.7-1.6-5.4-2-8.2-1.1V5.2Z" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.5" />
+    <path d="M20.2 5.2c-2.8-.9-5.5-.5-8.2 1.2v12.4c2.7-1.6 5.4-2 8.2-1.1V5.2Z" fill="#93C5FD" stroke="#1E3A8A" stroke-width="1.5" />
+    <path d="M5.8 9.2h3.6M5.8 12.2h3.4M14.6 9.2h3.4M14.6 12.2h3.2" stroke="#1E40AF" stroke-width="1.4" />
+    <path d="M13.5 5.4v5.2l1.4-1.1 1.4 1.1V4.8" fill="#FACC15" stroke="#B45309" stroke-width="1.1" />
+  </symbol>
+  <symbol id="happiness" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9" fill="#FCD34D" stroke="#D97706" stroke-width="1.5" />
+    <circle cx="7.4" cy="13.2" r="1.5" fill="#FB7185" opacity="0.7" />
+    <circle cx="16.6" cy="13.2" r="1.5" fill="#FB7185" opacity="0.7" />
+    <circle cx="9.2" cy="10" r="1.1" fill="#342C80" />
+    <circle cx="14.8" cy="10" r="1.1" fill="#342C80" />
+    <path d="M8.4 13.8c1 1.9 2.2 2.8 3.6 2.8s2.6-.9 3.6-2.8" stroke="#342C80" stroke-width="2" />
+  </symbol>
+  <symbol id="care" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 20.2s-7.6-4.5-8.8-9.5C2.3 7.3 4.6 4.5 7.5 4.5c1.9 0 3.3 1.1 4.5 2.7 1.2-1.6 2.6-2.7 4.5-2.7 2.9 0 5.2 2.8 4.3 6.2-1.2 5-8.8 9.5-8.8 9.5Z" fill="#E11D48" stroke="#9F1239" stroke-width="1.5" />
+    <path d="M12 7.2c-1.2-1.6-2.6-2.7-4.5-2.7-2.9 0-5.2 2.8-4.3 6.2 1.2 5 8.8 9.5 8.8 9.5V7.2Z" fill="#FB7185" />
+    <path d="M12 20.2s-7.6-4.5-8.8-9.5C2.3 7.3 4.6 4.5 7.5 4.5c1.9 0 3.3 1.1 4.5 2.7 1.2-1.6 2.6-2.7 4.5-2.7 2.9 0 5.2 2.8 4.3 6.2-1.2 5-8.8 9.5-8.8 9.5Z" stroke="#9F1239" stroke-width="1.5" />
+    <path d="M6.3 8.1a2.4 2.4 0 0 1 2-1.2" stroke="#FFFFFF" stroke-width="1.7" />
+  </symbol>
+</svg>

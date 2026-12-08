@@ -1,2097 +1,2225 @@
-// --- Feature Flags ---
-// Flip `categories` or `placeOrder` to `true` when ready to enable them.
-const ADD8_FEATURES = {
-  categories: false,
-  placeOrder: false,
-  ...(window.ADD8_FEATURES || {}),
-};
-window.ADD8_FEATURES = ADD8_FEATURES;
+(() => {
+  'use strict';
 
-document.addEventListener('DOMContentLoaded', () => {
+  /* ---------------------------------------------------------
+   * FEATURE FLAGS
+   * --------------------------------------------------------- */
+  const DEFAULT_FEATURES = {
+    categories: false,
+    placeOrder: false,
+  };
+  const ADD8_FEATURES = {
+    ...DEFAULT_FEATURES,
+    ...(window.ADD8_FEATURES || {}),
+  };
+
   function applyCategoryFeatureFlag() {
     const enabled = Boolean(ADD8_FEATURES.categories);
     document.documentElement.dataset.categoriesEnabled = String(enabled);
-    document.querySelectorAll('[data-feature="categories"]').forEach((el) => {
-      el.hidden = !enabled;
-      if (enabled) {
-        el.removeAttribute('aria-hidden');
-      } else {
-        el.setAttribute('aria-hidden', 'true');
-      }
-    });
+    const catSection = document.getElementById('categories');
+    if (catSection) {
+      catSection.hidden = !enabled;
+      catSection.setAttribute('aria-hidden', String(!enabled));
+    }
   }
-  applyCategoryFeatureFlag();
 
-  // --- Data ---
-  const essentialsData = {
-    dha: {
-      title: 'Algal DHA',
-      badge: 'Brain Development',
-      desc: 'Plant-based Omega-3 from algae that gently nourishes focus, memory, and healthy brain development.',
-      iconBg: 'bg-[#DFDEEF]',
-    },
-    folic: {
-      title: 'Folic Acid',
-      badge: 'Health & Growth',
-      desc: 'Supports healthy cell renewal, energy metabolism, and steady physical growth during active childhood years.',
-      iconBg: 'bg-[#E8F6E3]',
-    },
-    prebiotics: {
-      title: 'Prebiotics',
-      badge: 'Gut Health',
-      desc: 'Natural dietary fibers that feed friendly gut bacteria and support smooth daily nutrient absorption.',
-      iconBg: 'bg-[#EDE2B8]/70',
-    },
-    moringa: {
-      title: 'Moringa',
-      badge: 'Immunity',
-      desc: 'Traditional Indian superfood leaf rich in plant antioxidants and natural iron to support daily immunity.',
-      iconBg: 'bg-[#E8F6E3]',
-    },
-    probiotics: {
-      title: 'Probiotics',
-      badge: 'Digestive Health',
-      desc: 'Kid-friendly active cultures that help keep delicate tummies balanced, comfortable, and happy every day.',
-      iconBg: 'bg-[#DFDEEF]',
-    },
-    vitamins: {
-      title: 'Vitamins',
-      badge: 'Overall Health',
-      desc: 'Thoughtfully balanced A, B-complex, C, and D vitamins to bridge everyday nutrition gaps for picky eaters.',
-      iconBg: 'bg-[#FDF49B]/70',
-    },
-    minerals: {
-      title: 'Minerals',
-      badge: 'Strong Bones',
-      desc: 'Bioavailable calcium, zinc, and magnesium to help build strong bones, teeth, and active muscles.',
-      iconBg: 'bg-[#E2F3F4]',
-    },
-  };
-
-  const fallbackProducts = [
-    { id: 'add8-superfood-choco-30', name: 'Superfood Drink Mix', subtitle: 'Double Chocolate • 450 g (30 Sachets)', audience: 'Kids • 4–12 Yrs', avatar: 'boy', price: 1299, mrp: 1499, discount: '13% off', category: 'superfood-mix', group: 'drinks', image: 'assets/prod-superfood-choco.svg' },
-    { id: 'add8-junior-trial-15', name: 'Junior Superfood Starter', subtitle: 'Rich Chocolate • 225 g (15 Sachets)', audience: 'Junior • 2–6 Yrs', avatar: 'toddler', price: 749, mrp: 849, discount: '12% off', category: 'junior-packs', group: 'drinks', image: 'assets/prod-junior-starter.svg' },
-    { id: 'add8-growth-protein', name: 'Growth+ Supermilk Mix', subtitle: 'Belgian Cocoa • 400 g', audience: 'Kids • 7–14 Yrs', avatar: 'girl', price: 899, mrp: 999, discount: '10% off', category: 'growth-protein', group: 'growth', image: 'assets/prod-growth-protein.svg' },
-    { id: 'add8-kids-gummies', name: 'Daily Immunity Gummies', subtitle: 'Mixed Berry • 60 Gummies', audience: 'Kids • 3–12 Yrs', avatar: 'girl', price: 549, mrp: 649, discount: '15% off', category: 'kids-gummies', group: 'snacks', image: 'assets/prod-kids-gummies.svg' },
-    { id: 'add8-choco-spread', name: 'Superfood Choco Spread', subtitle: 'Hazelnut Cocoa • 300 g', audience: 'Family • 2+ Yrs', avatar: 'boy', price: 449, mrp: 525, discount: '14% off', category: 'choco-spread', group: 'snacks', image: 'assets/prod-choco-spread.svg' },
-    { id: 'add8-active-kids', name: 'Active Kids Energy Mix', subtitle: 'Choco Malt • 400 g', audience: 'Active • 8–14 Yrs', avatar: 'boy', price: 849, mrp: 949, discount: '11% off', category: 'active-kids', group: 'growth', image: 'assets/prod-active-kids.svg' },
-    { id: 'add8-hydration', name: 'Sparkling Hydration Mix', subtitle: 'Tangy Orange • 10 Sachets', audience: 'Playtime • 4–14 Yrs', avatar: 'girl', price: 399, mrp: 460, discount: '13% off', category: 'hydration', group: 'wellness', image: 'assets/prod-hydration.svg' },
-    { id: 'add8-moms-care', name: 'Moms Daily Care Mix', subtitle: 'Saffron Vanilla • 400 g', audience: 'Moms • Daily Care', avatar: 'mom', price: 949, mrp: 1099, discount: '14% off', category: 'moms-care', group: 'wellness', image: 'assets/prod-moms-care.svg' },
-  ];
-
-  let catalogProducts = [...fallbackProducts];
-
-  const packs = {
-    15: {
-      id: 'add8-junior-trial-15',
-      packKey: '15',
-      name: 'Junior Superfood Starter',
-      subtitle: 'Rich Chocolate • 225 g (15 Sachets)',
+  /* ---------------------------------------------------------
+   * STATIC STOREFRONT DATA
+   * --------------------------------------------------------- */
+  const FALLBACK_PRODUCTS = [
+    {
+      id: 'add8-superfood-chocolate-3-7',
+      name: 'Superfood Drink Mix',
+      flavour: 'Chocolate',
+      subtitle: 'Chocolate \u2022 10 g sachet \u2022 15 Sachets',
+      audience: 'Kids \u2022 3\u20137 Yrs',
+      avatar: 'toddler',
       price: 749,
       mrp: 849,
-      img: 'assets/prod-junior-starter.svg',
+      discount: '12% off',
+      category: 'superfood-mix',
+      group: '3-7',
+      badge: 'Most loved',
+      image: 'assets/prod-superfood-choco.svg',
     },
-    30: {
-      id: 'add8-superfood-choco-30',
-      packKey: '30',
+    {
+      id: 'add8-superfood-vanilla-3-7',
       name: 'Superfood Drink Mix',
-      subtitle: 'Double Chocolate • 450 g (30 Sachets)',
+      flavour: 'Vanilla',
+      subtitle: 'Vanilla \u2022 10 g sachet \u2022 15 Sachets',
+      audience: 'Kids \u2022 3\u20137 Yrs',
+      avatar: 'toddler',
+      price: 749,
+      mrp: 849,
+      discount: '12% off',
+      category: 'superfood-mix',
+      group: '3-7',
+      image: 'assets/prod-superfood-vanilla.svg',
+    },
+    {
+      id: 'add8-superfood-strawberry-3-7',
+      name: 'Superfood Drink Mix',
+      flavour: 'Strawberry',
+      subtitle: 'Strawberry \u2022 10 g sachet \u2022 15 Sachets',
+      audience: 'Kids \u2022 3\u20137 Yrs',
+      avatar: 'toddler',
+      price: 749,
+      mrp: 849,
+      discount: '12% off',
+      category: 'superfood-mix',
+      group: '3-7',
+      image: 'assets/prod-superfood-strawberry.svg',
+    },
+    {
+      id: 'add8-superfood-chocolate-8-12',
+      name: 'Superfood Drink Mix',
+      flavour: 'Chocolate',
+      subtitle: 'Chocolate \u2022 15 g sachet \u2022 30 Sachets',
+      audience: 'Kids \u2022 8\u201312 Yrs',
+      avatar: 'boy',
       price: 1299,
       mrp: 1499,
-      img: 'assets/prod-superfood-choco.svg',
+      discount: '13% off',
+      category: 'superfood-mix',
+      group: '8-12',
+      badge: 'Most loved',
+      image: 'assets/prod-superfood-choco.svg',
+    },
+    {
+      id: 'add8-superfood-vanilla-8-12',
+      name: 'Superfood Drink Mix',
+      flavour: 'Vanilla',
+      subtitle: 'Vanilla \u2022 15 g sachet \u2022 30 Sachets',
+      audience: 'Kids \u2022 8\u201312 Yrs',
+      avatar: 'boy',
+      price: 1299,
+      mrp: 1499,
+      discount: '13% off',
+      category: 'superfood-mix',
+      group: '8-12',
+      image: 'assets/prod-superfood-vanilla.svg',
+    },
+    {
+      id: 'add8-superfood-strawberry-8-12',
+      name: 'Superfood Drink Mix',
+      flavour: 'Strawberry',
+      subtitle: 'Strawberry \u2022 15 g sachet \u2022 30 Sachets',
+      audience: 'Kids \u2022 8\u201312 Yrs',
+      avatar: 'boy',
+      price: 1299,
+      mrp: 1499,
+      discount: '13% off',
+      category: 'superfood-mix',
+      group: '8-12',
+      image: 'assets/prod-superfood-strawberry.svg',
+    },
+  ];
+
+  const PACK_CATALOG = {
+    15: {
+      id: 'add8-superfood-chocolate-3-7',
+      label: '15 sachets',
+      sub: '15-day trial pack',
+      price: 749,
+    },
+    30: {
+      id: 'add8-superfood-chocolate-8-12',
+      label: '30 sachets',
+      sub: '30-day pack',
+      price: 1299,
     },
   };
 
-  const FREE_SHIPPING_THRESHOLD = 999;
-  const BUNDLE_DISCOUNT_THRESHOLD = 1799;
-  const BUNDLE_DISCOUNT_RATE = 0.05;
-  const STANDARD_SHIPPING_FEE = 49;
-  const EXPRESS_SHIPPING_FEE = 79;
-  const COD_HANDLING_FEE = 29;
+  const UPSELL_ADDONS = [
+    {
+      id: 'add8-superfood-vanilla-3-7',
+      title: 'Vanilla Trial Pack',
+      meta: '15 sachets \u2022 Mild creamy taste',
+      tag: 'Sibling Fave',
+      price: 749,
+      mrp: 849,
+      image: 'assets/prod-superfood-vanilla.svg',
+    },
+    {
+      id: 'add8-superfood-strawberry-3-7',
+      title: 'Strawberry Trial Pack',
+      meta: '15 sachets \u2022 Natural berry blend',
+      tag: 'New',
+      price: 749,
+      mrp: 849,
+      image: 'assets/prod-superfood-strawberry.svg',
+    },
+  ];
 
-  const COUPONS = {
-    ADD8FIRST: {
+  const COUPONS = [
+    {
       code: 'ADD8FIRST',
+      title: '10% Off First Order',
+      desc: 'Save 10% up to \u20B9250 on orders above \u20B9599',
       type: 'percent',
       value: 10,
       maxDiscount: 250,
-      minOrder: 699,
-      label: 'First Order Offer',
-      desc: '10% off orders ₹699+ (up to ₹250)',
+      minOrder: 599,
     },
-    SUPER150: {
+    {
       code: 'SUPER150',
+      title: 'Flat \u20B9150 Off',
+      desc: 'Instant \u20B9150 off on orders above \u20B91,199',
       type: 'flat',
       value: 150,
       minOrder: 1199,
-      label: 'Superfood Saver',
-      desc: 'Flat ₹150 off orders ₹1,199+',
     },
-    GROW20: {
+    {
       code: 'GROW20',
+      title: '20% Family Pack Off',
+      desc: 'Save 20% up to \u20B9500 on orders above \u20B91,799',
       type: 'percent',
       value: 20,
       maxDiscount: 500,
-      minOrder: 1999,
-      label: 'Family Pack Deal',
-      desc: '20% off orders ₹1,999+ (up to ₹500)',
+      minOrder: 1799,
+    },
+  ];
+
+  const ESSENTIALS = {
+    nutrition: {
+      title: 'Nutrition',
+      badge: 'Everyday nourishment',
+      desc: 'The everyday goodness a growing body runs on, from greens, fruit and Indian superfoods like moringa and amla.',
+      highlights: ['Moringa & Amla', 'Whole-food greens', 'Clean daily nourishment'],
+    },
+    growth: {
+      title: 'Growth',
+      badge: 'Healthy development',
+      desc: 'Vitamin D3, K2, calcium and magnesium to support healthy bones and development, at their own pace.',
+      highlights: ['Vitamin D3 + K2', 'Calcium & Magnesium', 'Steady bone strength'],
+    },
+    immunity: {
+      title: 'Immunity',
+      badge: 'Immune-system support',
+      desc: 'Vitamins C, D, A and E with zinc and selenium, to support normal immune function all through the school term.',
+      highlights: ['Vitamins C, D, A & E', 'Zinc & Selenium', 'Year-round school readiness'],
+    },
+    energy: {
+      title: 'Energy',
+      badge: 'Active childhood',
+      desc: 'B vitamins that help turn food into usable energy for school, sport and play.',
+      highlights: ['Active B-complex', 'Clean metabolism', 'Fuel for sport & play'],
+    },
+    learning: {
+      title: 'Learning',
+      badge: 'Cognitive development',
+      desc: 'Vegetarian algal DHA, B vitamins and iodine for curious, growing minds.',
+      highlights: ['Vegan Algal DHA', 'Iodine + B vitamins', 'Focus & memory support'],
+    },
+    happiness: {
+      title: 'Happiness',
+      badge: 'Emotional wellbeing',
+      desc: 'A treat-like taste and a small daily ritual they look forward to.',
+      highlights: ['Kid-loved chocolaty taste', 'Happy milk routine', 'Zero fussy mornings'],
+    },
+    care: {
+      title: 'Care',
+      badge: 'Everyday protection',
+      desc: 'Prebiotic fibre, three probiotic strains and a clean label with no refined sugar.',
+      highlights: ['1.5 g Prebiotic fibre', '1B CFU Probiotics', 'Zero refined sugar'],
     },
   };
 
-  // --- State ---
-  let cart = [];
-  let selectedPack = '30';
-  let shopQty = 1;
-  let toastTimer = null;
-  let appliedCouponCode = null;
+  const ESSENTIAL_KEYS = Object.keys(ESSENTIALS);
+
+  const SCOOP_PILLARS = [
+    {
+      key: 'moringa',
+      pillar: 'Superfood',
+      name: 'Moringa & Amla',
+      copy: 'Indian plant superfoods rich in natural vitamin C, iron and gentle antioxidants for everyday immunity.',
+      dose: '250 mg per sachet',
+      img: 'assets/ing-moringa-amla.png',
+      supports: ['nutrition', 'immunity', 'energy'],
+      story: [
+        'Traditional Indian superfoods standardised cleanly for young palates without bitter herbal aftertaste.',
+        'Delivers plant phytonutrients alongside natural vitamin C that works hand-in-hand with iron absorption.',
+      ],
+    },
+    {
+      key: 'dha',
+      pillar: 'Cognitive',
+      name: 'Algal DHA (Omega-3)',
+      copy: '100% vegetarian microalgae Omega-3 crafted to support growing focus, memory and brain development.',
+      dose: '40 mg per sachet',
+      img: 'assets/ing-algal-dha.png',
+      supports: ['learning', 'growth'],
+      story: [
+        'Pure vegetarian microalgae source — zero fishy smell, zero heavy-metal risk.',
+        'Micro-encapsulated powder disperses evenly into warm or chilled milk with gentle stirring.',
+      ],
+    },
+    {
+      key: 'probiotics',
+      pillar: 'Digestive',
+      name: 'Prebiotics + Probiotics',
+      copy: 'Dietary fibre paired with 1B kid-friendly active cultures for happy tummies and smooth nutrient absorption.',
+      dose: '1.5 g fibre + 1B CFU',
+      img: 'assets/ing-probiotics.png',
+      supports: ['nutrition', 'happiness', 'care'],
+      story: [
+        'Gentle chicory-root inulin feeds beneficial gut flora without harsh bulking.',
+        'Spore-forming friendly cultures stay stable in dry nitrogen-flushed sachets until mixed into milk.',
+      ],
+    },
+    {
+      key: 'vitamins',
+      pillar: 'Immunity',
+      name: 'Vitamins & Minerals',
+      copy: '14 balanced micronutrients including vitamin D3, folic acid, calcium and zinc for steady daily growth.',
+      dose: '14 vitamins & minerals',
+      img: 'assets/ing-vitamins-minerals.png',
+      supports: ['immunity', 'growth', 'energy', 'care'],
+      story: [
+        'Formulated specifically for 3\u20137 and 8\u201312 age nutritional requirements without megadoses.',
+        'Includes Vitamin D3 + K2, Zinc, Iron, Iodine and full B-complex for balanced daily resilience.',
+      ],
+    },
+  ];
+
+  const BENEFIT_LABELS = {
+    nutrition: 'Nutrition',
+    growth: 'Growth',
+    immunity: 'Immunity',
+    energy: 'Energy',
+    learning: 'Learning',
+    happiness: 'Happiness',
+    care: 'Care',
+  };
+
+  /* ---------------------------------------------------------
+   * DOM & STATE
+   * --------------------------------------------------------- */
+  const CART_STORAGE_KEY = 'add8_cart_v2';
+  const COUPON_STORAGE_KEY = 'add8_coupon_v2';
+
+  let products = [...FALLBACK_PRODUCTS];
+  let activeAgeGroup = '3-7';
+  let activeEssential = 'nutrition';
+  let activePillarKey = 'moringa';
+  let wheelTurn = 0;
+  let lastFocusedTrigger = null;
+
+  let cart = loadJSON(CART_STORAGE_KEY, []);
+  let appliedCouponCode = loadJSON(COUPON_STORAGE_KEY, null);
+  let selectedPack = 30;
+  let quickShopQty = 1;
   let deliveryMethod = 'standard';
   let paymentMethod = 'upi';
-  let couponFeedback = { text: '', isError: false };
+  let essAutoTimer = null;
+  let essUserInteracted = false;
 
-  // --- Elements ---
-  const navPillBar = document.getElementById('nav-pill-bar');
+  const prefersReducedMotion = () =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function loadJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function saveJSON(key, val) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch {
+      // ignore storage failure in private browsing
+    }
+  }
+
+  function formatINR(amount) {
+    return '\u20B9' + Number(Math.round(amount || 0)).toLocaleString('en-IN');
+  }
+
+  /* ---------------------------------------------------------
+   * TOAST NOTIFICATION
+   * --------------------------------------------------------- */
+  let toastTimer = null;
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('is-visible');
+    }, 2800);
+  }
+
+  /* ---------------------------------------------------------
+   * OVERLAY & DIALOG CONTROLLER
+   * --------------------------------------------------------- */
   const backdrop = document.getElementById('overlay-backdrop');
   const mobileDrawer = document.getElementById('mobile-drawer');
   const shopSheet = document.getElementById('shop-sheet');
   const cartDrawer = document.getElementById('cart-drawer');
   const storyModal = document.getElementById('story-modal');
-  const modalTitle = document.getElementById('modal-title');
-  const modalBody = document.getElementById('modal-body');
   const checkoutModal = document.getElementById('checkout-modal');
+  const OVERLAY_ELEMENTS = [mobileDrawer, shopSheet, cartDrawer, storyModal, checkoutModal];
 
-  const desktopShopWrapper = document.getElementById('desktop-shop-wrapper');
   const desktopShopBtn = document.getElementById('desktop-shop-btn');
   const desktopShopMenu = document.getElementById('desktop-shop-menu');
   const desktopShopChevron = document.getElementById('desktop-shop-chevron');
-
-  const searchToggleBtn = document.getElementById('search-toggle-btn');
+  const searchBtn = document.getElementById('search-toggle-btn');
   const searchPanel = document.getElementById('search-panel');
-  const searchInput = document.getElementById('search-input');
 
-  const cartBadge = document.getElementById('cart-badge');
-  const cartCountPill = document.getElementById('cart-count-pill');
-  const cartItemsContainer = document.getElementById('cart-items-container');
-  const cartSubtotalEl = document.getElementById('cart-subtotal');
-  const shippingNote = document.getElementById('shipping-note');
-  const cartProgressFill = document.getElementById('cart-progress-fill');
-  const cartMilestoneShip = document.getElementById('cart-milestone-ship');
-  const cartMilestoneBundle = document.getElementById('cart-milestone-bundle');
-  const cartUpsellTrack = document.getElementById('cart-upsell-track');
-  const cartUpsellSection = document.getElementById('cart-upsell-section');
-  const cartAppliedCouponBanner = document.getElementById('cart-applied-coupon-banner');
-  const cartAppliedCodeEl = document.getElementById('cart-applied-code');
-  const cartAppliedSavingsText = document.getElementById('cart-applied-savings-text');
-  const cartRemoveCouponBtn = document.getElementById('cart-remove-coupon-btn');
-  const cartCouponInput = document.getElementById('cart-coupon-input');
-  const cartCouponApplyBtn = document.getElementById('cart-coupon-apply-btn');
-  const cartCouponFeedback = document.getElementById('cart-coupon-feedback');
-  const cartCouponList = document.getElementById('cart-coupon-list');
-  const cartMrpEl = document.getElementById('cart-mrp');
-  const cartProductDiscountEl = document.getElementById('cart-product-discount');
-  const cartBundleRow = document.getElementById('cart-bundle-row');
-  const cartBundleDiscountEl = document.getElementById('cart-bundle-discount');
-  const cartCouponRow = document.getElementById('cart-coupon-row');
-  const cartSummaryCouponCode = document.getElementById('cart-summary-coupon-code');
-  const cartCouponDiscountEl = document.getElementById('cart-coupon-discount');
-  const cartDeliveryFeeEl = document.getElementById('cart-delivery-fee');
-  const cartSavingsPill = document.getElementById('cart-savings-pill');
-  const cartFooterSummary = document.getElementById('cart-footer-summary');
-  const checkoutBtn = document.getElementById('checkout-btn');
-
-  const shopQtyVal = document.getElementById('shop-qty-val');
-  const addToCartBtn = document.getElementById('add-to-cart-btn');
-  const toastEl = document.getElementById('toast');
-  const scrollProgressBar = document.getElementById('scroll-progress-bar');
-  const backToTopBtn = document.getElementById('back-to-top-btn');
-
-  // --- Helpers ---
-  function bumpCartBadge() {
-    if (!cartBadge) return;
-    cartBadge.classList.remove('badge-bump');
-    void cartBadge.offsetWidth;
-    cartBadge.classList.add('badge-bump');
-  }
-
-  function showToast(message) {
-    if (!toastEl) return;
-    toastEl.textContent = message;
-    toastEl.classList.add('is-visible');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toastEl.classList.remove('is-visible');
-    }, 2800);
-  }
-
-  function closeDesktopDropdown() {
-    if (!desktopShopMenu) return;
-    desktopShopMenu.classList.remove('is-open');
-    desktopShopBtn?.setAttribute('aria-expanded', 'false');
-    desktopShopChevron?.classList.remove('rotate-180');
-  }
-
-  function openDesktopDropdown(focusFirst = false) {
-    if (!desktopShopMenu) return;
-    desktopShopMenu.classList.add('is-open');
-    desktopShopBtn?.setAttribute('aria-expanded', 'true');
-    desktopShopChevron?.classList.add('rotate-180');
-    if (focusFirst) {
-      desktopShopMenu.querySelector('[role="menuitem"]')?.focus();
+  function setDesktopDropdown(open) {
+    if (!desktopShopMenu || !desktopShopBtn) return;
+    desktopShopMenu.classList.toggle('is-open', open);
+    desktopShopMenu.inert = !open;
+    desktopShopBtn.setAttribute('aria-expanded', String(open));
+    if (desktopShopChevron) {
+      desktopShopChevron.style.transform = open ? 'rotate(180deg)' : '';
     }
   }
 
-  function closeAllOverlays() {
-    closeDesktopDropdown();
-    backdrop.classList.remove('is-open');
-    mobileDrawer.classList.remove('is-open');
-    mobileDrawer.setAttribute('aria-hidden', 'true');
-    shopSheet.classList.remove('is-open');
-    shopSheet.setAttribute('aria-hidden', 'true');
-    cartDrawer.classList.remove('is-open');
-    cartDrawer.setAttribute('aria-hidden', 'true');
-    storyModal.classList.remove('is-open');
-    storyModal.setAttribute('aria-hidden', 'true');
-    checkoutModal?.classList.remove('is-open');
-    checkoutModal?.setAttribute('aria-hidden', 'true');
+  function setSearchPanel(open) {
+    if (!searchPanel || !searchBtn) return;
+    searchPanel.classList.toggle('is-open', open);
+    searchPanel.inert = !open;
+    searchBtn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      const inp = document.getElementById('search-input');
+      if (inp) setTimeout(() => inp.focus(), 60);
+    }
+  }
+
+  function closeAllOverlays(restoreFocus = false) {
+    OVERLAY_ELEMENTS.forEach((el) => {
+      if (!el) return;
+      el.classList.remove('is-open');
+      el.inert = true;
+      el.setAttribute('aria-hidden', 'true');
+    });
+    if (backdrop) backdrop.classList.remove('is-open');
     document.body.style.overflow = '';
+    setDesktopDropdown(false);
+    setSearchPanel(false);
+    if (restoreFocus && lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+      lastFocusedTrigger.focus();
+      lastFocusedTrigger = null;
+    }
   }
 
-  function openOverlay(el) {
-    closeAllOverlays();
-    backdrop.classList.add('is-open');
-    el.classList.add('is-open');
-    el.setAttribute('aria-hidden', 'false');
+  function openOverlay(target, triggerEl = null) {
+    if (!target) return;
+    lastFocusedTrigger = triggerEl || document.activeElement;
+    OVERLAY_ELEMENTS.forEach((el) => {
+      if (!el) return;
+      const isTarget = el === target;
+      el.classList.toggle('is-open', isTarget);
+      el.inert = !isTarget;
+      el.setAttribute('aria-hidden', String(!isTarget));
+    });
+    setDesktopDropdown(false);
+    setSearchPanel(false);
+    if (backdrop) backdrop.classList.add('is-open');
     document.body.style.overflow = 'hidden';
+
+    const focusTarget = target.querySelector('button, input, [href]');
+    if (focusTarget) setTimeout(() => focusTarget.focus(), 80);
   }
 
-  // --- Desktop Shop Dropdown (Click + Keyboard) ---
-  if (desktopShopBtn && desktopShopMenu) {
-    desktopShopBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = desktopShopMenu.classList.contains('is-open');
-      if (isOpen) closeDesktopDropdown();
-      else openDesktopDropdown(false);
-    });
+  /* ---------------------------------------------------------
+   * HEADER, SEARCH & NAVIGATION
+   * --------------------------------------------------------- */
+  function initNavigation() {
+    const navBar = document.getElementById('nav-pill-bar');
+    const navLinks = Array.from(document.querySelectorAll('[data-nav-link]'));
+    const sections = navLinks
+      .map((link) => ({ link, el: document.getElementById(link.dataset.section || '') }))
+      .filter((item) => item.el);
 
-    desktopShopBtn.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        openDesktopDropdown(true);
-      } else if (e.key === 'Escape') {
-        closeDesktopDropdown();
-        desktopShopBtn.focus();
+    function syncNavScroll() {
+      if (navBar) {
+        navBar.classList.toggle('nav-scrolled', window.scrollY > 18);
       }
-    });
-
-    desktopShopMenu.addEventListener('keydown', (e) => {
-      const items = Array.from(desktopShopMenu.querySelectorAll('[role="menuitem"]'));
-      const idx = items.indexOf(document.activeElement);
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        items[(idx + 1) % items.length]?.focus();
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        items[(idx - 1 + items.length) % items.length]?.focus();
-      } else if (e.key === 'Escape') {
-        closeDesktopDropdown();
-        desktopShopBtn.focus();
+      const backToTop = document.getElementById('back-to-top-btn');
+      if (backToTop) {
+        backToTop.classList.toggle('is-visible', window.scrollY > 420);
       }
-    });
-
-    document.addEventListener('click', (e) => {
-      if (desktopShopWrapper && !desktopShopWrapper.contains(e.target)) {
-        closeDesktopDropdown();
+      const triggerY = window.scrollY + 180;
+      let activeId = '';
+      for (const s of sections) {
+        if (s.el.offsetTop <= triggerY) activeId = s.el.id;
       }
-    });
-  }
-
-  // --- Profile Button ---
-  document.getElementById('profile-btn')?.addEventListener('click', () => {
-    showToast('Parent Portal & Subscriptions coming soon!');
-  });
-
-  // --- Search Panel ---
-  if (searchToggleBtn && searchPanel) {
-    searchToggleBtn.addEventListener('click', () => {
-      const isOpen = searchPanel.classList.toggle('is-open');
-      searchToggleBtn.setAttribute('aria-expanded', String(isOpen));
-      if (isOpen && searchInput) {
-        setTimeout(() => searchInput.focus(), 180);
-      }
-    });
-  }
-
-  document.querySelectorAll('[data-jump]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = document.querySelector(btn.getAttribute('data-jump'));
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-      if (searchPanel) {
-        searchPanel.classList.remove('is-open');
-        searchToggleBtn?.setAttribute('aria-expanded', 'false');
-      }
-    });
-  });
-
-  if (searchInput) {
-    searchInput.addEventListener('keydown', (e) => {
-      if (e.key !== 'Enter') return;
-      e.preventDefault();
-      const q = searchInput.value.trim().toLowerCase();
-      if (!q) return;
-      const routes = [
-        { keys: ['product', 'products', 'buy', 'price', 'choco', 'chocolate', 'starter'], target: '#products' },
-        { keys: ['category', 'categories', 'gummies', 'spread', 'protein', 'hydration', 'moms', 'active', 'junior'], target: ADD8_FEATURES.categories ? '#categories' : '#products' },
-        { keys: ['essential', 'dha', 'folic', 'prebiotic', 'probiotic', 'vitamin', 'mineral', '7'], target: '#essentials' },
-        { keys: ['ingredient', 'moringa', 'amla', 'omega'], target: '#ingredients' },
-        { keys: ['sugar', 'preservative', 'why', 'immunity', 'energy', 'growth'], target: '#why-add8' },
-        { keys: ['monisha', 'founder', 'story'], target: '#our-story' },
-        { keys: ['scoop', 'stir', 'how', 'ritual', 'milk'], target: '#how-it-works' },
-        { keys: ['faq', 'contact', 'support'], target: '#faqs' },
-      ];
-      const match = routes.find((r) => r.keys.some((k) => q.includes(k)));
-      if (match) {
-        document.querySelector(match.target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        searchPanel.classList.remove('is-open');
-        searchToggleBtn?.setAttribute('aria-expanded', 'false');
-      } else {
-        showToast('Try "7 essentials", "moringa", or "Dr. Monisha"');
-      }
-    });
-  }
-
-  // --- Mobile Navigation Drawer ---
-  document.getElementById('menu-open-btn')?.addEventListener('click', () => openOverlay(mobileDrawer));
-  document.getElementById('menu-close-btn')?.addEventListener('click', closeAllOverlays);
-
-  document.querySelectorAll('[data-drawer-link]').forEach((link) => {
-    link.addEventListener('click', () => {
-      closeAllOverlays();
-    });
-  });
-
-  const drawerShopToggle = document.getElementById('drawer-shop-toggle');
-  const drawerShopSub = document.getElementById('drawer-shop-sub');
-  const drawerShopChevron = document.getElementById('drawer-shop-chevron');
-  if (drawerShopToggle && drawerShopSub) {
-    drawerShopToggle.addEventListener('click', () => {
-      const hidden = drawerShopSub.classList.toggle('hidden');
-      drawerShopToggle.setAttribute('aria-expanded', String(!hidden));
-      drawerShopChevron?.classList.toggle('rotate-180', !hidden);
-    });
-  }
-
-  // --- Interactive 7 Essentials (Left -> Curve -> Right Rainbow Arc + Synced Pills) ---
-  const essentialsSection = document.getElementById('essentials');
-  const essentialDetail = document.getElementById('essential-detail');
-  const essentialTitle = document.getElementById('essential-title');
-  const essentialBadge = document.getElementById('essential-badge');
-  const essentialDesc = document.getElementById('essential-desc');
-  const essentialIconWrap = document.getElementById('essential-icon-wrap');
-  const arcProgressPath = document.getElementById('essentials-arc-progress');
-  const arcComet = document.getElementById('essentials-arc-comet');
-  const essentialsTourBtn = document.getElementById('essentials-tour-btn');
-  const essentialsDome = document.querySelector('#essentials .essentials-dome');
-
-  const essentialsArcOrder = ['vitamins', 'moringa', 'folic', 'dha', 'prebiotics', 'probiotics', 'minerals'];
-  const essentialsArcFractions = [0.04, 0.21, 0.36, 0.5, 0.64, 0.79, 0.96];
-  const prefersReducedMotion = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
-
-  const arcTotalLen = arcProgressPath ? arcProgressPath.getTotalLength() : 0;
-  if (arcProgressPath && arcTotalLen > 0) {
-    arcProgressPath.style.strokeDasharray = String(arcTotalLen);
-    arcProgressPath.style.strokeDashoffset = String(arcTotalLen);
-  }
-
-  let currentEssentialKey = 'dha';
-  let arcTourTimer = null;
-  let arcTourStartedOnce = false;
-  let arcTourPausedByUser = false;
-
-  function updateArcVisual(key) {
-    if (!arcProgressPath || arcTotalLen <= 0) return;
-    const idx = essentialsArcOrder.indexOf(key);
-    const frac = idx >= 0 ? essentialsArcFractions[idx] : 0.5;
-    arcProgressPath.style.strokeDashoffset = String((arcTotalLen * (1 - frac)).toFixed(2));
-    if (arcComet) {
-      const pt = arcProgressPath.getPointAtLength(arcTotalLen * frac);
-      arcComet.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
-      arcComet.setAttribute('opacity', '1');
-    }
-  }
-
-  function selectEssential(key, animateDetail = true) {
-    const info = essentialsData[key];
-    if (!info) return;
-    currentEssentialKey = key;
-
-    document.querySelectorAll('[data-essential]').forEach((item) => {
-      const match = item.getAttribute('data-essential') === key;
-      item.classList.toggle('is-active', match);
-      if (item.hasAttribute('aria-selected')) {
-        item.setAttribute('aria-selected', String(match));
-      }
-    });
-
-    if (essentialTitle) essentialTitle.textContent = info.title;
-    if (essentialBadge) essentialBadge.textContent = info.badge;
-    if (essentialDesc) essentialDesc.textContent = info.desc;
-    if (essentialIconWrap) {
-      essentialIconWrap.className = `w-9 h-9 rounded-full ${info.iconBg} flex items-center justify-center shrink-0`;
-    }
-
-    updateArcVisual(key);
-
-    if (animateDetail && essentialDetail) {
-      essentialDetail.classList.remove('detail-animate');
-      void essentialDetail.offsetWidth;
-      essentialDetail.classList.add('detail-animate');
-    }
-  }
-
-  function stopArcTour() {
-    if (arcTourTimer) {
-      clearInterval(arcTourTimer);
-      arcTourTimer = null;
-    }
-  }
-
-  function startArcTour() {
-    if (prefersReducedMotion) return;
-    stopArcTour();
-    arcTourTimer = setInterval(() => {
-      const idx = essentialsArcOrder.indexOf(currentEssentialKey);
-      const nextIdx = (idx + 1) % essentialsArcOrder.length;
-      selectEssential(essentialsArcOrder[nextIdx], true);
-    }, 2600);
-  }
-
-  function triggerEssentialsArcShow(isReplay = false) {
-    if (prefersReducedMotion) {
-      selectEssential('dha', false);
-      return;
-    }
-    if (arcTourStartedOnce && !isReplay) return;
-    arcTourStartedOnce = true;
-    arcTourPausedByUser = false;
-
-    if (isReplay && essentialsSection) {
-      essentialsSection.classList.remove('is-settled', 'is-visible');
-      if (arcProgressPath && arcTotalLen > 0) {
-        arcProgressPath.style.strokeDashoffset = String(arcTotalLen);
-      }
-      void essentialsSection.offsetWidth;
-      essentialsSection.classList.add('is-visible');
-      setTimeout(() => {
-        essentialsSection.classList.add('is-settled');
-      }, 1300);
-    }
-
-    selectEssential('vitamins', true);
-    startArcTour();
-  }
-
-  document.querySelectorAll('[data-essential]').forEach((el) => {
-    el.addEventListener('click', () => {
-      const key = el.getAttribute('data-essential');
-      if (!key) return;
-      arcTourPausedByUser = true;
-      stopArcTour();
-      selectEssential(key, true);
-    });
-  });
-
-  essentialsTourBtn?.addEventListener('click', () => {
-    triggerEssentialsArcShow(true);
-  });
-
-  if (essentialsDome) {
-    essentialsDome.addEventListener('mouseenter', () => {
-      stopArcTour();
-    });
-    essentialsDome.addEventListener('mouseleave', () => {
-      if (!arcTourPausedByUser && arcTourStartedOnce) {
-        startArcTour();
-      }
-    });
-  }
-
-  // --- Quick Shop Sheet ---
-  function updateShopUI() {
-    document.querySelectorAll('[data-pack-option]').forEach((btn) => {
-      const id = btn.getAttribute('data-pack-option');
-      if (id === selectedPack) {
-        btn.classList.add('border-[#342C80]', 'bg-[#DFDEEF]/45');
-        btn.classList.remove('border-[#D3D0DC]');
-      } else {
-        btn.classList.remove('border-[#342C80]', 'bg-[#DFDEEF]/45');
-        btn.classList.add('border-[#D3D0DC]');
-      }
-    });
-    if (shopQtyVal) shopQtyVal.textContent = String(shopQty);
-    const total = packs[selectedPack].price * shopQty;
-    if (addToCartBtn) addToCartBtn.textContent = `Add to Cart — ₹${total.toLocaleString('en-IN')}`;
-  }
-
-  document.querySelectorAll('[data-open-shop]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const presetPack = btn.getAttribute('data-pack');
-      if (presetPack && packs[presetPack]) {
-        selectedPack = presetPack;
-      }
-      shopQty = 1;
-      updateShopUI();
-      openOverlay(shopSheet);
-    });
-  });
-
-  document.getElementById('shop-close-btn')?.addEventListener('click', closeAllOverlays);
-
-  document.querySelectorAll('[data-pack-option]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      selectedPack = btn.getAttribute('data-pack-option');
-      updateShopUI();
-    });
-  });
-
-  document.getElementById('shop-qty-minus')?.addEventListener('click', () => {
-    if (shopQty > 1) {
-      shopQty -= 1;
-      updateShopUI();
-    }
-  });
-
-  document.getElementById('shop-qty-plus')?.addEventListener('click', () => {
-    if (shopQty < 10) {
-      shopQty += 1;
-      updateShopUI();
-    }
-  });
-
-  // --- Cart Pricing, Discounts, Coupons, Upsells & Checkout ---
-  function formatInr(amount) {
-    return `₹${Math.max(0, Math.round(amount)).toLocaleString('en-IN')}`;
-  }
-
-  function calculateCartTotals() {
-    const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-    const totalMrp = cart.reduce((sum, item) => sum + (item.mrp || item.price) * item.qty, 0);
-    const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-    const productDiscount = Math.max(0, totalMrp - subtotal);
-
-    const bundleDiscount =
-      subtotal >= BUNDLE_DISCOUNT_THRESHOLD ? Math.round(subtotal * BUNDLE_DISCOUNT_RATE) : 0;
-
-    let couponObj = appliedCouponCode ? COUPONS[appliedCouponCode] || null : null;
-    if (couponObj && subtotal < couponObj.minOrder) {
-      if (subtotal > 0) {
-        couponFeedback = {
-          text: `${couponObj.code} removed — requires min order ${formatInr(couponObj.minOrder)}.`,
-          isError: true,
-        };
-      }
-      appliedCouponCode = null;
-      couponObj = null;
-    }
-
-    let couponDiscount = 0;
-    if (couponObj && subtotal > 0) {
-      const discountableBase = Math.max(0, subtotal - bundleDiscount);
-      if (couponObj.type === 'percent') {
-        const raw = Math.round((discountableBase * couponObj.value) / 100);
-        couponDiscount = couponObj.maxDiscount ? Math.min(raw, couponObj.maxDiscount) : raw;
-      } else {
-        couponDiscount = couponObj.value;
-      }
-      couponDiscount = Math.min(couponDiscount, discountableBase);
-    }
-
-    const netMerchandise = Math.max(0, subtotal - bundleDiscount - couponDiscount);
-    const shippingFee =
-      totalItems === 0
-        ? 0
-        : deliveryMethod === 'express'
-          ? EXPRESS_SHIPPING_FEE
-          : subtotal >= FREE_SHIPPING_THRESHOLD
-            ? 0
-            : STANDARD_SHIPPING_FEE;
-    const codFee = totalItems > 0 && paymentMethod === 'cod' ? COD_HANDLING_FEE : 0;
-    const grandTotal = netMerchandise + shippingFee + codFee;
-    const totalSavings = productDiscount + bundleDiscount + couponDiscount;
-
-    return {
-      totalItems,
-      totalMrp,
-      subtotal,
-      productDiscount,
-      bundleDiscount,
-      couponDiscount,
-      couponObj,
-      shippingFee,
-      codFee,
-      totalSavings,
-      grandTotal,
-      freeShipRemaining: Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal),
-      bundleRemaining: Math.max(0, BUNDLE_DISCOUNT_THRESHOLD - subtotal),
-    };
-  }
-
-  function addCatalogProductToCart(productOrPack, qty = 1, { openCart = false, toastMsg = '' } = {}) {
-    const product =
-      typeof productOrPack === 'string'
-        ? catalogProducts.find((item) => item.id === productOrPack)
-        : productOrPack;
-    if (!product) return;
-
-    const existing = cart.find((item) => item.id === product.id);
-    if (existing) {
-      existing.qty = Math.min(20, existing.qty + qty);
-    } else {
-      cart.push({
-        id: product.id,
-        name: product.name,
-        subtitle: product.subtitle || '',
-        price: Number(product.price),
-        mrp: Number(product.mrp || product.price),
-        qty,
-        img: product.image || product.img || 'assets/hero-kids-product.jpg',
+      navLinks.forEach((link) => {
+        const isCurrent = link.dataset.section === activeId;
+        link.classList.toggle('bg-[#342C80]', isCurrent);
+        link.classList.toggle('text-[#FDF49B]', isCurrent);
+        link.classList.toggle('text-[#342C80]', !isCurrent);
+        link.classList.toggle('hover:bg-[#DFDEEF]', !isCurrent);
+        if (isCurrent) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
       });
     }
 
-    couponFeedback = { text: '', isError: false };
-    renderCart();
-    bumpCartBadge();
-    if (openCart) {
-      openOverlay(cartDrawer);
+    window.addEventListener('scroll', syncNavScroll, { passive: true });
+    syncNavScroll();
+
+    if (desktopShopBtn && desktopShopMenu) {
+      desktopShopBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const nextOpen = !desktopShopMenu.classList.contains('is-open');
+        setSearchPanel(false);
+        setDesktopDropdown(nextOpen);
+      });
     }
-    showToast(toastMsg || `Added add8 ${product.name} to cart!`);
+
+    if (searchBtn && searchPanel) {
+      searchBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const nextOpen = !searchPanel.classList.contains('is-open');
+        setDesktopDropdown(false);
+        setSearchPanel(nextOpen);
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('desktop-shop-wrapper');
+      if (wrapper && !wrapper.contains(e.target)) {
+        setDesktopDropdown(false);
+      }
+      if (
+        searchPanel &&
+        searchPanel.classList.contains('is-open') &&
+        !searchPanel.contains(e.target) &&
+        e.target !== searchBtn &&
+        !searchBtn?.contains(e.target)
+      ) {
+        setSearchPanel(false);
+      }
+    });
+
+    // Search routing
+    function handleSearchQuery(raw) {
+      const q = (raw || '').trim().toLowerCase();
+      if (!q) return;
+      closeAllOverlays(false);
+
+      if (q.includes('8-12') || q.includes('8\u201312') || q.includes('30')) {
+        setActiveAgeGroup('8-12');
+        scrollToId('products');
+        return;
+      }
+      if (q.includes('3-7') || q.includes('3\u20137') || q.includes('15') || q.includes('vanilla') || q.includes('strawberry') || q.includes('choco') || q.includes('sachet')) {
+        setActiveAgeGroup('3-7');
+        scrollToId('products');
+        return;
+      }
+      if (q.includes('essential') || q.includes('sugar') || q.includes('promise')) {
+        scrollToId('essentials');
+        return;
+      }
+      if (q.includes('moringa') || q.includes('dha') || q.includes('probiotic') || q.includes('vitamin') || q.includes('scoop') || q.includes('ingredient')) {
+        scrollToId('scoop-science');
+        return;
+      }
+      if (q.includes('monisha') || q.includes('founder') || q.includes('doctor') || q.includes('story')) {
+        scrollToId('our-story');
+        return;
+      }
+      if (q.includes('ritual') || q.includes('milk') || q.includes('stir') || q.includes('how')) {
+        scrollToId('how-it-works');
+        return;
+      }
+      if (q.includes('faq') || q.includes('safe') || q.includes('age')) {
+        scrollToId('faqs');
+        return;
+      }
+      scrollToId('products');
+    }
+
+    const searchInput = document.getElementById('search-input');
+    if (searchInput) {
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleSearchQuery(searchInput.value);
+        }
+      });
+    }
+
+    const drawerSearchInput = document.getElementById('drawer-search-input');
+    if (drawerSearchInput) {
+      drawerSearchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleSearchQuery(drawerSearchInput.value);
+        }
+      });
+    }
+
+    document.querySelectorAll('[data-jump]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        closeAllOverlays(false);
+        scrollToId(btn.dataset.jump);
+      });
+    });
+
+    // Mobile drawer controls
+    document.getElementById('menu-open-btn')?.addEventListener('click', (e) => {
+      openOverlay(mobileDrawer, e.currentTarget);
+    });
+    document.getElementById('menu-close-btn')?.addEventListener('click', () => closeAllOverlays(true));
+
+    document.querySelectorAll('[data-drawer-link]').forEach((link) => {
+      link.addEventListener('click', () => {
+        closeAllOverlays(false);
+      });
+    });
+
+    const drawerShopToggle = document.getElementById('drawer-shop-toggle');
+    const drawerShopSub = document.getElementById('drawer-shop-sub');
+    const drawerShopChevron = document.getElementById('drawer-shop-chevron');
+    if (drawerShopToggle && drawerShopSub) {
+      drawerShopToggle.addEventListener('click', () => {
+        const nextOpen = drawerShopSub.classList.contains('hidden');
+        drawerShopSub.classList.toggle('hidden', !nextOpen);
+        drawerShopToggle.setAttribute('aria-expanded', String(nextOpen));
+        if (drawerShopChevron) drawerShopChevron.style.transform = nextOpen ? 'rotate(180deg)' : '';
+      });
+    }
+
+    // Account & footer info triggers
+    document.getElementById('profile-btn')?.addEventListener('click', () => {
+      showToast('Parent account portal coming soon!');
+    });
+    document.getElementById('drawer-profile-btn')?.addEventListener('click', () => {
+      closeAllOverlays(false);
+      showToast('Parent account portal coming soon!');
+    });
+
+    document.querySelectorAll('[data-toast]').forEach((btn) => {
+      btn.addEventListener('click', () => showToast(btn.dataset.toast));
+    });
+
+    backdrop?.addEventListener('click', () => closeAllOverlays(true));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllOverlays(true);
+    });
+
+    document.getElementById('back-to-top-btn')?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    });
   }
 
-  function applyCouponCode(rawCode) {
-    const code = String(rawCode || '').trim().toUpperCase();
-    if (!code) {
-      couponFeedback = { text: 'Enter a promo code to apply.', isError: true };
-      renderCart();
-      return;
+  function scrollToId(id) {
+    if (!id) return;
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  }
+
+  /* ---------------------------------------------------------
+   * PRODUCTS SECTION (3-7 vs 8-12 AGE GROUPS)
+   * --------------------------------------------------------- */
+  function getProductById(id) {
+    return products.find((p) => p.id === id) || FALLBACK_PRODUCTS.find((p) => p.id === id) || FALLBACK_PRODUCTS[0];
+  }
+
+  function setActiveAgeGroup(group) {
+    activeAgeGroup = group === '8-12' ? '8-12' : '3-7';
+    document.querySelectorAll('[data-age-filter]').forEach((btn) => {
+      const isSelected = btn.dataset.ageFilter === activeAgeGroup;
+      btn.setAttribute('aria-pressed', String(isSelected));
+    });
+    renderProducts(true);
+  }
+
+  function renderProducts(animate = false) {
+    const grid = document.getElementById('products-grid');
+    if (!grid) return;
+
+    const visible = products.filter((p) => p.group === activeAgeGroup);
+    if (animate) {
+      grid.classList.remove('tab-content-enter');
+      void grid.offsetWidth;
+      grid.classList.add('tab-content-enter');
     }
 
-    const coupon = COUPONS[code];
-    if (!coupon) {
-      couponFeedback = { text: `Code "${code}" is not valid. Try ADD8FIRST, SUPER150, or GROW20.`, isError: true };
-      renderCart();
-      return;
+    grid.innerHTML = visible
+      .map((p, idx) => {
+        const badgeMarkup =
+          idx === 0 || p.badge === 'Most loved'
+            ? `<span class="product-burst absolute -top-2 -left-1 z-10 grid place-items-center w-16 h-16 sm:w-[84px] sm:h-[84px] text-brand-custard">
+                <svg class="absolute inset-0 w-full h-full fill-brand-berry" viewBox="0 0 92 92" aria-hidden="true">
+                  <path d="M46 0L54.2 9.9L66 4.6L69.1 17.1L82 17.3L79.3 29.9L90.8 35.8L83 46L90.8 56.2L79.3 62.1L82 74.7L69.1 74.9L66 87.4L54.2 82.1L46 92L37.8 82.1L26 87.4L22.9 74.9L10 74.7L12.7 62.1L1.2 56.2L9 46L1.2 35.8L12.7 29.9L10 17.3L22.9 17.1L26 4.6L37.8 9.9Z"></path>
+                </svg>
+                <span class="relative -rotate-[8deg] text-[13px] leading-none sm:text-[15px]">Most<br>loved</span>
+              </span>`
+            : '';
+
+        return `<article style="--stagger:${idx}" class="product-card stagger-item flex w-[58%] shrink-0 snap-start flex-col items-center text-center sm:w-auto">
+          <div class="product-stage relative w-full rounded-[24px] bg-brand-cream p-2 sm:rounded-[28px] sm:p-3">
+            ${badgeMarkup}
+            <img src="${p.image}" alt="add8 ${p.name}, ${p.subtitle}" width="320" height="230" loading="lazy" class="w-full aspect-[32/23] object-contain" />
+          </div>
+          <h3 class="mt-3 text-[20px] leading-[1.15] text-brand-blue sm:mt-4 sm:text-[22px]">${p.name}</h3>
+          <p class="mt-1.5 text-[16px] leading-[1.2] text-brand-brown">${p.subtitle}</p>
+          <p class="mt-1.5 mb-2.5 flex flex-wrap items-baseline justify-center gap-x-2 sm:mt-2 sm:mb-3.5 sm:gap-x-2.5">
+            <span class="text-[22px] text-brand-blue">${formatINR(p.price)}</span>
+            <s class="text-base text-brand-brown">${formatINR(p.mrp)}</s>
+            <span class="text-base text-brand-brown">${p.discount || ''}</span>
+          </p>
+          <button type="button" data-add-product="${p.id}" aria-label="Add ${p.name}, ${p.subtitle} to cart"
+            class="product-add-btn mt-auto w-full max-w-[260px] min-h-12 px-6 rounded-full text-[19px] press">
+            <span class="label-swap">
+              <span data-shown="true" aria-hidden="false">Add to cart</span>
+              <span data-shown="false" aria-hidden="true">Added to cart \u2713</span>
+            </span>
+          </button>
+        </article>`;
+      })
+      .join('');
+
+    grid.querySelectorAll('[data-add-product]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const prod = getProductById(btn.dataset.addProduct);
+        addToCart(prod.id, 1);
+
+        const spans = btn.querySelectorAll('.label-swap > span');
+        if (spans.length === 2) {
+          spans[0].setAttribute('data-shown', 'false');
+          spans[0].setAttribute('aria-hidden', 'true');
+          spans[1].setAttribute('data-shown', 'true');
+          spans[1].setAttribute('aria-hidden', 'false');
+          btn.classList.add('is-added');
+          clearTimeout(btn._addedTimer);
+          btn._addedTimer = setTimeout(() => {
+            spans[0].setAttribute('data-shown', 'true');
+            spans[0].setAttribute('aria-hidden', 'false');
+            spans[1].setAttribute('data-shown', 'false');
+            spans[1].setAttribute('aria-hidden', 'true');
+            btn.classList.remove('is-added');
+          }, 1400);
+        }
+      });
+    });
+
+    syncProductMobileDots();
+  }
+
+  function syncProductMobileDots() {
+    const grid = document.getElementById('products-grid');
+    const dotsWrap = document.getElementById('products-mobile-dots');
+    if (!grid || !dotsWrap) return;
+    const dots = Array.from(dotsWrap.querySelectorAll('i'));
+    const firstCard = grid.firstElementChild;
+    const step = firstCard ? firstCard.getBoundingClientRect().width + 14 : 1;
+    const activeIdx = Math.min(dots.length - 1, Math.max(0, Math.round(grid.scrollLeft / (step || 1))));
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('bg-brand-blue', idx === activeIdx);
+      dot.classList.toggle('bg-brand-cream', idx !== activeIdx);
+    });
+  }
+
+  function initProductsSection() {
+    document.querySelectorAll('[data-age-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => setActiveAgeGroup(btn.dataset.ageFilter));
+    });
+    const grid = document.getElementById('products-grid');
+    if (grid) {
+      grid.addEventListener('scroll', syncProductMobileDots, { passive: true });
     }
 
-    const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-    if (subtotal === 0) {
-      couponFeedback = { text: 'Add at least 1 product before applying a coupon.', isError: true };
-      renderCart();
-      return;
+    fetch('data/products.json')
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) products = data;
+      })
+      .catch(() => {})
+      .finally(() => renderProducts(false));
+
+    renderProducts(false);
+  }
+
+  /* ---------------------------------------------------------
+   * THE 7 ESSENTIALS DOME, LEFT SPOTLIGHT & HOVER PREVIEW
+   * --------------------------------------------------------- */
+  let pinnedEssential = null;
+
+  function setActiveEssential(key, mode = 'auto') {
+    if (!ESSENTIALS[key]) return;
+    activeEssential = key;
+    if (mode === 'pinned') {
+      pinnedEssential = key;
+      essUserInteracted = true;
     }
 
-    if (subtotal < coupon.minOrder) {
-      couponFeedback = {
-        text: `Add ${formatInr(coupon.minOrder - subtotal)} more to unlock ${coupon.code}.`,
-        isError: true,
+    const data = ESSENTIALS[key];
+    const stepIdx = ESSENTIAL_KEYS.indexOf(key);
+    const essSection = document.getElementById('essentials');
+    const stepEl = document.getElementById('essential-step-num');
+    const titleEl = document.getElementById('essential-title');
+    const badgeEl = document.getElementById('essential-badge');
+    const descEl = document.getElementById('essential-desc');
+    const highlightsEl = document.getElementById('essential-highlights');
+    const modeLabelEl = document.getElementById('essential-mode-label');
+    const modePillEl = document.getElementById('essential-mode-pill');
+    const iconWrap = document.getElementById('essential-icon-wrap');
+    const detailEl = document.getElementById('essential-detail');
+
+    if (stepEl) stepEl.textContent = `${String(stepIdx + 1).padStart(2, '0')} / 07`;
+    if (titleEl) titleEl.textContent = data.title;
+    if (badgeEl) badgeEl.textContent = data.badge;
+    if (descEl) descEl.textContent = data.desc;
+
+    if (highlightsEl && Array.isArray(data.highlights)) {
+      highlightsEl.innerHTML = data.highlights
+        .map((chip) => `<span class="rounded-full bg-[#EDE2B8]/70 px-3 py-1 text-[14px] leading-none text-[#342C80]">${chip}</span>`)
+        .join('');
+    }
+
+    if (modeLabelEl) {
+      modeLabelEl.textContent =
+        mode === 'hover' ? 'Hover preview' : mode === 'pinned' ? 'Selected \u00B7 Resume tour' : 'Auto-tour';
+    }
+    if (modePillEl) {
+      modePillEl.classList.toggle('bg-[#E8F6E3]', mode === 'hover');
+      modePillEl.classList.toggle('border-[#61BB46]', mode === 'hover');
+      modePillEl.classList.toggle('text-[#342C80]', mode === 'hover' || mode === 'pinned');
+    }
+
+    const btns = Array.from(document.querySelectorAll('[data-essential]'));
+    let sourceSvg = null;
+    btns.forEach((btn) => {
+      const match = btn.dataset.essential === key;
+      btn.classList.toggle('is-active', match);
+      if (btn.hasAttribute('aria-pressed')) btn.setAttribute('aria-pressed', String(match));
+      if (btn.hasAttribute('aria-selected')) btn.setAttribute('aria-selected', String(match));
+      if (match && !sourceSvg) sourceSvg = btn.querySelector('svg');
+    });
+
+    document.querySelectorAll('[data-essential-dot]').forEach((dot) => {
+      const dotKey = dot.dataset.essentialDot;
+      const dotIdx = ESSENTIAL_KEYS.indexOf(dotKey);
+      const isCurrent = dotKey === key;
+      const isPassed = dotIdx >= 0 && dotIdx < stepIdx;
+      dot.classList.toggle('is-active', isCurrent);
+      dot.classList.toggle('is-passed', isPassed);
+      dot.setAttribute('aria-current', String(isCurrent));
+    });
+
+    if (iconWrap) {
+      iconWrap.className = `glass-orb ess-orb orb-${key} shrink-0`;
+      iconWrap.style.setProperty('--orb', '54px');
+      if (sourceSvg) {
+        const clone = sourceSvg.cloneNode(true);
+        clone.removeAttribute('class');
+        iconWrap.replaceChildren(clone);
+      }
+    }
+
+    if (detailEl) {
+      detailEl.classList.remove('detail-animate');
+      void detailEl.offsetWidth;
+      detailEl.classList.add('detail-animate');
+    }
+
+    if (essSection) {
+      const isAuto = mode === 'auto' && !essUserInteracted && !prefersReducedMotion();
+      essSection.classList.remove('essentials-auto');
+      if (isAuto) {
+        void essSection.offsetWidth;
+        essSection.classList.add('essentials-auto');
+      }
+    }
+  }
+
+  function initEssentials() {
+    const essSection = document.getElementById('essentials');
+    const dome = document.querySelector('.essentials-dome');
+    const detailCard = document.getElementById('essential-detail');
+    const modePillEl = document.getElementById('essential-mode-pill');
+    let essInView = false;
+    let essHovering = false;
+
+    function stopCycle() {
+      clearInterval(essAutoTimer);
+      essAutoTimer = null;
+      essSection?.classList.remove('essentials-auto');
+    }
+
+    function startCycle() {
+      stopCycle();
+      if (essUserInteracted || essHovering || !essInView || prefersReducedMotion() || document.hidden) {
+        return;
+      }
+      essSection?.classList.add('essentials-auto');
+      essAutoTimer = setInterval(() => {
+        if (essUserInteracted || essHovering || !essInView) {
+          stopCycle();
+          return;
+        }
+        const nextIdx = (ESSENTIAL_KEYS.indexOf(activeEssential) + 1) % ESSENTIAL_KEYS.length;
+        setActiveEssential(ESSENTIAL_KEYS[nextIdx], 'auto');
+      }, 3200);
+    }
+
+    // Hover preview + click selection on desktop dome orbs
+    document.querySelectorAll('.ess-dome [data-essential]').forEach((btn) => {
+      const preview = () => {
+        essHovering = true;
+        stopCycle();
+        setActiveEssential(btn.dataset.essential, 'hover');
       };
-      renderCart();
+      btn.addEventListener('mouseenter', preview);
+      btn.addEventListener('focus', preview);
+    });
+
+    // Click selection on dome orbs, mobile pills, and 7-segment dots
+    document.querySelectorAll('[data-essential]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stopCycle();
+        setActiveEssential(btn.dataset.essential, 'pinned');
+      });
+    });
+
+    document.querySelectorAll('[data-essential-dot]').forEach((dot) => {
+      dot.addEventListener('click', () => {
+        stopCycle();
+        setActiveEssential(dot.dataset.essentialDot, 'pinned');
+      });
+    });
+
+    // Leaving dome resumes tour (or returns cleanly to pinned essential)
+    if (dome) {
+      dome.addEventListener('mouseleave', () => {
+        essHovering = false;
+        if (essUserInteracted && pinnedEssential) {
+          setActiveEssential(pinnedEssential, 'pinned');
+        } else {
+          setActiveEssential(activeEssential, 'auto');
+          startCycle();
+        }
+      });
+    }
+
+    // Pause tour while reader hovers directly on the spotlight card
+    if (detailCard) {
+      detailCard.addEventListener('mouseenter', () => {
+        essHovering = true;
+        stopCycle();
+      });
+      detailCard.addEventListener('mouseleave', () => {
+        essHovering = false;
+        if (!essUserInteracted) {
+          setActiveEssential(activeEssential, 'auto');
+          startCycle();
+        }
+      });
+    }
+
+    // Clicking mode pill resumes auto-tour when pinned
+    modePillEl?.addEventListener('click', () => {
+      essUserInteracted = false;
+      pinnedEssential = null;
+      setActiveEssential(activeEssential, 'auto');
+      startCycle();
+    });
+
+    if (essSection && 'IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(
+        ([entry]) => {
+          essInView = entry.isIntersecting;
+          if (essInView && !essUserInteracted) {
+            setActiveEssential(activeEssential, 'auto');
+            startCycle();
+          } else {
+            stopCycle();
+          }
+        },
+        { threshold: 0.2 }
+      );
+      obs.observe(essSection);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopCycle();
+        else if (essInView && !essUserInteracted) startCycle();
+      });
+    } else {
+      essInView = true;
+      setActiveEssential(activeEssential, 'auto');
+      startCycle();
+    }
+
+    setActiveEssential(activeEssential, 'auto');
+  }
+
+  /* ---------------------------------------------------------
+   * WHAT'S INSIDE EVERY ADD8 SACHET (ORBIT + MOBILE WHEEL)
+   * --------------------------------------------------------- */
+  let scoopStepRotation = 0;
+  let scoopAutoRunning = false;
+
+  function restartScoopProgressBar() {
+    const scoopSection = document.getElementById('scoop-science');
+    if (!scoopSection) return;
+    scoopSection.classList.remove('is-auto-running');
+    if (scoopAutoRunning && !prefersReducedMotion()) {
+      void scoopSection.offsetWidth;
+      scoopSection.classList.add('is-auto-running');
+    }
+  }
+
+  function setActiveScoopPillar(key) {
+    const pillar = SCOOP_PILLARS.find((p) => p.key === key) || SCOOP_PILLARS[0];
+    const changed = pillar.key !== activePillarKey;
+    activePillarKey = pillar.key;
+
+    if (changed) {
+      scoopStepRotation += 24;
+      const scoopSection = document.getElementById('scoop-science');
+      if (scoopSection) {
+        scoopSection.style.setProperty('--scoop-step-rot', `${scoopStepRotation}deg`);
+      }
+    }
+
+    // Desktop / tablet 4 cards
+    document.querySelectorAll('[data-pillar-card]').forEach((card) => {
+      const active = card.dataset.pillarCard === pillar.key;
+      card.classList.toggle('is-active', active);
+      card.classList.toggle('bg-brand-blue', active);
+      card.classList.toggle('text-brand-cream', active);
+      card.classList.toggle('bg-brand-cream', !active);
+      card.classList.toggle('text-brand-brown', !active);
+      card.classList.toggle('hover:bg-brand-milk', !active);
+
+      const num = card.querySelector('[data-pillar-num]');
+      if (num) {
+        num.classList.toggle('bg-brand-custard', active);
+        num.classList.toggle('text-brand-blue', active);
+        num.classList.toggle('bg-brand-blue', !active);
+        num.classList.toggle('text-brand-custard', !active);
+      }
+
+      const title = card.querySelector('[data-pillar-title]');
+      if (title) {
+        title.classList.toggle('text-brand-custard', active);
+        title.classList.toggle('text-brand-blue', !active);
+      }
+
+      const kicker = card.querySelector('[data-pillar-kicker]');
+      if (kicker) {
+        kicker.classList.toggle('text-brand-green', active);
+        kicker.classList.toggle('text-brand-muted', !active);
+      }
+
+      const selectBtn = card.querySelector('[data-pillar-select]');
+      if (selectBtn) selectBtn.setAttribute('aria-pressed', String(active));
+
+      const body = card.querySelector('[data-pillar-body]');
+      if (body) {
+        body.classList.toggle('grid', active);
+        body.classList.toggle('hidden', !active);
+        body.classList.toggle('sm:grid', !active);
+      }
+    });
+
+    // Orbit stickers
+    const supported = new Set(pillar.supports);
+    document.querySelectorAll('#scoop-stickers-list [data-benefit]').forEach((li) => {
+      const on = supported.has(li.dataset.benefit);
+      li.classList.toggle('is-on', on);
+      li.classList.toggle('is-off', !on);
+    });
+
+    restartScoopProgressBar();
+
+    // Live region announcement
+    const live = document.getElementById('scoop-live-status');
+    if (live) {
+      const names = pillar.supports.map((k) => BENEFIT_LABELS[k] || k);
+      live.textContent = `${pillar.name} supports ${names.join(', ')}.`;
+    }
+  }
+
+  function renderWheelSlots(dir = 0) {
+    const wheel = document.getElementById('scoop-wheel');
+    const slotsEl = document.getElementById('scoop-wheel-slots');
+    const badgeIn = document.getElementById('scoop-wheel-badge-in');
+    const badgeOut = document.getElementById('scoop-wheel-badge-out');
+    const dotsWrap = document.getElementById('scoop-wheel-dots');
+    if (!wheel || !slotsEl) return;
+
+    const len = SCOOP_PILLARS.length;
+    const activeIdx = ((wheelTurn % len) + len) % len;
+    const activeItem = SCOOP_PILLARS[activeIdx];
+
+    wheel.style.setProperty('--turn', String(wheelTurn));
+
+    if (dir !== 0 && badgeOut && badgeIn) {
+      const prevIdx = (((wheelTurn - dir) % len) + len) % len;
+      const prevItem = SCOOP_PILLARS[prevIdx];
+      badgeOut.className = 'scoop-wheel-badge is-out';
+      badgeOut.style.setProperty('--to', `${-50 * dir}deg`);
+      badgeOut.innerHTML = `<img src="${prevItem.img}" alt="" width="120" height="120" />`;
+      badgeOut.addEventListener(
+        'animationend',
+        () => {
+          badgeOut.className = 'hidden';
+          badgeOut.innerHTML = '';
+        },
+        { once: true }
+      );
+
+      const freshIn = badgeIn.cloneNode(false);
+      freshIn.className = 'scoop-wheel-badge is-in';
+      freshIn.style.setProperty('--from', `${50 * dir}deg`);
+      freshIn.innerHTML = `<img src="${activeItem.img}" alt="" width="120" height="120" />`;
+      badgeIn.replaceWith(freshIn);
+    } else if (badgeIn) {
+      badgeIn.className = 'scoop-wheel-badge';
+      badgeIn.style.setProperty('--from', '0deg');
+      badgeIn.innerHTML = `<img src="${activeItem.img}" alt="" width="120" height="120" />`;
+    }
+
+    if (dotsWrap) {
+      dotsWrap.querySelectorAll('[data-wheel-dot]').forEach((dot) => {
+        const isCurrent = Number(dot.dataset.wheelDot) === activeIdx;
+        dot.setAttribute('aria-current', String(isCurrent));
+      });
+    }
+
+    const offsets = [-2, -1, 0, 1, 2];
+    slotsEl.innerHTML = offsets
+      .map((off) => {
+        const itemIdx = (((wheelTurn + off) % len) + len) % len;
+        const item = SCOOP_PILLARS[itemIdx];
+        const isCenter = off === 0;
+        const isAdj = Math.abs(off) === 1;
+        const stepAttr = isAdj ? `data-wheel-step="${off}"` : '';
+
+        return `<li class="scoop-wheel-slot" data-offset="${off}" ${stepAttr} style="--o:${off}" aria-hidden="${!isCenter}">
+          <h3 class="font-arco text-[20px] uppercase leading-none text-brand-blue [text-wrap:balance]">
+            <span class="mb-1.5 block font-hand text-[15px] normal-case text-brand-muted">${item.pillar} pillar</span>
+            ${item.name}
+          </h3>
+          <p class="mt-2 line-clamp-3 text-[17px] leading-[1.3] text-brand-brown">${item.copy}</p>
+          <button type="button" data-scoop-more="${item.key}" tabindex="${isCenter ? 0 : -1}"
+            class="min-h-[40px] text-[17px] text-brand-blue underline decoration-brand-green decoration-2 underline-offset-4">
+            Know more<span class="sr-only"> about ${item.name}</span>
+          </button>
+        </li>`;
+      })
+      .join('');
+
+    slotsEl.querySelectorAll('[data-wheel-step]').forEach((li) => {
+      li.addEventListener('click', () => {
+        const delta = Number(li.dataset.wheelStep || 0);
+        stepWheel(delta);
+      });
+    });
+    slotsEl.querySelectorAll('[data-scoop-more]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openScoopModal(btn.dataset.scoopMore, btn);
+      });
+    });
+
+    setActiveScoopPillar(activeItem.key);
+  }
+
+  function stepWheel(delta) {
+    if (!delta) return;
+    wheelTurn += delta;
+    renderWheelSlots(delta > 0 ? 1 : -1);
+  }
+
+  function initScoopSection() {
+    const scoopSection = document.getElementById('scoop-science');
+    const scoopOrbit = document.querySelector('.scoop-orbit');
+    let autoTimer = null;
+    let userLocked = false;
+    let isHovered = false;
+    let isInViewport = false;
+
+    function stopAutoCycle() {
+      clearInterval(autoTimer);
+      autoTimer = null;
+      scoopAutoRunning = false;
+      scoopSection?.classList.remove('is-auto-running');
+    }
+
+    function advanceScoopAuto() {
+      if (window.innerWidth < 768) {
+        stepWheel(1);
+      } else {
+        const curIdx = SCOOP_PILLARS.findIndex((p) => p.key === activePillarKey);
+        const nextPillar = SCOOP_PILLARS[(curIdx + 1) % SCOOP_PILLARS.length];
+        setActiveScoopPillar(nextPillar.key);
+      }
+    }
+
+    function syncAutoCycle() {
+      if (userLocked || isHovered || !isInViewport || prefersReducedMotion() || document.hidden) {
+        stopAutoCycle();
+        return;
+      }
+      if (autoTimer) return;
+      scoopAutoRunning = true;
+      restartScoopProgressBar();
+      autoTimer = setInterval(advanceScoopAuto, 3600);
+    }
+
+    function lockScoopOnUserAction() {
+      userLocked = true;
+      stopAutoCycle();
+    }
+
+    document.querySelectorAll('[data-pillar-select]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        lockScoopOnUserAction();
+        setActiveScoopPillar(btn.dataset.pillarSelect);
+      });
+    });
+
+    document.querySelectorAll('#scoop-stickers-list [data-benefit]').forEach((li) => {
+      const activateBenefit = () => {
+        const benefit = li.dataset.benefit;
+        const match = SCOOP_PILLARS.find((p) => p.supports.includes(benefit));
+        if (match) {
+          lockScoopOnUserAction();
+          setActiveScoopPillar(match.key);
+        }
+      };
+      li.addEventListener('click', activateBenefit);
+      li.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          activateBenefit();
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-scoop-more]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        lockScoopOnUserAction();
+        openScoopModal(btn.dataset.scoopMore, btn);
+      });
+    });
+
+    document.getElementById('scoop-wheel-prev')?.addEventListener('click', () => {
+      lockScoopOnUserAction();
+      stepWheel(-1);
+    });
+    document.getElementById('scoop-wheel-next')?.addEventListener('click', () => {
+      lockScoopOnUserAction();
+      stepWheel(1);
+    });
+    document.querySelectorAll('[data-wheel-dot]').forEach((dot) => {
+      dot.addEventListener('click', () => {
+        lockScoopOnUserAction();
+        const target = Number(dot.dataset.wheelDot || 0);
+        const len = SCOOP_PILLARS.length;
+        const cur = ((wheelTurn % len) + len) % len;
+        let diff = target - cur;
+        if (diff > 2) diff -= len;
+        if (diff < -2) diff += len;
+        stepWheel(diff || 0);
+      });
+    });
+
+    // Touch swipe on mobile scoop wheel
+    const wheel = document.getElementById('scoop-wheel');
+    if (wheel) {
+      let touchX = null;
+      wheel.addEventListener(
+        'touchstart',
+        (e) => {
+          touchX = e.touches[0]?.clientX ?? null;
+        },
+        { passive: true }
+      );
+      wheel.addEventListener(
+        'touchend',
+        (e) => {
+          if (touchX === null) return;
+          const dx = (e.changedTouches[0]?.clientX ?? touchX) - touchX;
+          touchX = null;
+          if (Math.abs(dx) > 36) {
+            lockScoopOnUserAction();
+            stepWheel(dx < 0 ? 1 : -1);
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    // Hover & focus pause + magnetic bowl pointer parallax
+    if (scoopSection) {
+      scoopSection.addEventListener('mouseenter', () => {
+        isHovered = true;
+        stopAutoCycle();
+      });
+      scoopSection.addEventListener('mouseleave', () => {
+        isHovered = false;
+        syncAutoCycle();
+      });
+      document.addEventListener('visibilitychange', syncAutoCycle);
+    }
+
+    if (scoopOrbit && scoopSection && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      scoopOrbit.addEventListener('pointermove', (e) => {
+        if (prefersReducedMotion()) return;
+        const rect = scoopOrbit.getBoundingClientRect();
+        const dx = (e.clientX - rect.left) / rect.width - 0.5;
+        const dy = (e.clientY - rect.top) / rect.height - 0.5;
+        scoopSection.style.setProperty('--mx', `${(dx * 16).toFixed(1)}px`);
+        scoopSection.style.setProperty('--my', `${(dy * 16).toFixed(1)}px`);
+      });
+      scoopOrbit.addEventListener('pointerleave', () => {
+        scoopSection.style.setProperty('--mx', '0px');
+        scoopSection.style.setProperty('--my', '0px');
+      });
+    }
+
+    // Scroll-linked kinetic rotation & subtle parallax
+    if (scoopSection) {
+      let scrollRaf = 0;
+      const updateScoopScroll = () => {
+        scrollRaf = 0;
+        if (prefersReducedMotion()) {
+          scoopSection.style.setProperty('--scoop-scroll', '0');
+          return;
+        }
+        const rect = scoopSection.getBoundingClientRect();
+        const vh = window.innerHeight || 900;
+        const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / (vh * 0.75);
+        const progress = Math.max(-1, Math.min(1, centerOffset));
+        scoopSection.style.setProperty('--scoop-scroll', progress.toFixed(3));
+      };
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScoopScroll);
+        },
+        { passive: true }
+      );
+      updateScoopScroll();
+
+      if ('IntersectionObserver' in window) {
+        const scoopObs = new IntersectionObserver(
+          ([entry]) => {
+            isInViewport = entry.isIntersecting;
+            syncAutoCycle();
+          },
+          { threshold: 0.2 }
+        );
+        scoopObs.observe(scoopSection);
+      } else {
+        isInViewport = true;
+        syncAutoCycle();
+      }
+    }
+
+    setActiveScoopPillar(activePillarKey);
+    renderWheelSlots(0);
+  }
+
+  /* ---------------------------------------------------------
+   * HOW IT WORKS: ANIMATED SVG RITUAL (k(t) 0 -> 5200ms)
+   * --------------------------------------------------------- */
+  const RITUAL_STEPS = [
+    { start: 400, end: 1900, desc: "One sachet is one day's serve, already measured." },
+    { start: 1900, end: 3400, desc: 'Mix it into a glass of 150\u2013200 ml milk.' },
+    { start: 3400, end: 5200, desc: 'Once a day.' },
+  ];
+
+  const RITUAL_SWIRL_PTS = Array.from({ length: 121 }, (_, idx) => {
+    const s = idx / 120;
+    return { a: s * Math.PI * 4.4, r: 0.92 + (0.45 - 0.92) * s };
+  });
+
+  const clamp01 = (v) => Math.min(1, Math.max(0, v));
+  const lerp = (a, b, s) => a + (b - a) * s;
+  const winProgress = (t, t0, t1) => clamp01((t - t0) / (t1 - t0));
+  const easeOutExpo = (s) => (s === 1 ? 1 : 1 - Math.pow(2, -10 * s));
+  const easeOutBack = (s) => 1 + 2.2 * Math.pow(s - 1, 3) + 1.2 * Math.pow(s - 1, 2);
+  const easeInOutCubic = (s) => (s < 0.5 ? 4 * s * s * s : 1 - Math.pow(-2 * s + 2, 3) / 2);
+  const deg2rad = (deg) => (deg * Math.PI) / 180;
+  const f1 = (v) => v.toFixed(1);
+  const f3 = (v) => v.toFixed(3);
+  const hex2rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const mixColor = (h1, h2, s) => {
+    const c1 = hex2rgb(h1);
+    const c2 = hex2rgb(h2);
+    return `rgb(${c1.map((v, i) => Math.round(lerp(v, c2[i], s))).join(',')})`;
+  };
+
+  function computeRitualFrame(t) {
+    const out = {};
+    const b = easeInOutCubic(winProgress(t, 3400, 4600));
+    const j = deg2rad(lerp(15, 90, b));
+    const scale = lerp(1, 1.75, b);
+    const cy = lerp(215, 200, b);
+    const sinJ = Math.sin(j);
+    const cosJ = Math.cos(j);
+    const edgeOpacity = clamp01(cosJ / 0.25);
+    const rTop = 72 * scale;
+    const rBot = 56 * scale;
+    const hGlass = 210 * scale;
+    const radAt = (h) => lerp(rBot, rTop, h / hGlass);
+    const yAt = (h) => cy + (hGlass / 2 - h) * cosJ;
+    const yTop = yAt(hGlass);
+    const yBot = yAt(0);
+
+    out.disc = { attrs: { cx: f1(200), cy: f1(cy), r: f1(lerp(150, 182, b)) } };
+    const bodyArc = `M${f1(200 - rTop)},${f1(yTop)} L${f1(200 - rBot)},${f1(yBot)} A${f1(rBot)} ${f1(rBot * sinJ)} 0 0 0 ${f1(200 + rBot)},${f1(yBot)} L${f1(200 + rTop)},${f1(yTop)}`;
+    out.glassBody = { attrs: { d: `${bodyArc} A${f1(rTop)} ${f1(rTop * sinJ)} 0 0 0 ${f1(200 - rTop)},${f1(yTop)} Z` } };
+    out.glassEdge = { attrs: { d: bodyArc }, style: { opacity: f3(edgeOpacity) } };
+    out.rim = { attrs: { cx: f1(200), cy: f1(yTop), rx: f1(rTop), ry: f1(rTop * sinJ) } };
+
+    const z = 14 * scale;
+    const W = radAt(z);
+    const Z = yAt(z);
+    out.glassBase = {
+      attrs: {
+        d: `M${f1(200 - W)},${f1(Z)} L${f1(200 - rBot)},${f1(yBot)} A${f1(rBot)} ${f1(rBot * sinJ)} 0 0 0 ${f1(200 + rBot)},${f1(yBot)} L${f1(200 + W)},${f1(Z)} A${f1(W)} ${f1(W * sinJ)} 0 0 1 ${f1(200 - W)},${f1(Z)} Z`,
+      },
+      style: { opacity: f3(edgeOpacity) },
+    };
+
+    const P = 0.14 * hGlass;
+    const _ = 0.9 * hGlass;
+    out.shine = {
+      attrs: {
+        d: `M${f1(200 - 0.8 * radAt(_))},${f1(yAt(_))} L${f1(200 - 0.64 * radAt(_))},${f1(yAt(_))} L${f1(200 - 0.64 * radAt(P))},${f1(yAt(P))} L${f1(200 - 0.8 * radAt(P))},${f1(yAt(P))} Z`,
+      },
+      style: { opacity: f3(0.8 * edgeOpacity) },
+    };
+
+    const R = 0.78 * hGlass;
+    const T = radAt(R) - 3 * scale;
+    const O = yAt(R);
+    const I = T * sinJ;
+    const K = W - 3 * scale;
+    const H = `M${f1(200 - T)},${f1(O)} L${f1(200 - K)},${f1(Z)} A${f1(K)} ${f1(K * sinJ)} 0 0 0 ${f1(200 + K)},${f1(Z)} L${f1(200 + T)},${f1(O)} A${f1(T)} ${f1(I)} 0 0 1 ${f1(200 - T)},${f1(O)} Z`;
+    const V = easeInOutCubic(winProgress(t, 2200, 3200));
+
+    out.drinkBody = { attrs: { d: H }, style: { fill: mixColor('#f4f2fa', '#8a5a44', V) } };
+    out.drinkClip = { attrs: { d: H } };
+    out.shade = { attrs: { x: f1(200 + 0.42 * T), y: '0', width: '400', height: '400' }, style: { fill: mixColor('#dcd9ea', '#6f4434', V) } };
+    out.surface = { attrs: { cx: f1(200), cy: f1(O), rx: f1(T), ry: f1(I) }, style: { fill: mixColor('#ffffff', '#9e6a50', V) } };
+
+    const q = 200 + radAt(R);
+    const G = easeOutBack(winProgress(t, 1950, 2250));
+    out.measure = { style: { opacity: f3(winProgress(t, 1950, 2100) * (1 - winProgress(t, 3250, 3400)) * edgeOpacity) } };
+    out.measureTick = { attrs: { x1: f1(q - 12), y1: f1(O), x2: f1(q + 10), y2: f1(O) } };
+    out.measureTag = { attrs: { transform: `translate(${f1(q + 14 + 10 * (1 - G))} ${f1(O)})` } };
+
+    const rippleAlpha = Math.max(
+      winProgress(t, 1300, 1400) * (1 - winProgress(t, 1700, 1900)) * 0.6,
+      winProgress(t, 2150, 2300) * (1 - winProgress(t, 3150, 3400))
+    );
+    const rippleStroke = mixColor('#d3d0dc', '#ede2b8', V);
+    for (let idx = 0; idx < 3; idx++) {
+      const s = (t / 700 + idx / 3) % 1;
+      out[`ripple-${idx}`] = {
+        attrs: { cx: f1(200), cy: f1(O), rx: f1(T * lerp(0.25, 0.92, s)), ry: f1(I * lerp(0.25, 0.92, s)), stroke: rippleStroke },
+        style: { opacity: f3(rippleAlpha * (1 - s)) },
+      };
+    }
+
+    const U = easeOutExpo(winProgress(t, 2300, 3300));
+    const swRot = lerp(0, 160, winProgress(t, 2300, 5200));
+    const swRx = 0.85 * T;
+    const swRy = 0.85 * I;
+    out.swirl = {
+      attrs: {
+        d:
+          'M' +
+          RITUAL_SWIRL_PTS.map(({ a, r }) => {
+            const ang = a + deg2rad(swRot);
+            return `${f1(200 + Math.cos(ang) * r * swRx)},${f1(O + Math.sin(ang) * r * swRy)}`;
+          }).join('L'),
+      },
+      style: { strokeDashoffset: f3(1 - U), opacity: U > 0 ? '1' : '0', strokeWidth: f1(lerp(4, 6, b)) },
+    };
+
+    const pileS = easeOutExpo(winProgress(t, 1350, 1750)) * (1 - easeInOutCubic(winProgress(t, 2150, 2600)));
+    const pW = 26 * pileS;
+    const pH = 14 * pileS;
+    out.pile = {
+      attrs: {
+        d: `M${f1(208 - pW)},${f1(O)} Q${f1(208 - 0.4 * pW)},${f1(O - 1.6 * pH)} ${f1(208)},${f1(O - pH)} Q${f1(208 + 0.5 * pW)},${f1(O - 1.5 * pH)} ${f1(208 + pW)},${f1(O)} Z`,
+      },
+    };
+
+    const et = easeOutBack(winProgress(t, 400, 850));
+    const es = easeInOutCubic(winProgress(t, 1700, 1900));
+    const ea = easeInOutCubic(winProgress(t, 1050, 1320));
+    const er = lerp(336, 300, et) + 120 * es;
+    const el = lerp(-90, 72, et) - 110 * es;
+    const ei = lerp(lerp(12, 0, et), -118, ea);
+    out.sachet = { attrs: { transform: `translate(${f1(er)} ${f1(el)}) rotate(${f1(ei)})` }, style: { opacity: f3(t < 400 ? 0 : 1 - es) } };
+
+    const en = easeOutExpo(winProgress(t, 820, 1080));
+    out.strip = { attrs: { transform: `translate(${f1(46 * en)} ${f1(-50 * en + 40 * en * en)}) rotate(${f1(55 * en)})` }, style: { opacity: f3(1 - winProgress(t, 1000, 1200)) } };
+    out.tearLine = { style: { opacity: f3(1 - winProgress(t, 800, 840)) } };
+    out.mouth = { style: { opacity: f3(winProgress(t, 820, 900)) } };
+
+    const eo = er + 42 * Math.sin(deg2rad(ei));
+    const ed = el - 42 * Math.cos(deg2rad(ei));
+    const ec = winProgress(t, 1250, 1380);
+    const ex = winProgress(t, 1620, 1780);
+    const ep = lerp(eo, 208, ex);
+    const em = lerp(ed, O - 4, ex);
+    const eh = lerp(eo, 208, ec);
+    const eg = lerp(ed, O - 4, ec);
+    const eu = lerp(6, 3, ex);
+    const eb = lerp(6, 3, ec);
+    out.stream = { attrs: { d: `M${f1(ep - eu)},${f1(em)} L${f1(ep + eu)},${f1(em)} L${f1(eh + eb)},${f1(eg)} L${f1(eh - eb)},${f1(eg)} Z` }, style: { opacity: ec > 0 && ex < 1 ? '1' : '0' } };
+
+    const ef = winProgress(t, 1250, 1350) * (1 - winProgress(t, 1650, 1800));
+    for (let idx = 0; idx < 9; idx++) {
+      const s = (t / 450 + idx / 9) % 1;
+      const offsetX = ((37 * idx) % 13) - 6;
+      out[`speck-${idx}`] = { attrs: { cx: f1(lerp(eo, 208, s) + offsetX * s), cy: f1(lerp(ed, O, s)) }, style: { opacity: f3(ef * (1 - 0.5 * s)) } };
+    }
+
+    const dropTimes = [1330, 2120];
+    const dropAngles = [-1, -0.4, 0.4, 1];
+    dropTimes.forEach((dt, s) => {
+      dropAngles.forEach((ang, r) => {
+        const dp = winProgress(t, dt, dt + 420);
+        out[`drop-${s * dropAngles.length + r}`] = {
+          attrs: { cx: f1(208 + 30 * ang * dp), cy: f1(O - (28 + (r % 2) * 14) * Math.sin(Math.PI * dp)) },
+          style: { opacity: f3(dp > 0 && dp < 1 ? 1 - 0.4 * dp : 0), fill: s === 0 ? '#7a4a38' : mixColor('#ffffff', '#9e6a50', V) },
+        };
+      });
+    });
+
+    const ej = easeOutExpo(winProgress(t, 1950, 2200));
+    const ey = easeInOutCubic(winProgress(t, 3150, 3400));
+    const ev = easeInOutCubic(winProgress(t, 2150, 3150)) * Math.PI * 5;
+    const ew = 200 + Math.cos(ev) * T * 0.42;
+    const eN = O + Math.sin(ev) * I * 0.42;
+    out.spoon = {
+      attrs: { transform: `translate(${f1(ew)} ${f1(eN + (-150 * (1 - ej) - 170 * ey))}) rotate(${f1(6 * Math.sin(ev))})` },
+      style: { opacity: f3(winProgress(t, 1950, 2000) * (1 - winProgress(t, 3330, 3400))) },
+    };
+    out.spoonClip = { attrs: { height: f1(Math.max(0, eN)) } };
+
+    const ek = easeOutBack(winProgress(t, 4450, 4850));
+    out.rays = { style: { opacity: f3(winProgress(t, 4450, 4500)) } };
+    for (let idx = 0; idx < 10; idx++) {
+      const ang = (idx / 10) * Math.PI * 2 + 0.2;
+      const r1 = rTop + 14 + 6 * (1 - ek);
+      const r2 = r1 + 22 * ek;
+      out[`ray-${idx}`] = {
+        attrs: {
+          x1: f1(200 + Math.cos(ang) * r1),
+          y1: f1(cy + Math.sin(ang) * r1 * sinJ),
+          x2: f1(200 + Math.cos(ang) * r2),
+          y2: f1(cy + Math.sin(ang) * r2 * sinJ),
+        },
+      };
+    }
+
+    const eL = lerp(0.6, 1, easeOutBack(winProgress(t, 4550, 5200))) * (scale / 1.75);
+    out.reveal = {
+      attrs: { transform: `translate(${f1(200)} ${f1(O)}) scale(${eL.toFixed(3)} ${(eL * sinJ).toFixed(3)})` },
+      style: { opacity: f3(winProgress(t, 4550, 4750)) },
+    };
+
+    return out;
+  }
+
+  function initRitualSection() {
+    const stage = document.getElementById('ritual-stage');
+    const svg = document.getElementById('ritual-svg');
+    const wrap = document.getElementById('ritual-progress-wrap');
+    const replayBtn = document.getElementById('ritual-replay-btn');
+    const stepBtns = Array.from(document.querySelectorAll('[data-ritual-step]'));
+    const mobileDesc = document.getElementById('ritual-mobile-desc');
+    if (!stage || !svg) return;
+
+    const parts = new Map();
+    svg.querySelectorAll('[data-part]').forEach((el) => {
+      if (el.dataset.part) parts.set(el.dataset.part, el);
+    });
+
+    const anim = { t: 5200, to: 5200, playing: false, last: 0, raf: 0 };
+
+    function renderFrame(t) {
+      anim.t = t;
+      const frame = computeRitualFrame(t);
+      for (const [key, patch] of Object.entries(frame)) {
+        const el = parts.get(key);
+        if (!el) continue;
+        if (patch.attrs) {
+          for (const [k, v] of Object.entries(patch.attrs)) el.setAttribute(k, v);
+        }
+        if (patch.style) {
+          const { opacity, fill, strokeDashoffset, strokeWidth } = patch.style;
+          if (opacity !== undefined) el.style.opacity = opacity;
+          if (fill !== undefined) el.style.fill = fill;
+          if (strokeDashoffset !== undefined) el.style.strokeDashoffset = strokeDashoffset;
+          if (strokeWidth !== undefined) el.style.strokeWidth = strokeWidth;
+        }
+      }
+      if (wrap) wrap.style.setProperty('--ritual-progress', String(t / 5200));
+
+      const activeStep = t <= RITUAL_STEPS[0].end ? 0 : t <= RITUAL_STEPS[1].end ? 1 : 2;
+      stepBtns.forEach((btn) => {
+        const idx = Number(btn.dataset.ritualStep);
+        const isCurrent = idx === activeStep;
+        btn.classList.toggle('opacity-100', isCurrent);
+        btn.classList.toggle('opacity-45', !isCurrent);
+        if (isCurrent) btn.setAttribute('aria-current', 'step');
+        else btn.removeAttribute('aria-current');
+
+        const badge = btn.querySelector('[data-ritual-badge]');
+        if (badge) {
+          badge.classList.toggle('scale-110', isCurrent);
+          badge.classList.toggle('bg-brand-blue', isCurrent);
+          badge.classList.toggle('text-brand-custard', isCurrent);
+          badge.classList.toggle('bg-brand-line', !isCurrent);
+          badge.classList.toggle('text-brand-blue', !isCurrent);
+        }
+      });
+      if (mobileDesc && RITUAL_STEPS[activeStep]) {
+        mobileDesc.textContent = RITUAL_STEPS[activeStep].desc;
+      }
+    }
+
+    function stopAnim() {
+      anim.playing = false;
+      cancelAnimationFrame(anim.raf);
+    }
+
+    function playRange(fromT, toT) {
+      stopAnim();
+      if (prefersReducedMotion()) {
+        renderFrame(toT);
+        return;
+      }
+      anim.to = toT;
+      anim.playing = true;
+      anim.last = performance.now();
+      renderFrame(fromT);
+
+      const tick = (now) => {
+        if (!anim.playing) return;
+        const nextT = Math.min(anim.to, anim.t + (now - anim.last) * 0.75);
+        anim.last = now;
+        renderFrame(nextT);
+        if (nextT >= anim.to) {
+          stopAnim();
+          return;
+        }
+        anim.raf = requestAnimationFrame(tick);
+      };
+      anim.raf = requestAnimationFrame(tick);
+    }
+
+    stepBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.ritualStep);
+        const step = RITUAL_STEPS[idx] || RITUAL_STEPS[2];
+        playRange(Math.min(anim.t, step.start), step.end);
+      });
+    });
+
+    replayBtn?.addEventListener('click', () => {
+      playRange(0, 5200);
+    });
+
+    if ('IntersectionObserver' in window) {
+      let seeded = false;
+      let started = false;
+      let delayTimer = 0;
+      const obs = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting && !seeded) {
+            seeded = true;
+            if (!prefersReducedMotion()) renderFrame(0);
+          }
+          if (entry.intersectionRatio >= 0.5 && !started) {
+            started = true;
+            delayTimer = window.setTimeout(() => playRange(0, 5200), 260);
+          } else if (!entry.isIntersecting && anim.playing) {
+            stopAnim();
+            renderFrame(5200);
+          }
+        },
+        { threshold: [0, 0.5] }
+      );
+      obs.observe(stage);
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && anim.playing) {
+          stopAnim();
+          renderFrame(5200);
+        }
+      });
+      void delayTimer;
+    } else {
+      renderFrame(5200);
+    }
+  }
+
+  /* ---------------------------------------------------------
+   * STORY, NUTRITION & INGREDIENT MODAL
+   * --------------------------------------------------------- */
+  function showStoryModal({ kicker, title, bodyHtml }, triggerEl) {
+    const kEl = document.getElementById('modal-kicker');
+    const tEl = document.getElementById('modal-title');
+    const bEl = document.getElementById('modal-body');
+    if (kEl) kEl.textContent = kicker;
+    if (tEl) tEl.textContent = title;
+    if (bEl) bEl.innerHTML = bodyHtml;
+    openOverlay(storyModal, triggerEl);
+  }
+
+  function openNutritionModal(triggerEl) {
+    showStoryModal(
+      {
+        kicker: "What's in every sachet",
+        title: 'Nutrition facts',
+        bodyHtml: `
+          <p>Calibrated by pediatric nutritionists for growing kids aged 3\u201312, with zero refined white sugar and zero preservatives.</p>
+          <div class="rounded-2xl bg-brand-cream/70 p-4 space-y-2 text-[16px]">
+            <div class="flex justify-between border-b border-brand-line/60 pb-1.5"><span>Added Refined Sugar</span><strong class="text-brand-blue">0 g</strong></div>
+            <div class="flex justify-between border-b border-brand-line/60 pb-1.5"><span>Prebiotic Fibre + Probiotics</span><strong class="text-brand-blue">1.5 g + 1B CFU</strong></div>
+            <div class="flex justify-between border-b border-brand-line/60 pb-1.5"><span>Moringa &amp; Amla Superfood Blend</span><strong class="text-brand-blue">250 mg</strong></div>
+            <div class="flex justify-between border-b border-brand-line/60 pb-1.5"><span>Vegan Algal DHA (Omega-3)</span><strong class="text-brand-blue">40 mg</strong></div>
+            <div class="flex justify-between"><span>Essential Vitamins &amp; Minerals</span><strong class="text-brand-blue">14 Bio-actives</strong></div>
+          </div>
+          <p class="text-[15px] text-brand-muted">Mix 1 single-serve nitrogen-flushed sachet daily into 180 ml of warm or chilled milk.</p>
+        `,
+      },
+      triggerEl
+    );
+  }
+
+  function openFounderModal(triggerEl) {
+    showStoryModal(
+      {
+        kicker: 'Why we built add8',
+        title: 'Dr. Monisha Bakthavatsalam',
+        bodyHtml: `
+          <p><strong>Pediatric Dental Surgeon, Food Technologist &amp; ICMR-funded researcher</strong> — and mom to 8-year-old Pugazhvi.</p>
+          <p>Every kids\u2019 drink mix on Indian supermarket shelves had 40\u201360% refined sugar or chalky synthetic premixes. So she spent two years building a single-serve superfood sachet parents don\u2019t have to second-guess.</p>
+          <ul class="list-disc pl-5 space-y-1.5 text-[16px]">
+            <li>Reviewed by add8\u2019s paediatrician-led council</li>
+            <li>Batch-tested for purity, heavy metals &amp; label accuracy</li>
+            <li>Zero refined sugar, zero artificial colours, zero preservatives</li>
+          </ul>
+        `,
+      },
+      triggerEl
+    );
+  }
+
+  function openScoopModal(key, triggerEl) {
+    const pillar = SCOOP_PILLARS.find((p) => p.key === key) || SCOOP_PILLARS[0];
+    const tags = pillar.supports
+      .map((s) => `<span class="rounded-full bg-brand-milk px-3 py-1 text-[14px] text-brand-blue">${BENEFIT_LABELS[s] || s}</span>`)
+      .join('');
+    showStoryModal(
+      {
+        kicker: `${pillar.pillar} pillar \u2022 ${pillar.dose}`,
+        title: pillar.name,
+        bodyHtml: `
+          <div class="flex items-center gap-3.5 rounded-2xl bg-brand-cream/70 p-3">
+            <img src="${pillar.img}" alt="${pillar.name}" width="72" height="72" class="size-16 rounded-full object-cover bg-brand-paper" />
+            <p class="text-[16px] leading-snug text-brand-brown">${pillar.copy}</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-1">${tags}</div>
+          <ul class="list-disc pl-5 space-y-1.5 text-[16px]">
+            ${pillar.story.map((line) => `<li>${line}</li>`).join('')}
+          </ul>
+        `,
+      },
+      triggerEl
+    );
+  }
+
+  function initModals() {
+    document.getElementById('open-nutrition-btn')?.addEventListener('click', (e) => openNutritionModal(e.currentTarget));
+    document.getElementById('open-discover-nutrition-btn')?.addEventListener('click', (e) => openNutritionModal(e.currentTarget));
+    document.getElementById('open-scoop-ingredients-btn')?.addEventListener('click', (e) => openNutritionModal(e.currentTarget));
+    document.getElementById('open-story-btn')?.addEventListener('click', (e) => openFounderModal(e.currentTarget));
+    document.getElementById('modal-close-btn')?.addEventListener('click', () => closeAllOverlays(true));
+  }
+
+  /* ---------------------------------------------------------
+   * QUICK SHOP SHEET & CART DRAWER + COUPONS + UPSELLS
+   * --------------------------------------------------------- */
+  function syncQuickShopUI() {
+    document.querySelectorAll('[data-pack-option]').forEach((btn) => {
+      const packVal = Number(btn.dataset.packOption);
+      const selected = packVal === selectedPack;
+      btn.setAttribute('aria-pressed', String(selected));
+      btn.classList.toggle('bg-brand-blue', selected);
+      btn.classList.toggle('text-brand-custard', selected);
+      btn.classList.toggle('bg-brand-cream', !selected);
+      btn.classList.toggle('hover:bg-brand-milk', !selected);
+      const sub = btn.querySelector('[data-pack-sub]');
+      if (sub) {
+        sub.classList.toggle('text-brand-paper', selected);
+        sub.classList.toggle('text-brand-brown', !selected);
+      }
+    });
+
+    const qtyValEl = document.getElementById('shop-qty-val');
+    const minusBtn = document.getElementById('shop-qty-minus');
+    const addBtn = document.getElementById('add-to-cart-btn');
+    if (qtyValEl) qtyValEl.textContent = String(quickShopQty);
+    if (minusBtn) minusBtn.disabled = quickShopQty <= 1;
+    if (addBtn) {
+      const unitPrice = (PACK_CATALOG[selectedPack] || PACK_CATALOG[30]).price;
+      addBtn.textContent = `Add to cart \u00B7 ${formatINR(unitPrice * quickShopQty)}`;
+    }
+  }
+
+  function calculateTotals() {
+    let totalMrp = 0;
+    let totalSelling = 0;
+    let itemCount = 0;
+
+    cart.forEach((entry) => {
+      const p = getProductById(entry.id);
+      const qty = Math.max(1, Number(entry.qty) || 1);
+      itemCount += qty;
+      totalMrp += (p.mrp || p.price) * qty;
+      totalSelling += p.price * qty;
+    });
+
+    const productDiscount = Math.max(0, totalMrp - totalSelling);
+    const bundleDiscount = totalSelling >= 1799 ? Math.round(totalSelling * 0.05) : 0;
+    const afterBundle = totalSelling - bundleDiscount;
+
+    let couponDiscount = 0;
+    let activeCoupon = null;
+    if (appliedCouponCode) {
+      const found = COUPONS.find((c) => c.code === appliedCouponCode);
+      if (found && totalSelling >= found.minOrder) {
+        activeCoupon = found;
+        couponDiscount =
+          found.type === 'percent'
+            ? Math.min(found.maxDiscount || Infinity, Math.round((afterBundle * found.value) / 100))
+            : found.value;
+      } else {
+        appliedCouponCode = null;
+        saveJSON(COUPON_STORAGE_KEY, null);
+      }
+    }
+
+    const deliveryFee =
+      cart.length === 0 ? 0 : deliveryMethod === 'express' ? 79 : afterBundle >= 999 ? 0 : 49;
+    const codFee = cart.length === 0 ? 0 : paymentMethod === 'cod' ? 29 : 0;
+    const payable = Math.max(0, afterBundle - couponDiscount) + deliveryFee + codFee;
+    const totalSaved = productDiscount + bundleDiscount + couponDiscount;
+
+    return {
+      itemCount,
+      totalMrp,
+      totalSelling,
+      productDiscount,
+      bundleDiscount,
+      activeCoupon,
+      couponDiscount,
+      deliveryFee,
+      codFee,
+      payable,
+      totalSaved,
+    };
+  }
+
+  function addToCart(productId, qty = 1, openCart = false) {
+    const existing = cart.find((item) => item.id === productId);
+    if (existing) existing.qty += qty;
+    else cart.push({ id: productId, qty });
+
+    saveJSON(CART_STORAGE_KEY, cart);
+    renderCart();
+
+    const p = getProductById(productId);
+    showToast(`Added ${p.flavour} ${p.name} to cart`);
+    if (openCart) openOverlay(cartDrawer);
+  }
+
+  function updateCartQty(productId, delta) {
+    const idx = cart.findIndex((i) => i.id === productId);
+    if (idx === -1) return;
+    cart[idx].qty += delta;
+    if (cart[idx].qty <= 0) cart.splice(idx, 1);
+    saveJSON(CART_STORAGE_KEY, cart);
+    renderCart();
+  }
+
+  function applyCouponCode(rawCode, feedbackId = 'cart-coupon-feedback') {
+    const code = (rawCode || '').trim().toUpperCase();
+    const feedback = document.getElementById(feedbackId);
+    const { totalSelling } = calculateTotals();
+
+    const coupon = COUPONS.find((c) => c.code === code);
+    if (!coupon) {
+      if (feedback) {
+        feedback.textContent = `Invalid code "${code}". Try ADD8FIRST, SUPER150, or GROW20.`;
+        feedback.className = 'mt-1.5 text-[13px] text-[#CD1F4C]';
+        feedback.classList.remove('hidden');
+      }
+      return;
+    }
+    if (totalSelling < coupon.minOrder) {
+      if (feedback) {
+        feedback.textContent = `Add ${formatINR(coupon.minOrder - totalSelling)} more to unlock ${coupon.code}.`;
+        feedback.className = 'mt-1.5 text-[13px] text-[#CD1F4C]';
+        feedback.classList.remove('hidden');
+      }
       return;
     }
 
     appliedCouponCode = coupon.code;
-    const totals = calculateCartTotals();
-    couponFeedback = {
-      text: `${coupon.code} applied! Saved ${formatInr(totals.couponDiscount)}.`,
-      isError: false,
-    };
-    if (cartCouponInput) cartCouponInput.value = '';
-    const coInput = document.getElementById('checkout-coupon-input');
-    if (coInput) coInput.value = '';
+    saveJSON(COUPON_STORAGE_KEY, appliedCouponCode);
+    if (feedback) feedback.classList.add('hidden');
+    showToast(`Coupon ${coupon.code} applied!`);
     renderCart();
-    showToast(`${coupon.code} applied — saved ${formatInr(totals.couponDiscount)}!`);
-  }
-
-  function removeCoupon() {
-    if (!appliedCouponCode) return;
-    const prev = appliedCouponCode;
-    appliedCouponCode = null;
-    couponFeedback = { text: `Removed coupon ${prev}.`, isError: false };
-    renderCart();
-    showToast(`Coupon ${prev} removed.`);
-  }
-
-  function getUpsellProducts() {
-    const inCartIds = new Set(cart.map((item) => item.id));
-    return catalogProducts.filter((p) => !inCartIds.has(p.id)).slice(0, 4);
-  }
-
-  function renderCartUpsells() {
-    if (!cartUpsellTrack || !cartUpsellSection) return;
-    const suggestions = getUpsellProducts();
-    if (suggestions.length === 0) {
-      cartUpsellSection.classList.add('hidden');
-      return;
-    }
-    cartUpsellSection.classList.remove('hidden');
-
-    cartUpsellTrack.innerHTML = suggestions
-      .map((p) => {
-        const savings = Math.max(0, (p.mrp || p.price) - p.price);
-        return `
-          <div class="upsell-card shrink-0 snap-start w-[212px] rounded-2xl p-2.5 flex items-center gap-2.5">
-            <img src="${p.image}" alt="${p.name}" class="w-12 h-12 rounded-xl object-contain bg-[#FAF8F0] p-1 border border-[#D3D0DC] shrink-0" />
-            <div class="flex-1 min-w-0">
-              <div class="text-[11.5px] font-extrabold text-[#342C80] truncate">${p.name}</div>
-              <div class="text-[10px] font-bold text-[#676477] truncate">${p.subtitle}</div>
-              <div class="flex items-center justify-between gap-1.5 mt-1">
-                <div class="flex items-baseline gap-1">
-                  <span class="text-xs font-extrabold text-[#342C80]">${formatInr(p.price)}</span>
-                  ${savings > 0 ? `<span class="text-[10px] text-[#676477]/70 line-through">${formatInr(p.mrp)}</span>` : ''}
-                </div>
-                <button type="button" data-upsell-add="${p.id}"
-                  class="px-2.5 py-1 rounded-full bg-[#61BB46] hover:bg-[#FDF49B] text-[#342C80] text-[10.5px] font-extrabold transition active:scale-95">
-                  + Add
-                </button>
-              </div>
-            </div>
-          </div>
-        `;
-      })
-      .join('');
-
-    cartUpsellTrack.querySelectorAll('[data-upsell-add]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-upsell-add');
-        if (id) addCatalogProductToCart(id, 1);
-      });
-    });
-  }
-
-  function renderCartCoupons(totals) {
-    if (cartAppliedCouponBanner) {
-      if (totals.couponObj && totals.couponDiscount > 0) {
-        cartAppliedCouponBanner.classList.remove('hidden');
-        if (cartAppliedCodeEl) cartAppliedCodeEl.textContent = totals.couponObj.code;
-        if (cartAppliedSavingsText) {
-          cartAppliedSavingsText.textContent = `Extra ${formatInr(totals.couponDiscount)} instant discount applied!`;
-        }
-      } else {
-        cartAppliedCouponBanner.classList.add('hidden');
-      }
-    }
-
-    if (cartCouponFeedback) {
-      if (couponFeedback.text) {
-        cartCouponFeedback.classList.remove('hidden');
-        cartCouponFeedback.textContent = couponFeedback.text;
-        cartCouponFeedback.className = `mt-1.5 text-[11px] font-bold ${
-          couponFeedback.isError ? 'text-[#B91C1C]' : 'text-[#61BB46]'
-        }`;
-      } else {
-        cartCouponFeedback.classList.add('hidden');
-      }
-    }
-
-    if (!cartCouponList) return;
-    cartCouponList.innerHTML = Object.values(COUPONS)
-      .map((c) => {
-        const isApplied = appliedCouponCode === c.code;
-        const isEligible = totals.subtotal >= c.minOrder;
-        const missing = Math.max(0, c.minOrder - totals.subtotal);
-        return `
-          <button type="button" data-apply-coupon="${c.code}"
-            class="coupon-ticket ${isApplied ? 'is-applied' : ''} w-full rounded-xl px-3 py-2 text-left flex items-center justify-between gap-2.5">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="px-2 py-0.5 rounded-md bg-[#342C80] text-[#FDF49B] text-[10px] font-extrabold tracking-wider">${c.code}</span>
-                <span class="text-[11px] font-extrabold text-[#342C80]">${c.label}</span>
-              </div>
-              <p class="text-[10.5px] font-bold text-[#676477] mt-0.5">${c.desc}</p>
-            </div>
-            <span class="shrink-0 text-[10.5px] font-extrabold ${
-              isApplied
-                ? 'text-[#61BB46]'
-                : isEligible
-                  ? 'px-2.5 py-1 rounded-full bg-[#DFDEEF] text-[#342C80]'
-                  : 'text-[#676477]'
-            }">
-              ${isApplied ? 'Applied ✓' : isEligible ? 'Apply' : `Add ${formatInr(missing)}`}
-            </span>
-          </button>
-        `;
-      })
-      .join('');
-
-    cartCouponList.querySelectorAll('[data-apply-coupon]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const code = btn.getAttribute('data-apply-coupon');
-        if (!code) return;
-        if (appliedCouponCode === code) {
-          removeCoupon();
-        } else {
-          applyCouponCode(code);
-        }
-      });
-    });
   }
 
   function renderCart() {
-    const totals = calculateCartTotals();
-
-    if (cartBadge) {
-      cartBadge.textContent = String(totals.totalItems);
-    }
-    if (cartCountPill) {
-      cartCountPill.textContent = `${totals.totalItems} ${totals.totalItems === 1 ? 'item' : 'items'}`;
+    const totals = calculateTotals();
+    const badge = document.getElementById('cart-badge');
+    if (badge) {
+      badge.textContent = String(totals.itemCount);
+      badge.classList.toggle('hidden', totals.itemCount === 0);
     }
 
+    const container = document.getElementById('cart-items-container');
+    const shippingBanner = document.getElementById('cart-shipping-banner');
+    const countPill = document.getElementById('cart-count-pill');
+    const upsellSec = document.getElementById('cart-upsell-section');
+    const couponSec = document.getElementById('cart-coupon-section');
+    const footerSum = document.getElementById('cart-footer-summary');
+
+    const isEmpty = cart.length === 0;
+    [shippingBanner, countPill, upsellSec, couponSec, footerSum].forEach((el) => {
+      if (el) el.classList.toggle('hidden', isEmpty);
+    });
+
+    if (countPill) {
+      countPill.textContent = `${totals.itemCount} ${totals.itemCount === 1 ? 'item' : 'items'}`;
+    }
+
+    if (!container) return;
+
+    if (isEmpty) {
+      container.innerHTML = `<div class="rounded-[24px] bg-brand-cream/60 px-6 py-10 text-center">
+        <p class="font-arco text-[20px] text-brand-blue">Your cart is empty</p>
+        <p class="mt-2 text-[17px] text-brand-brown">Pick a flavour to get started.</p>
+        <button id="empty-shop-btn" type="button" class="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-brand-green px-6 text-[18px] text-brand-blue transition-colors hover:bg-brand-blue hover:text-brand-custard press">
+          Shop the drink mix
+        </button>
+      </div>`;
+      container.querySelector('#empty-shop-btn')?.addEventListener('click', () => {
+        closeAllOverlays(false);
+        openOverlay(shopSheet);
+      });
+      return;
+    }
+
+    // Shipping & Bundle Progress
+    const shippingNote = document.getElementById('shipping-note');
+    const progressFill = document.getElementById('cart-progress-fill');
     if (shippingNote) {
-      if (totals.subtotal === 0) {
-        shippingNote.textContent = 'Add ₹999+ for FREE delivery & ₹1,799+ for an extra 5% bundle discount!';
-      } else if (totals.freeShipRemaining > 0) {
-        shippingNote.textContent = `Add ${formatInr(totals.freeShipRemaining)} more to unlock FREE priority delivery!`;
-      } else if (totals.bundleRemaining > 0) {
-        shippingNote.textContent = `FREE delivery unlocked! Add ${formatInr(totals.bundleRemaining)} more for an extra 5% bundle discount.`;
+      if (totals.totalSelling < 999) {
+        shippingNote.textContent = `Add ${formatINR(999 - totals.totalSelling)} more for FREE delivery!`;
+      } else if (totals.totalSelling < 1799) {
+        shippingNote.textContent = `FREE delivery unlocked! Add ${formatINR(1799 - totals.totalSelling)} for Extra 5% Bundle Off.`;
       } else {
-        shippingNote.textContent = 'FREE delivery + Extra 5% Bundle Discount unlocked!';
+        shippingNote.textContent = 'Awesome! FREE delivery + Extra 5% Bundle Discount unlocked!';
       }
     }
-
-    if (cartProgressFill) {
-      const pct = Math.min(100, Math.round((totals.subtotal / BUNDLE_DISCOUNT_THRESHOLD) * 100));
-      cartProgressFill.style.width = `${pct}%`;
-    }
-    if (cartMilestoneShip) {
-      const unlocked = totals.subtotal >= FREE_SHIPPING_THRESHOLD;
-      cartMilestoneShip.textContent = unlocked ? '✓ Free Delivery' : '₹999 Free Delivery';
-      cartMilestoneShip.className = unlocked ? 'text-[#342C80] font-extrabold' : 'text-[#676477]';
-    }
-    if (cartMilestoneBundle) {
-      const unlocked = totals.subtotal >= BUNDLE_DISCOUNT_THRESHOLD;
-      cartMilestoneBundle.textContent = unlocked ? '✓ Extra 5% Off' : '₹1,799 Extra 5% Off';
-      cartMilestoneBundle.className = unlocked ? 'text-[#342C80] font-extrabold' : 'text-[#676477]';
+    if (progressFill) {
+      progressFill.style.width = `${Math.min(100, Math.round((totals.totalSelling / 1799) * 100))}%`;
     }
 
-    if (cartItemsContainer) {
-      if (cart.length === 0) {
-        cartItemsContainer.innerHTML = `
-          <div class="text-center py-6 px-4 bg-white border border-[#D3D0DC] rounded-2xl">
-            <div class="w-12 h-12 rounded-full bg-[#DFDEEF] text-[#342C80] mx-auto flex items-center justify-center mb-2.5">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <circle cx="9" cy="20" r="1.4" />
-                <circle cx="18" cy="20" r="1.4" />
-                <path d="M2.5 3.5h2.6l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h9.3a1.5 1.5 0 0 0 1.4-1.1l1.5-6.8H6.2" />
-              </svg>
-            </div>
-            <p class="font-display text-base font-bold text-[#342C80]">Your cart is empty</p>
-            <p class="text-xs text-[#676477] font-semibold mt-1">Add a pack below or browse our superfood add-ons.</p>
-            <button type="button" id="empty-shop-btn" class="mt-3 px-5 py-2 rounded-full bg-[#61BB46] hover:bg-[#FDF49B] text-[#342C80] font-display font-bold text-xs shadow-sm transition">
-              Browse Packs
-            </button>
+    // Cart items
+    container.innerHTML = `<div class="space-y-3">${cart
+      .map((entry) => {
+        const p = getProductById(entry.id);
+        return `<div class="flex items-center gap-3 rounded-[20px] border border-brand-line/70 bg-white p-3">
+          <img src="${p.image}" alt="${p.flavour}" width="56" height="56" class="size-14 shrink-0 rounded-2xl bg-brand-cream p-1 object-contain" />
+          <div class="min-w-0 flex-1">
+            <h4 class="text-[16px] leading-tight text-brand-blue truncate">${p.flavour} ${p.name}</h4>
+            <p class="text-[13px] text-brand-muted truncate">${p.audience}</p>
+            <p class="mt-1 text-[16px] text-brand-blue tabular-nums">${formatINR(p.price * entry.qty)} <span class="text-[13px] text-brand-muted line-through">${formatINR((p.mrp || p.price) * entry.qty)}</span></p>
           </div>
-        `;
-        document.getElementById('empty-shop-btn')?.addEventListener('click', () => {
-          openOverlay(shopSheet);
-        });
-      } else {
-        cartItemsContainer.innerHTML = cart
-          .map((item) => {
-            const linePrice = item.price * item.qty;
-            const lineMrp = (item.mrp || item.price) * item.qty;
-            const lineSaved = Math.max(0, lineMrp - linePrice);
-            return `
-              <div class="bg-white border border-[#D3D0DC] rounded-2xl p-3 flex items-start gap-3">
-                <img src="${item.img || 'assets/hero-kids-product.jpg'}" alt="${item.name}" class="w-14 h-14 rounded-xl object-contain bg-[#FAF8F0] p-1 shrink-0 border border-[#D3D0DC]" />
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-start justify-between gap-2">
-                    <div class="min-w-0">
-                      <h4 class="text-xs font-extrabold text-[#342C80] truncate">${item.name}</h4>
-                      ${item.subtitle ? `<p class="text-[10.5px] font-bold text-[#676477] truncate">${item.subtitle}</p>` : ''}
-                    </div>
-                    <button type="button" data-cart-rem="${item.id}" aria-label="Remove ${item.name}" class="text-[10.5px] font-bold text-[#66322C] hover:underline shrink-0">Remove</button>
-                  </div>
+          <div class="flex h-10 items-center rounded-full border border-brand-line bg-brand-paper px-1">
+            <button type="button" data-cart-minus="${p.id}" aria-label="Decrease quantity" class="grid size-8 place-items-center rounded-full hover:bg-brand-cream text-[18px]">\u2212</button>
+            <span class="w-6 text-center text-[15px] tabular-nums">${entry.qty}</span>
+            <button type="button" data-cart-plus="${p.id}" aria-label="Increase quantity" class="grid size-8 place-items-center rounded-full hover:bg-brand-cream text-[18px]">+</button>
+          </div>
+        </div>`;
+      })
+      .join('')}</div>`;
 
-                  <div class="flex items-center justify-between gap-2 mt-2">
-                    <div class="flex items-center border border-[#D3D0DC] rounded-full px-1.5 py-0.5 bg-[#FAF8F0]">
-                      <button type="button" data-cart-dec="${item.id}" aria-label="Decrease" class="w-5 h-5 rounded-full bg-white border border-[#D3D0DC] text-[#342C80] text-xs font-extrabold flex items-center justify-center">-</button>
-                      <span class="w-6 text-center text-xs font-extrabold text-[#342C80]">${item.qty}</span>
-                      <button type="button" data-cart-inc="${item.id}" aria-label="Increase" class="w-5 h-5 rounded-full bg-white border border-[#D3D0DC] text-[#342C80] text-xs font-extrabold flex items-center justify-center">+</button>
-                    </div>
+    container.querySelectorAll('[data-cart-minus]').forEach((b) => b.addEventListener('click', () => updateCartQty(b.dataset.cartMinus, -1)));
+    container.querySelectorAll('[data-cart-plus]').forEach((b) => b.addEventListener('click', () => updateCartQty(b.dataset.cartPlus, 1)));
 
-                    <div class="text-right">
-                      <div class="flex items-baseline justify-end gap-1.5">
-                        ${lineSaved > 0 ? `<span class="text-[10.5px] font-bold text-[#676477]/75 line-through">${formatInr(lineMrp)}</span>` : ''}
-                        <span class="text-xs sm:text-sm font-extrabold text-[#342C80]">${formatInr(linePrice)}</span>
-                      </div>
-                      ${lineSaved > 0 ? `<span class="text-[10px] font-extrabold text-[#61BB46]">Saved ${formatInr(lineSaved)}</span>` : ''}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            `;
-          })
-          .join('');
-
-        cartItemsContainer.querySelectorAll('[data-cart-dec]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-cart-dec');
-            const item = cart.find((i) => i.id === id);
-            if (!item) return;
-            item.qty -= 1;
-            if (item.qty <= 0) cart = cart.filter((i) => i.id !== id);
-            renderCart();
-          });
-        });
-
-        cartItemsContainer.querySelectorAll('[data-cart-inc]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-cart-inc');
-            const item = cart.find((i) => i.id === id);
-            if (!item) return;
-            item.qty = Math.min(20, item.qty + 1);
-            renderCart();
-          });
-        });
-
-        cartItemsContainer.querySelectorAll('[data-cart-rem]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-cart-rem');
-            cart = cart.filter((i) => i.id !== id);
-            renderCart();
-          });
-        });
-      }
-    }
-
-    renderCartUpsells();
-    renderCartCoupons(totals);
-
-    // Sticky Footer Breakdown
-    if (cartFooterSummary) {
-      cartFooterSummary.classList.toggle('opacity-70', cart.length === 0);
-    }
-    if (cartMrpEl) cartMrpEl.textContent = formatInr(totals.totalMrp);
-    if (cartProductDiscountEl) cartProductDiscountEl.textContent = `-${formatInr(totals.productDiscount)}`;
-    if (cartBundleRow) cartBundleRow.classList.toggle('hidden', totals.bundleDiscount <= 0);
-    if (cartBundleDiscountEl) cartBundleDiscountEl.textContent = `-${formatInr(totals.bundleDiscount)}`;
-    if (cartCouponRow) cartCouponRow.classList.toggle('hidden', totals.couponDiscount <= 0);
-    if (cartSummaryCouponCode && totals.couponObj) cartSummaryCouponCode.textContent = totals.couponObj.code;
-    if (cartCouponDiscountEl) cartCouponDiscountEl.textContent = `-${formatInr(totals.couponDiscount)}`;
-
-    if (cartDeliveryFeeEl) {
-      if (totals.totalItems === 0) {
-        cartDeliveryFeeEl.textContent = 'FREE';
-        cartDeliveryFeeEl.className = 'font-extrabold text-[#676477]';
-      } else {
-        const stdFee = totals.subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE;
-        cartDeliveryFeeEl.textContent = stdFee === 0 ? 'FREE' : formatInr(stdFee);
-        cartDeliveryFeeEl.className = stdFee === 0 ? 'font-extrabold text-[#61BB46]' : 'font-extrabold text-[#342C80]';
-      }
-    }
-
-    if (cartSavingsPill) {
-      if (totals.totalSavings > 0) {
-        cartSavingsPill.classList.remove('hidden');
-        cartSavingsPill.textContent = `You save ${formatInr(totals.totalSavings)} on this order!`;
-      } else {
-        cartSavingsPill.classList.add('hidden');
-      }
-    }
-
-    const cartTotalWithoutMethodFees =
-      totals.totalItems === 0
-        ? 0
-        : Math.max(0, totals.subtotal - totals.bundleDiscount - totals.couponDiscount) +
-          (totals.subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE);
-
-    if (cartSubtotalEl) {
-      cartSubtotalEl.textContent = formatInr(cartTotalWithoutMethodFees);
-    }
-    if (checkoutBtn) {
-      checkoutBtn.textContent =
-        totals.totalItems === 0
-          ? 'Proceed to Checkout →'
-          : `Proceed to Checkout — ${formatInr(cartTotalWithoutMethodFees)} →`;
-    }
-
-    if (checkoutModal?.classList.contains('is-open')) {
-      renderCheckout();
-    }
-  }
-
-  addToCartBtn?.addEventListener('click', () => {
-    const pack = packs[selectedPack];
-    addCatalogProductToCart(pack, shopQty, {
-      openCart: true,
-      toastMsg: `Added ${shopQty}× ${pack.name} to cart!`,
-    });
-  });
-
-  document.getElementById('cart-open-btn')?.addEventListener('click', () => {
-    renderCart();
-    openOverlay(cartDrawer);
-  });
-
-  document.getElementById('cart-close-btn')?.addEventListener('click', closeAllOverlays);
-
-  cartCouponApplyBtn?.addEventListener('click', () => applyCouponCode(cartCouponInput?.value));
-  cartCouponInput?.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      applyCouponCode(cartCouponInput.value);
-    }
-  });
-  cartRemoveCouponBtn?.addEventListener('click', removeCoupon);
-
-  // --- Checkout Modal Controller ---
-  const checkoutMainView = document.getElementById('checkout-main-view');
-  const checkoutSuccessView = document.getElementById('checkout-success');
-  const checkoutForm = document.getElementById('checkout-form');
-  const checkoutItemsList = document.getElementById('checkout-items-list');
-  const checkoutItemCount = document.getElementById('checkout-item-count');
-  const checkoutAppliedCoupon = document.getElementById('checkout-applied-coupon');
-  const checkoutAppliedCouponText = document.getElementById('checkout-applied-coupon-text');
-  const checkoutRemoveCouponBtn = document.getElementById('checkout-remove-coupon-btn');
-  const checkoutCouponInput = document.getElementById('checkout-coupon-input');
-  const checkoutCouponApplyBtn = document.getElementById('checkout-coupon-apply-btn');
-  const checkoutCouponFeedback = document.getElementById('checkout-coupon-feedback');
-  const checkoutUpsellWrap = document.getElementById('checkout-upsell-wrap');
-  const checkoutUpsellList = document.getElementById('checkout-upsell-list');
-  const checkoutMrpEl = document.getElementById('checkout-mrp');
-  const checkoutProductDiscountEl = document.getElementById('checkout-product-discount');
-  const checkoutBundleRow = document.getElementById('checkout-bundle-row');
-  const checkoutBundleDiscountEl = document.getElementById('checkout-bundle-discount');
-  const checkoutCouponRow = document.getElementById('checkout-coupon-row');
-  const checkoutSummaryCouponCode = document.getElementById('checkout-summary-coupon-code');
-  const checkoutCouponDiscountEl = document.getElementById('checkout-coupon-discount');
-  const checkoutDeliveryFeeEl = document.getElementById('checkout-delivery-fee');
-  const checkoutCodRow = document.getElementById('checkout-cod-row');
-  const checkoutCodFeeEl = document.getElementById('checkout-cod-fee');
-  const checkoutSavingsPill = document.getElementById('checkout-savings-pill');
-  const checkoutGrandTotalEl = document.getElementById('checkout-grand-total');
-  const checkoutStandardFeeLabel = document.getElementById('co-standard-fee-label');
-  const placeOrderBtn = document.getElementById('place-order-btn');
-  const checkoutFormError = document.getElementById('co-form-error');
-
-  function syncCheckoutRadioCards() {
-    document.querySelectorAll('[data-delivery-card]').forEach((card) => {
-      card.classList.toggle('is-selected', card.getAttribute('data-delivery-card') === deliveryMethod);
-    });
-    document.querySelectorAll('[data-payment-card]').forEach((card) => {
-      card.classList.toggle('is-selected', card.getAttribute('data-payment-card') === paymentMethod);
-    });
-  }
-
-  function renderCheckout() {
-    if (!checkoutModal) return;
-    const totals = calculateCartTotals();
-    syncCheckoutRadioCards();
-
-    if (checkoutItemCount) {
-      checkoutItemCount.textContent = `${totals.totalItems} ${totals.totalItems === 1 ? 'item' : 'items'}`;
-    }
-
-    if (checkoutItemsList) {
-      checkoutItemsList.innerHTML = cart
-        .map((item) => {
-          const linePrice = item.price * item.qty;
-          const lineMrp = (item.mrp || item.price) * item.qty;
-          const saved = Math.max(0, lineMrp - linePrice);
-          return `
-            <div class="flex items-center gap-2.5 bg-[#FAF8F0] border border-[#D3D0DC]/80 rounded-xl p-2">
-              <img src="${item.img || 'assets/hero-kids-product.jpg'}" alt="${item.name}" class="w-11 h-11 rounded-lg object-contain bg-white p-0.5 border border-[#D3D0DC] shrink-0" />
-              <div class="flex-1 min-w-0">
-                <div class="text-xs font-extrabold text-[#342C80] truncate">${item.name}</div>
-                <div class="text-[10.5px] font-bold text-[#676477]">Qty ${item.qty}${saved > 0 ? ` • Saved ${formatInr(saved)}` : ''}</div>
-              </div>
-              <div class="text-right shrink-0">
-                <div class="text-xs font-extrabold text-[#342C80]">${formatInr(linePrice)}</div>
-                ${saved > 0 ? `<div class="text-[10px] text-[#676477]/75 line-through">${formatInr(lineMrp)}</div>` : ''}
-              </div>
+    // Upsells
+    const upsellTrack = document.getElementById('cart-upsell-track');
+    if (upsellTrack) {
+      upsellTrack.innerHTML = UPSELL_ADDONS.map(
+        (u) => `<div class="upsell-card w-[210px] shrink-0 rounded-2xl border border-brand-line/80 bg-white p-3 flex flex-col justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <img src="${u.image}" alt="${u.title}" width="44" height="44" class="size-11 rounded-xl bg-brand-cream object-contain p-1 shrink-0" />
+            <div class="min-w-0">
+              <span class="inline-block rounded-full bg-brand-custard px-2 py-0.5 text-[11px] text-brand-blue">${u.tag}</span>
+              <p class="text-[14px] text-brand-blue truncate mt-0.5">${u.title}</p>
+              <p class="text-[12px] text-brand-muted truncate">${u.meta}</p>
             </div>
-          `;
-        })
-        .join('');
-    }
-
-    if (checkoutAppliedCoupon) {
-      if (totals.couponObj && totals.couponDiscount > 0) {
-        checkoutAppliedCoupon.classList.remove('hidden');
-        if (checkoutAppliedCouponText) {
-          checkoutAppliedCouponText.textContent = `${totals.couponObj.code} • Saved ${formatInr(totals.couponDiscount)}`;
-        }
-      } else {
-        checkoutAppliedCoupon.classList.add('hidden');
-      }
-    }
-
-    if (checkoutCouponFeedback) {
-      if (couponFeedback.text) {
-        checkoutCouponFeedback.classList.remove('hidden');
-        checkoutCouponFeedback.textContent = couponFeedback.text;
-        checkoutCouponFeedback.className = `text-[11px] font-bold ${
-          couponFeedback.isError ? 'text-[#B91C1C]' : 'text-[#61BB46]'
-        }`;
-      } else {
-        checkoutCouponFeedback.classList.add('hidden');
-      }
-    }
-
-    if (checkoutUpsellWrap && checkoutUpsellList) {
-      const upsells = getUpsellProducts().slice(0, 2);
-      if (upsells.length === 0) {
-        checkoutUpsellWrap.classList.add('hidden');
-      } else {
-        checkoutUpsellWrap.classList.remove('hidden');
-        checkoutUpsellList.innerHTML = upsells
-          .map(
-            (p) => `
-            <div class="flex items-center justify-between gap-2 bg-[#FAF8F0] border border-[#D3D0DC] rounded-xl px-2.5 py-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <img src="${p.image}" alt="${p.name}" class="w-9 h-9 rounded-lg object-contain bg-white p-0.5 border border-[#D3D0DC] shrink-0" />
-                <div class="min-w-0">
-                  <div class="text-[11px] font-extrabold text-[#342C80] truncate">${p.name}</div>
-                  <div class="text-[10.5px] font-bold text-[#676477]">${formatInr(p.price)} <span class="text-[#61BB46]">(${p.discount})</span></div>
-                </div>
-              </div>
-              <button type="button" data-checkout-upsell="${p.id}"
-                class="shrink-0 px-2.5 py-1 rounded-full bg-[#61BB46] hover:bg-[#FDF49B] text-[#342C80] text-[10.5px] font-extrabold transition active:scale-95">
-                + Add
-              </button>
-            </div>
-          `
-          )
-          .join('');
-
-        checkoutUpsellList.querySelectorAll('[data-checkout-upsell]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-checkout-upsell');
-            if (id) addCatalogProductToCart(id, 1);
-          });
-        });
-      }
-    }
-
-    if (checkoutStandardFeeLabel) {
-      const isStdFree = totals.subtotal >= FREE_SHIPPING_THRESHOLD;
-      checkoutStandardFeeLabel.textContent = isStdFree ? 'FREE' : formatInr(STANDARD_SHIPPING_FEE);
-      checkoutStandardFeeLabel.className = isStdFree ? 'text-xs font-extrabold text-[#61BB46]' : 'text-xs font-extrabold text-[#342C80]';
-    }
-
-    if (checkoutMrpEl) checkoutMrpEl.textContent = formatInr(totals.totalMrp);
-    if (checkoutProductDiscountEl) checkoutProductDiscountEl.textContent = `-${formatInr(totals.productDiscount)}`;
-    if (checkoutBundleRow) checkoutBundleRow.classList.toggle('hidden', totals.bundleDiscount <= 0);
-    if (checkoutBundleDiscountEl) checkoutBundleDiscountEl.textContent = `-${formatInr(totals.bundleDiscount)}`;
-    if (checkoutCouponRow) checkoutCouponRow.classList.toggle('hidden', totals.couponDiscount <= 0);
-    if (checkoutSummaryCouponCode && totals.couponObj) checkoutSummaryCouponCode.textContent = totals.couponObj.code;
-    if (checkoutCouponDiscountEl) checkoutCouponDiscountEl.textContent = `-${formatInr(totals.couponDiscount)}`;
-
-    if (checkoutDeliveryFeeEl) {
-      checkoutDeliveryFeeEl.textContent = totals.shippingFee === 0 ? 'FREE' : formatInr(totals.shippingFee);
-      checkoutDeliveryFeeEl.className = totals.shippingFee === 0 ? 'font-extrabold text-[#61BB46]' : 'font-extrabold text-[#342C80]';
-    }
-
-    if (checkoutCodRow) checkoutCodRow.classList.toggle('hidden', totals.codFee <= 0);
-    if (checkoutCodFeeEl) checkoutCodFeeEl.textContent = `+${formatInr(totals.codFee)}`;
-
-    if (checkoutSavingsPill) {
-      if (totals.totalSavings > 0) {
-        checkoutSavingsPill.classList.remove('hidden');
-        checkoutSavingsPill.textContent = `Total Savings on Order: ${formatInr(totals.totalSavings)}`;
-      } else {
-        checkoutSavingsPill.classList.add('hidden');
-      }
-    }
-
-    if (checkoutGrandTotalEl) checkoutGrandTotalEl.textContent = formatInr(totals.grandTotal);
-    if (placeOrderBtn) {
-      placeOrderBtn.type = ADD8_FEATURES.placeOrder ? 'submit' : 'button';
-      placeOrderBtn.textContent = `Place Order — ${formatInr(totals.grandTotal)} →`;
-    }
-  }
-
-  checkoutBtn?.addEventListener('click', () => {
-    if (!ADD8_FEATURES.placeOrder) return;
-    if (cart.length === 0) {
-      showToast('Add a product to your cart first!');
-      return;
-    }
-    checkoutMainView?.classList.remove('hidden');
-    checkoutSuccessView?.classList.add('hidden');
-    checkoutFormError?.classList.add('hidden');
-    renderCheckout();
-    openOverlay(checkoutModal);
-  });
-
-  document.getElementById('checkout-close-btn')?.addEventListener('click', closeAllOverlays);
-  document.getElementById('checkout-back-btn')?.addEventListener('click', () => {
-    renderCart();
-    openOverlay(cartDrawer);
-  });
-
-  document.querySelectorAll('input[name="deliveryMethod"]').forEach((radio) => {
-    radio.addEventListener('change', (e) => {
-      deliveryMethod = e.target.value;
-      renderCheckout();
-    });
-  });
-
-  document.querySelectorAll('input[name="paymentMethod"]').forEach((radio) => {
-    radio.addEventListener('change', (e) => {
-      paymentMethod = e.target.value;
-      renderCheckout();
-    });
-  });
-
-  checkoutCouponApplyBtn?.addEventListener('click', () => applyCouponCode(checkoutCouponInput?.value));
-  checkoutCouponInput?.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      applyCouponCode(checkoutCouponInput.value);
-    }
-  });
-  checkoutRemoveCouponBtn?.addEventListener('click', removeCoupon);
-
-  checkoutForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!ADD8_FEATURES.placeOrder) return;
-    if (cart.length === 0) {
-      showToast('Your cart is empty!');
-      return;
-    }
-
-    const nameEl = document.getElementById('co-name');
-    const phoneEl = document.getElementById('co-phone');
-    const emailEl = document.getElementById('co-email');
-    const addressEl = document.getElementById('co-address');
-    const cityEl = document.getElementById('co-city');
-    const pincodeEl = document.getElementById('co-pincode');
-    const stateEl = document.getElementById('co-state');
-
-    const fields = [nameEl, phoneEl, emailEl, addressEl, cityEl, pincodeEl, stateEl];
-    fields.forEach((el) => el?.classList.remove('is-invalid'));
-
-    const checks = [
-      { el: nameEl, ok: Boolean(nameEl?.value.trim().length >= 2), msg: 'Please enter your full name.' },
-      { el: phoneEl, ok: /^[6-9]\d{9}$/.test((phoneEl?.value || '').trim()), msg: 'Please enter a valid 10-digit Indian mobile number.' },
-      { el: emailEl, ok: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((emailEl?.value || '').trim()), msg: 'Please enter a valid email address.' },
-      { el: addressEl, ok: Boolean(addressEl?.value.trim().length >= 5), msg: 'Please enter your complete street address.' },
-      { el: cityEl, ok: Boolean(cityEl?.value.trim().length >= 2), msg: 'Please enter your city.' },
-      { el: pincodeEl, ok: /^\d{6}$/.test((pincodeEl?.value || '').trim()), msg: 'Please enter a valid 6-digit pincode.' },
-      { el: stateEl, ok: Boolean(stateEl?.value.trim().length >= 2), msg: 'Please enter your state.' },
-    ];
-
-    const failed = checks.find((c) => !c.ok);
-    if (failed) {
-      failed.el?.classList.add('is-invalid');
-      failed.el?.focus();
-      if (checkoutFormError) {
-        checkoutFormError.textContent = failed.msg;
-        checkoutFormError.classList.remove('hidden');
-      }
-      return;
-    }
-
-    checkoutFormError?.classList.add('hidden');
-    const totals = calculateCartTotals();
-    const orderId = `#ADD8-${Math.floor(100000 + Math.random() * 900000)}`;
-    const paymentLabels = { upi: 'UPI (Instant)', card: 'Credit / Debit Card', cod: 'Cash on Delivery' };
-
-    const orderIdEl = document.getElementById('co-success-order-id');
-    const metaEl = document.getElementById('co-success-meta');
-    const summaryEl = document.getElementById('co-success-summary');
-
-    if (orderIdEl) orderIdEl.textContent = orderId;
-    if (metaEl) {
-      metaEl.textContent = `Delivering to ${nameEl.value.trim()}, ${cityEl.value.trim()} (${pincodeEl.value.trim()}) • Paid via ${paymentLabels[paymentMethod] || 'UPI'}`;
-    }
-    if (summaryEl) {
-      summaryEl.innerHTML = `
-        <div class="space-y-1.5 pb-2 border-b border-[#D3D0DC]/70">
-          ${cart
-            .map(
-              (item) => `
-            <div class="flex justify-between gap-2">
-              <span class="truncate">${item.qty}× ${item.name}</span>
-              <span class="shrink-0">${formatInr(item.price * item.qty)}</span>
-            </div>
-          `
-            )
-            .join('')}
-        </div>
-        <div class="flex justify-between"><span>Total Paid</span><span class="text-[#342C80] font-extrabold">${formatInr(totals.grandTotal)}</span></div>
-        ${
-          totals.totalSavings > 0
-            ? `<div class="flex justify-between text-[#61BB46]"><span>You Saved</span><span class="font-extrabold">${formatInr(totals.totalSavings)}</span></div>`
-            : ''
-        }
-      `;
-    }
-
-    checkoutMainView?.classList.add('hidden');
-    checkoutSuccessView?.classList.remove('hidden');
-
-    cart = [];
-    appliedCouponCode = null;
-    couponFeedback = { text: '', isError: false };
-    renderCart();
-    showToast(`Order ${orderId} confirmed! Total ${formatInr(totals.grandTotal)}`);
-  });
-
-  document.getElementById('co-continue-btn')?.addEventListener('click', () => {
-    closeAllOverlays();
-  });
-
-  // --- Founder Story & Nutrition Facts Modal ---
-  function openInfoModal(title, htmlContent) {
-    if (modalTitle) modalTitle.textContent = title;
-    if (modalBody) modalBody.innerHTML = htmlContent;
-    openOverlay(storyModal);
-  }
-
-  function showNutritionFacts() {
-    openInfoModal(
-      'Nutrition Facts (Per 1 Sachet — 15g)',
-      `
-        <p>Formulated to mix effortlessly into 150–200 ml of warm or cold milk.</p>
-        <div class="border border-[#D3D0DC] rounded-2xl overflow-hidden text-xs">
-          <div class="flex justify-between px-3 py-2 bg-[#DFDEEF]/60 font-extrabold text-[#342C80]"><span>Nutrient</span><span>Per Sachet</span></div>
-          <div class="flex justify-between px-3 py-2 border-t border-[#D3D0DC]/60"><span>Added Refined Sugar</span><span class="text-[#61BB46] font-extrabold">0 g</span></div>
-          <div class="flex justify-between px-3 py-2 border-t border-[#D3D0DC]/60"><span>Algal DHA (Omega-3)</span><span>40 mg</span></div>
-          <div class="flex justify-between px-3 py-2 border-t border-[#D3D0DC]/60"><span>Moringa &amp; Amla Blend</span><span>250 mg</span></div>
-          <div class="flex justify-between px-3 py-2 border-t border-[#D3D0DC]/60"><span>Prebiotic Fiber + Probiotics</span><span>1.5 g + 1B CFU</span></div>
-          <div class="flex justify-between px-3 py-2 border-t border-[#D3D0DC]/60"><span>Folic Acid, Vitamins &amp; Minerals</span><span>14 Key Micros</span></div>
-        </div>
-      `
-    );
-  }
-
-  // --- What's Inside Every add8 Scoop Interactive Showcase ---
-  const scoopIngredientsData = {
-    moringa: {
-      title: 'Moringa & Amla — Plant Superfoods',
-      tag: '250 mg Per Sachet • Immunity',
-      img: 'assets/ing-moringa-amla.png',
-      summary:
-        'Whole-leaf Indian moringa paired with natural amla extract brings everyday vitamin C, plant iron, and gentle antioxidants in every serving.',
-      highlights: [
-        'Supports natural daily immunity and healthy energy metabolism',
-        'Sourced from clean Indian botanicals with zero synthetic dyes',
-        'Blends smoothly into rich cocoa without any bitter aftertaste',
-      ],
-    },
-    dha: {
-      title: 'Algal DHA (Omega-3) — Brain Support',
-      tag: '40 mg Per Sachet • Brain Focus',
-      img: 'assets/ing-algal-dha.png',
-      summary:
-        '100% vegetarian microalgae-derived Omega-3 DHA designed to nourish memory, attention, and early learning years without fishy taste or odor.',
-      highlights: [
-        'Clean plant-based DHA from fermented microalgae',
-        'Supports cognitive focus, school readiness, and vision',
-        'Kid-approved creamy chocolate flavour with zero aftertaste',
-      ],
-    },
-    probiotics: {
-      title: 'Prebiotics + Probiotics — Gentle Gut Care',
-      tag: '1.5 g Fiber + 1B CFU • Gut Health',
-      img: 'assets/ing-probiotics.png',
-      summary:
-        'Prebiotic dietary fibers work alongside 1 billion CFU of hardy kid-friendly probiotic cultures to support digestion and smooth nutrient uptake.',
-      highlights: [
-        'Helps keep growing tummies comfortable and regular every day',
-        'Nourishes beneficial gut flora for better mineral absorption',
-        'Calm, easy-to-digest formula with zero artificial thickeners',
-      ],
-    },
-    vitamins: {
-      title: 'Vitamins & Minerals — 14 Essentials',
-      tag: '14 Micros + Folic Acid • Daily Growth',
-      img: 'assets/ing-vitamins-minerals.png',
-      summary:
-        'Thoughtfully calibrated Vitamin D3, Folic Acid, B-complex, Calcium, Iron, and Zinc help bridge everyday nutrition gaps for active kids and picky eaters.',
-      highlights: [
-        'Vitamin D3 & Calcium partner to support strong bones & teeth',
-        'Zinc, Iron & Folic Acid aid healthy growth and cell renewal',
-        'Zero refined white sugar, maltodextrin, or preservatives',
-      ],
-    },
-  };
-
-  function initScoopScience() {
-    const stage = document.getElementById('scoop-stage');
-    if (!stage) return;
-
-    const pins = Array.from(stage.querySelectorAll('[data-scoop-pin]'));
-    const cards = Array.from(stage.querySelectorAll('[data-scoop-card]'));
-    const lines = Array.from(stage.querySelectorAll('[data-scoop-line]'));
-    const svg = document.getElementById('scoop-connectors-svg');
-
-    function setActiveScoopIngredient(key) {
-      if (!scoopIngredientsData[key]) return;
-      pins.forEach((pin) => pin.classList.toggle('is-active', pin.getAttribute('data-scoop-pin') === key));
-      cards.forEach((card) => card.classList.toggle('is-active', card.getAttribute('data-scoop-card') === key));
-      lines.forEach((line) => line.classList.toggle('is-active', line.getAttribute('data-scoop-line') === key));
-    }
-
-    function updateScoopConnectorLines() {
-      if (!svg || window.innerWidth < 1024) return;
-      const stageRect = stage.getBoundingClientRect();
-      if (!stageRect.width || !stageRect.height) return;
-
-      const vbW = 1200;
-      const vbH = 480;
-      const toX = (px) => ((px - stageRect.left) / stageRect.width) * vbW;
-      const toY = (px) => ((px - stageRect.top) / stageRect.height) * vbH;
-
-      lines.forEach((line) => {
-        const key = line.getAttribute('data-scoop-line');
-        const card = stage.querySelector(`[data-scoop-card="${key}"]`);
-        const pin = stage.querySelector(`[data-scoop-pin="${key}"]`);
-        if (!card || !pin) return;
-
-        const cRect = card.getBoundingClientRect();
-        const pRect = pin.getBoundingClientRect();
-        const isLeft = cRect.left + cRect.width / 2 < stageRect.left + stageRect.width / 2;
-        const isTop = key === 'moringa' || key === 'dha';
-
-        const startX = toX(isLeft ? cRect.right : cRect.left);
-        const startY = toY(cRect.top + cRect.height * (isTop ? 0.34 : 0.66));
-        const endX = toX(pRect.left + pRect.width / 2);
-        const endY = toY(pRect.top + pRect.height / 2);
-
-        line.setAttribute('d', `M ${startX.toFixed(1)} ${startY.toFixed(1)} L ${endX.toFixed(1)} ${startY.toFixed(1)} L ${endX.toFixed(1)} ${endY.toFixed(1)}`);
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-[15px] text-brand-blue tabular-nums">${formatINR(u.price)}</span>
+            <button type="button" data-add-upsell="${u.id}" class="rounded-full bg-brand-milk hover:bg-brand-green px-3 py-1 text-[13px] text-brand-blue transition-colors press">+ Add</button>
+          </div>
+        </div>`
+      ).join('');
+      upsellTrack.querySelectorAll('[data-add-upsell]').forEach((b) => {
+        b.addEventListener('click', () => addToCart(b.dataset.addUpsell, 1));
       });
     }
 
-    pins.forEach((pin) => {
-      pin.addEventListener('click', () => {
-        const key = pin.getAttribute('data-scoop-pin');
-        if (key) setActiveScoopIngredient(key);
-      });
-    });
+    // Coupons UI
+    const appliedBanner = document.getElementById('cart-applied-coupon-banner');
+    const appliedCodeEl = document.getElementById('cart-applied-code');
+    const appliedSavEl = document.getElementById('cart-applied-savings-text');
+    if (appliedBanner) {
+      appliedBanner.classList.toggle('hidden', !totals.activeCoupon);
+      if (totals.activeCoupon) {
+        if (appliedCodeEl) appliedCodeEl.textContent = totals.activeCoupon.code;
+        if (appliedSavEl) appliedSavEl.textContent = `Saving ${formatINR(totals.couponDiscount)} extra!`;
+      }
+    }
 
-    cards.forEach((card) => {
-      const key = card.getAttribute('data-scoop-card');
-      if (!key) return;
-      card.addEventListener('mouseenter', () => setActiveScoopIngredient(key));
-      card.addEventListener('focus', () => setActiveScoopIngredient(key));
-      card.addEventListener('click', (e) => {
-        if (!e.target.closest('[data-scoop-more]')) {
-          setActiveScoopIngredient(key);
-        }
+    const couponList = document.getElementById('cart-coupon-list');
+    if (couponList) {
+      couponList.innerHTML = COUPONS.map((c) => {
+        const applied = totals.activeCoupon?.code === c.code;
+        const unlocked = totals.totalSelling >= c.minOrder;
+        return `<div class="coupon-ticket flex items-center justify-between gap-2 rounded-xl border ${applied ? 'border-brand-green bg-[#E8F6E3]/60' : 'border-brand-line/80 bg-white'} px-3 py-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-arco text-[12px] text-brand-blue">${c.code}</span>
+              <span class="text-[12px] text-brand-green">${c.title}</span>
+            </div>
+            <p class="text-[12px] text-brand-muted truncate">${c.desc}</p>
+          </div>
+          <button type="button" data-apply-coupon="${c.code}" ${!unlocked || applied ? 'disabled' : ''}
+            class="shrink-0 rounded-full px-3 py-1 text-[12px] ${applied ? 'bg-brand-green text-brand-blue' : unlocked ? 'bg-brand-blue text-brand-custard hover:bg-brand-green hover:text-brand-blue' : 'bg-brand-milk text-brand-muted opacity-60'} transition">
+            ${applied ? 'Applied' : unlocked ? 'Apply' : `Min ${formatINR(c.minOrder)}`}
+          </button>
+        </div>`;
+      }).join('');
+      couponList.querySelectorAll('[data-apply-coupon]').forEach((b) => {
+        b.addEventListener('click', () => applyCouponCode(b.dataset.applyCoupon));
       });
-    });
+    }
 
-    stage.querySelectorAll('[data-scoop-more]').forEach((btn) => {
+    // Sticky Footer Totals
+    document.getElementById('cart-mrp').textContent = formatINR(totals.totalMrp);
+    document.getElementById('cart-product-discount').textContent = `-${formatINR(totals.productDiscount)}`;
+    const bundleRow = document.getElementById('cart-bundle-row');
+    if (bundleRow) {
+      bundleRow.classList.toggle('hidden', totals.bundleDiscount === 0);
+      document.getElementById('cart-bundle-discount').textContent = `-${formatINR(totals.bundleDiscount)}`;
+    }
+    const couponRow = document.getElementById('cart-coupon-row');
+    if (couponRow) {
+      couponRow.classList.toggle('hidden', totals.couponDiscount === 0);
+      if (totals.activeCoupon) {
+        document.getElementById('cart-summary-coupon-code').textContent = totals.activeCoupon.code;
+      }
+      document.getElementById('cart-coupon-discount').textContent = `-${formatINR(totals.couponDiscount)}`;
+    }
+    document.getElementById('cart-delivery-fee').textContent =
+      totals.deliveryFee === 0 ? 'FREE' : formatINR(totals.deliveryFee);
+
+    const savingsPill = document.getElementById('cart-savings-pill');
+    if (savingsPill) {
+      savingsPill.classList.toggle('hidden', totals.totalSaved <= 0);
+      savingsPill.textContent = `You save ${formatINR(totals.totalSaved)} on this order!`;
+    }
+    document.getElementById('cart-subtotal').textContent = formatINR(totals.payable);
+  }
+
+  function initCartAndShop() {
+    document.querySelectorAll('[data-open-shop]').forEach((btn) => {
       btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const key = btn.getAttribute('data-scoop-more');
-        const info = scoopIngredientsData[key];
-        if (!info) return;
-        setActiveScoopIngredient(key);
-        openInfoModal(
-          info.title,
-          `
-            <div class="flex items-center gap-3 bg-white border border-[#D3D0DC] rounded-2xl p-3">
-              <img src="${info.img}" alt="${info.title}" class="w-14 h-14 rounded-full object-cover border border-[#EDE2B8] shrink-0" />
-              <div>
-                <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#E8F6E3] text-[10.5px] font-extrabold text-[#342C80]">${info.tag}</span>
-                <p class="mt-1 text-xs font-bold text-[#342C80] leading-snug">${info.summary}</p>
-              </div>
-            </div>
-            <ul class="space-y-1.5 text-xs font-semibold text-[#676477] pl-1">
-              ${info.highlights.map((item) => `<li class="flex items-start gap-2"><span class="text-[#61BB46] font-extrabold">✓</span><span>${item}</span></li>`).join('')}
-            </ul>
-            <button type="button" id="modal-open-full-nutrition"
-              class="w-full py-2.5 rounded-full bg-[#61BB46] hover:bg-[#FDF49B] text-[#342C80] font-display font-bold text-xs shadow-sm transition">
-              View Full Nutrition Facts →
-            </button>
-          `
-        );
-        document.getElementById('modal-open-full-nutrition')?.addEventListener('click', showNutritionFacts);
+        if (e.currentTarget.dataset.pack) {
+          selectedPack = Number(e.currentTarget.dataset.pack) || 30;
+          syncQuickShopUI();
+        }
+        openOverlay(shopSheet, e.currentTarget);
       });
     });
 
-    document.getElementById('open-scoop-ingredients-btn')?.addEventListener('click', showNutritionFacts);
+    document.getElementById('shop-close-btn')?.addEventListener('click', () => closeAllOverlays(true));
+    document.getElementById('cart-open-btn')?.addEventListener('click', (e) => {
+      renderCart();
+      openOverlay(cartDrawer, e.currentTarget);
+    });
+    document.getElementById('cart-close-btn')?.addEventListener('click', () => closeAllOverlays(true));
 
-    setActiveScoopIngredient('moringa');
-    requestAnimationFrame(updateScoopConnectorLines);
-    window.addEventListener('resize', updateScoopConnectorLines, { passive: true });
-    if ('ResizeObserver' in window) {
-      new ResizeObserver(updateScoopConnectorLines).observe(stage);
-    }
+    document.querySelectorAll('[data-pack-option]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedPack = Number(btn.dataset.packOption) || 30;
+        syncQuickShopUI();
+      });
+    });
+
+    document.getElementById('shop-qty-minus')?.addEventListener('click', () => {
+      if (quickShopQty > 1) {
+        quickShopQty -= 1;
+        syncQuickShopUI();
+      }
+    });
+    document.getElementById('shop-qty-plus')?.addEventListener('click', () => {
+      quickShopQty += 1;
+      syncQuickShopUI();
+    });
+
+    document.getElementById('add-to-cart-btn')?.addEventListener('click', () => {
+      const pack = PACK_CATALOG[selectedPack] || PACK_CATALOG[30];
+      addToCart(pack.id, quickShopQty, true);
+      quickShopQty = 1;
+      syncQuickShopUI();
+    });
+
+    document.getElementById('cart-coupon-apply-btn')?.addEventListener('click', () => {
+      const inp = document.getElementById('cart-coupon-input');
+      if (inp) applyCouponCode(inp.value);
+    });
+
+    document.getElementById('cart-remove-coupon-btn')?.addEventListener('click', () => {
+      appliedCouponCode = null;
+      saveJSON(COUPON_STORAGE_KEY, null);
+      renderCart();
+      showToast('Coupon removed');
+    });
+
+    // Guard Checkout behind ADD8_FEATURES.placeOrder = false
+    document.getElementById('checkout-btn')?.addEventListener('click', () => {
+      if (!ADD8_FEATURES.placeOrder) {
+        showToast('Online checkout opens soon — stay tuned!');
+        return;
+      }
+      openOverlay(checkoutModal);
+    });
+
+    document.getElementById('place-order-btn')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (!ADD8_FEATURES.placeOrder) {
+        showToast('Order placement is temporarily disabled.');
+      }
+    });
+
+    document.getElementById('checkout-close-btn')?.addEventListener('click', () => closeAllOverlays(true));
+    document.getElementById('checkout-back-btn')?.addEventListener('click', () => openOverlay(cartDrawer));
+
+    syncQuickShopUI();
+    renderCart();
   }
 
-  initScoopScience();
+  /* ---------------------------------------------------------
+   * NEWSLETTER & SCROLL REVEAL
+   * --------------------------------------------------------- */
+  function initFormsAndReveals() {
+    const form = document.getElementById('newsletter-form');
+    const emailInput = document.getElementById('newsletter-email');
+    const feedback = document.getElementById('newsletter-feedback');
+    if (form && emailInput && feedback) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = emailInput.value.trim();
+        if (!val || !val.includes('@')) {
+          feedback.textContent = 'Please enter a valid email address.';
+          feedback.className = 'mt-2 text-xs text-[#FDF49B]';
+          feedback.classList.remove('hidden');
+          return;
+        }
+        feedback.textContent = "You're on the list! We'll send parent nutrition notes soon.";
+        feedback.className = 'mt-2 text-xs text-[#61BB46]';
+        feedback.classList.remove('hidden');
+        emailInput.value = '';
+      });
+    }
 
-  document.getElementById('open-story-btn')?.addEventListener('click', () => {
-    openInfoModal(
-      'Our Story — Dr. Monisha Bakthavatsalam',
-      `
-        <p>As a healthcare professional trained in clinical nutrition, Dr. Monisha noticed how many popular kids' drink mixes rely heavily on refined sugar, maltodextrin, and artificial flavors.</p>
-        <p>She founded <strong>ADD8 Nutraceuticals</strong> to bridge real clinical nutrition with flavours kids genuinely love — pairing Indian superfoods like moringa and amla with algal DHA, prebiotics, probiotics, and essential vitamins &amp; minerals.</p>
-        <div class="bg-[#FDF49B]/55 border border-[#EDE2B8] rounded-2xl p-3 text-[#342C80]">
-          <strong>Clean-Label Promise:</strong> Zero refined sugar, zero artificial preservatives, and thoughtfully calibrated for growing bodies aged 3–12 years.
-        </div>
-      `
+    const revealEls = Array.from(
+      document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .stagger-group')
     );
-  });
 
-  document.getElementById('open-nutrition-btn')?.addEventListener('click', showNutritionFacts);
-  document.getElementById('open-discover-nutrition-btn')?.addEventListener('click', showNutritionFacts);
-  document.getElementById('modal-close-btn')?.addEventListener('click', closeAllOverlays);
+    function markRevealed(el) {
+      el.classList.add('is-visible');
+      setTimeout(() => el.classList.add('is-settled'), 550);
+    }
 
-  // --- Backdrop & Escape Key ---
-  backdrop?.addEventListener('click', closeAllOverlays);
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeAllOverlays();
-  });
-
-  // --- Footer Support / Legal Toast Links ---
-  document.querySelectorAll('[data-toast]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      showToast(btn.getAttribute('data-toast'));
-    });
-  });
-
-  // --- Newsletter Form ---
-  const newsletterForm = document.getElementById('newsletter-form');
-  const newsletterEmail = document.getElementById('newsletter-email');
-  const newsletterFeedback = document.getElementById('newsletter-feedback');
-
-  newsletterForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const val = newsletterEmail?.value.trim() || '';
-    if (!val || !val.includes('@') || !val.includes('.')) {
-      if (newsletterFeedback) {
-        newsletterFeedback.textContent = 'Please enter a valid email address.';
-      }
-      showToast('Please enter a valid email address.');
-      newsletterEmail?.focus();
+    if (!('IntersectionObserver' in window) || prefersReducedMotion()) {
+      revealEls.forEach(markRevealed);
       return;
     }
-    newsletterEmail.value = '';
-    if (newsletterFeedback) {
-      newsletterFeedback.textContent = 'Thank you for subscribing to add8 updates!';
-    }
-    showToast('Subscribed! Welcome to the add8 family.');
-  });
 
-  // --- Stagger Indexing & Safe Scroll Reveal ---
-  document.querySelectorAll('.stagger-group').forEach((group) => {
-    group.querySelectorAll(':scope > .stagger-item').forEach((item, idx) => {
-      item.style.setProperty('--stagger', String(Math.min(idx, 7)));
-    });
-  });
-
-  const reveals = Array.from(document.querySelectorAll('.reveal'));
-  let revealObserver = null;
-
-  function markRevealVisible(el) {
-    if (!el || el.classList.contains('is-visible')) return;
-    el.classList.add('is-visible');
-    revealObserver?.unobserve(el);
-    const settleDelay = el.id === 'essentials' ? 1300 : 900;
-    setTimeout(() => {
-      el.classList.add('is-settled');
-    }, settleDelay);
-    if (el.id === 'essentials') {
-      triggerEssentialsArcShow(false);
-    }
-  }
-
-  function revealVisibleInViewport() {
-    const thresholdY = window.innerHeight * 0.94;
-    reveals.forEach((el) => {
-      if (el.hidden || el.classList.contains('is-visible')) return;
-      const rect = el.getBoundingClientRect();
-      if (rect.height === 0) return;
-      if (rect.top < thresholdY && rect.bottom >= -40) {
-        markRevealVisible(el);
-      }
-    });
-  }
-
-  if ('IntersectionObserver' in window) {
-    revealObserver = new IntersectionObserver(
+    const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            markRevealVisible(entry.target);
+            markRevealed(entry.target);
+            observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.06, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.04, rootMargin: '0px 0px -12px 0px' }
     );
-    reveals.forEach((el) => revealObserver.observe(el));
-    revealVisibleInViewport();
-  } else {
-    reveals.forEach((el) => {
-      el.classList.add('is-visible', 'is-settled');
-    });
-  }
 
-  // --- Sticky Navbar Shadow, Scroll Progress, Back-to-Top & Scroll-Spy ---
-  const navLinks = Array.from(document.querySelectorAll('[data-nav-link]'));
-  const sectionTargets = navLinks
-    .map((link) => {
-      const id = link.getAttribute('href')?.replace('#', '');
-      const el = id ? document.getElementById(id) : null;
-      return el ? { id, el, link } : null;
-    })
-    .filter(Boolean);
-
-  function setActiveNav(activeId) {
-    navLinks.forEach((link) => {
-      const targetId = link.getAttribute('href')?.replace('#', '');
-      const isActive = targetId === activeId;
-      link.classList.toggle('bg-[#342C80]', isActive);
-      link.classList.toggle('text-[#FAF8F0]', isActive);
-      link.classList.toggle('shadow-sm', isActive);
-      link.classList.toggle('text-[#342C80]', !isActive);
-    });
-  }
-
-  function onScrollUpdate() {
-    if (navPillBar) {
-      navPillBar.classList.toggle('nav-scrolled', window.scrollY > 12);
-    }
-    if (scrollProgressBar) {
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-      scrollProgressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
-    }
-    if (backToTopBtn) {
-      backToTopBtn.classList.toggle('is-visible', window.scrollY > 480);
-    }
-    const scrollMarker = window.scrollY + 140;
-    let activeId = 'home';
-    sectionTargets.forEach((item) => {
-      const top = item.el.getBoundingClientRect().top + window.scrollY;
-      if (top <= scrollMarker) {
-        activeId = item.id;
-      }
-    });
-    setActiveNav(activeId);
-    revealVisibleInViewport();
-  }
-
-  let scrollRafPending = false;
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (scrollRafPending) return;
-      scrollRafPending = true;
-      requestAnimationFrame(() => {
-        scrollRafPending = false;
-        onScrollUpdate();
-      });
-    },
-    { passive: true }
-  );
-  onScrollUpdate();
-
-  backToTopBtn?.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-
-  // --- Ultrawide-Safe Trust Marquee Seam Helper ---
-  function initTrustMarquee() {
-    const marquee = document.getElementById('trust-marquee');
-    if (!marquee) return;
-    const groups = marquee.querySelectorAll('[data-marquee-group]');
-    if (groups.length < 2) return;
-    const [group1, group2] = groups;
-
-    if (group1.scrollWidth < window.innerWidth + 120) {
-      const originals1 = Array.from(group1.children).map((li) => {
-        const clone = li.cloneNode(true);
-        clone.setAttribute('aria-hidden', 'true');
-        return clone;
-      });
-      const originals2 = Array.from(group2.children).map((li) => li.cloneNode(true));
-      originals1.forEach((node) => group1.appendChild(node));
-      originals2.forEach((node) => group2.appendChild(node));
-    }
-  }
-
-  initTrustMarquee();
-
-  // --- Explore Our Categories Interactivity ---
-  function initCategoriesSection() {
-    const categoriesData = {
-      'superfood-mix': {
-        title: 'Superfood Mix',
-        badge: 'Ages 2–14 • Bestseller',
-        desc: 'Rich chocolate everyday nutrition powered by moringa, amla, algal DHA, prebiotics, and probiotics — with zero refined sugar.',
-        img: 'assets/cat-superfood-mix.svg',
-        shopPack: '30',
-      },
-      'kids-gummies': {
-        title: 'Kids Gummies',
-        badge: 'Coming Soon • Immunity & Zinc',
-        desc: 'Chewy fruit-flavored daily multivitamin gummies crafted with clean plant pectin and zero artificial colors for picky eaters.',
-        img: 'assets/cat-kids-gummies.svg',
-        comingSoon: "You're on the Early Access list for add8 Kids Gummies!",
-      },
-      'choco-spread': {
-        title: 'Choco Spread',
-        badge: 'Coming Soon • Clean Breakfast',
-        desc: 'Creamy roasted hazelnut and dark cocoa superfood spread sweetened naturally with zero palm oil and zero refined sugar.',
-        img: 'assets/cat-choco-spread.svg',
-        comingSoon: "You're on the Early Access list for add8 Choco Spread!",
-      },
-      'active-kids': {
-        title: 'Active Kids',
-        badge: 'Coming Soon • Stamina & Focus',
-        desc: 'Balanced plant energy, electrolytes, and B-vitamins formulated for sporty school days, practice, and active play.',
-        img: 'assets/cat-active-kids.svg',
-        comingSoon: "You're on the Early Access list for add8 Active Kids!",
-      },
-      'growth-protein': {
-        title: 'Growth Protein',
-        badge: 'Coming Soon • Bone & Muscle',
-        desc: 'Easy-to-digest milk and plant protein blend enriched with bioavailable calcium and vitamin D3 for steady growth spurts.',
-        img: 'assets/cat-growth-protein.svg',
-        comingSoon: "You're on the Early Access list for add8 Growth Protein!",
-      },
-      'moms-care': {
-        title: 'Moms Care',
-        badge: 'Coming Soon • Maternal Wellness',
-        desc: 'Thoughtful iron, folate, protein, and traditional botanical support crafted by Dr. Monisha for busy & expecting moms.',
-        img: 'assets/cat-moms-care.svg',
-        comingSoon: "You're on the Early Access list for add8 Moms Care!",
-      },
-      'hydration': {
-        title: 'Hydration',
-        badge: 'Coming Soon • Citrus Electrolytes',
-        desc: 'Refreshing kid-safe electrolyte sachets with real citrus extracts and essential minerals for sunny outdoor play.',
-        img: 'assets/cat-hydration.svg',
-        comingSoon: "You're on the Early Access list for add8 Hydration!",
-      },
-      'junior-packs': {
-        title: 'Junior Packs',
-        badge: 'Ages 2–6 • 15-Day Trial',
-        desc: 'Gentle starter sachets calibrated for toddlers and young kids so families can taste-test our superfood blend with ease.',
-        img: 'assets/cat-junior-packs.svg',
-        shopPack: '15',
-      },
-    };
-
-    const categoryCards = Array.from(document.querySelectorAll('[data-category]'));
-    const categorySpotlight = document.getElementById('category-spotlight');
-    const categorySpotlightImg = document.getElementById('category-spotlight-img');
-    const categorySpotlightTitle = document.getElementById('category-spotlight-title');
-    const categorySpotlightBadge = document.getElementById('category-spotlight-badge');
-    const categorySpotlightDesc = document.getElementById('category-spotlight-desc');
-    const categorySpotlightCta = document.getElementById('category-spotlight-cta');
-    const categoriesToggleBtn = document.getElementById('categories-toggle-btn');
-    const categoriesChevronIcon = document.getElementById('categories-chevron-icon');
-    let activeCategoryKey = null;
-
-    function setSpotlightOpen(isOpen) {
-      if (!categorySpotlight) return;
-      categorySpotlight.classList.toggle('is-open', isOpen);
-      categorySpotlight.setAttribute('aria-hidden', String(!isOpen));
-      categoriesToggleBtn?.setAttribute('aria-expanded', String(isOpen));
-      categoriesChevronIcon?.classList.toggle('rotate-180', isOpen);
-    }
-
-    function selectCategory(key, openPanel = true) {
-      const info = categoriesData[key];
-      if (!info) return;
-      activeCategoryKey = key;
-
-      categoryCards.forEach((btn) => {
-        btn.classList.toggle('is-selected', btn.getAttribute('data-category') === key);
-      });
-
-      if (categorySpotlightImg) {
-        categorySpotlightImg.src = info.img;
-        categorySpotlightImg.alt = `add8 ${info.title}`;
-      }
-      if (categorySpotlightTitle) categorySpotlightTitle.textContent = info.title;
-      if (categorySpotlightBadge) categorySpotlightBadge.textContent = info.badge;
-      if (categorySpotlightDesc) categorySpotlightDesc.textContent = info.desc;
-      if (categorySpotlightCta) {
-        categorySpotlightCta.textContent = info.shopPack ? 'Shop Now' : 'Notify Me on Launch';
-      }
-
-      const spotlightCard = categorySpotlight?.firstElementChild;
-      if (spotlightCard) {
-        spotlightCard.classList.remove('spotlight-swap');
-        void spotlightCard.offsetWidth;
-        spotlightCard.classList.add('spotlight-swap');
-      }
-
-      if (openPanel) {
-        setSpotlightOpen(true);
-      }
-    }
-
-    categoryCards.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.getAttribute('data-category');
-        if (key) selectCategory(key, true);
-      });
-    });
-
-    categoriesToggleBtn?.addEventListener('click', () => {
-      const isCurrentlyOpen = categorySpotlight?.classList.contains('is-open');
-      if (isCurrentlyOpen) {
-        setSpotlightOpen(false);
+    revealEls.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.98) {
+        markRevealed(el);
       } else {
-        selectCategory(activeCategoryKey || 'superfood-mix', true);
+        observer.observe(el);
       }
     });
 
-    categorySpotlightCta?.addEventListener('click', () => {
-      const info = categoriesData[activeCategoryKey || 'superfood-mix'];
-      if (!info) return;
-      if (info.shopPack && packs[info.shopPack]) {
-        selectedPack = info.shopPack;
-        shopQty = 1;
-        updateShopUI();
-        openOverlay(shopSheet);
-      } else if (info.comingSoon) {
-        showToast(info.comingSoon);
-      }
-    });
-  }
-
-  if (ADD8_FEATURES.categories) {
-    initCategoriesSection();
-  }
-
-  // --- JSON-Driven Product Cards Catalog ---
-  const cartIconMarkup = `
-    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <circle cx="9" cy="20" r="1.4" />
-      <circle cx="18" cy="20" r="1.4" />
-      <path d="M2.5 3.5h2.6l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h9.3a1.5 1.5 0 0 0 1.4-1.1l1.5-6.8H6.2" />
-    </svg>
-  `;
-
-  function getAudienceAvatarSvg(type) {
-    const hair = type === 'girl' || type === 'mom' ? '#3E1F47' : '#2D1A12';
-    const shirt = type === 'girl' ? '#FD6101' : type === 'mom' ? '#7A1E3A' : type === 'toddler' ? '#0C571D' : '#1D6FE8';
-    return `
-      <svg class="w-4 h-4 shrink-0 rounded-full bg-white" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <circle cx="12" cy="12" r="11" fill="#FFF4E6" />
-        <path d="M5 21c1.2-3.2 3.8-4.8 7-4.8s5.8 1.6 7 4.8" fill="${shirt}" />
-        <circle cx="12" cy="10.2" r="4.3" fill="#F4C29F" />
-        <path d="M7.6 10c0-3 2-5 4.4-5s4.4 2 4.4 5c-.8-1.4-2.3-2-4.4-2s-3.6.6-4.4 2Z" fill="${hair}" />
-        <circle cx="10.6" cy="10.4" r="0.6" fill="#17154A" />
-        <circle cx="13.4" cy="10.4" r="0.6" fill="#17154A" />
-        <path d="M10.8 12.2c.7.6 1.7.6 2.4 0" stroke="#17154A" stroke-width="0.9" stroke-linecap="round" />
-      </svg>
-    `;
-  }
-
-  async function initProductsCatalog() {
-    const grid = document.getElementById('products-grid');
-    if (!grid) return;
-
-    let products = fallbackProducts;
-    try {
-      const res = await fetch('data/products.json');
-      if (res.ok) {
-        const parsed = await res.json();
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          products = parsed;
-          catalogProducts = parsed;
-          renderCart();
-        }
-      }
-    } catch (_) {
-      // Fall back cleanly when opened directly via file://
-    }
-
-    let activeFilter = 'all';
-
-    // --- Reusable Horizontal Scroll Rail Controller ---
-    function setupHorizontalRail({ track, prevBtn, nextBtn, stepFactor = 0.8, progressThumb = null, progressTrack = null }) {
-      if (!track) return () => {};
-
-      function updateControls() {
-        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-        if (prevBtn) prevBtn.disabled = track.scrollLeft <= 2;
-        if (nextBtn) nextBtn.disabled = track.scrollLeft >= maxScroll - 2;
-
-        if (progressThumb) {
-          if (maxScroll <= 2) {
-            if (progressTrack) progressTrack.style.opacity = '0';
-          } else {
-            if (progressTrack) progressTrack.style.opacity = '1';
-            const visibleRatio = Math.max(0.22, Math.min(1, track.clientWidth / track.scrollWidth));
-            const thumbWidthPct = visibleRatio * 100;
-            const progress = track.scrollLeft / maxScroll;
-            const maxShiftPct = ((100 - thumbWidthPct) / thumbWidthPct) * 100;
-            progressThumb.style.width = `${thumbWidthPct.toFixed(1)}%`;
-            progressThumb.style.transform = `translateX(${(progress * maxShiftPct).toFixed(1)}%)`;
+    // Safety fallback on scroll in case a tall reveal section crosses rapidly
+    window.addEventListener(
+      'scroll',
+      () => {
+        revealEls.forEach((el) => {
+          if (el.classList.contains('is-visible')) return;
+          if (el.getBoundingClientRect().top < window.innerHeight * 0.96) {
+            markRevealed(el);
+            observer.unobserve(el);
           }
-        }
-      }
-
-      prevBtn?.addEventListener('click', () => {
-        const step = Math.max(260, track.clientWidth * stepFactor);
-        track.scrollBy({ left: -step, behavior: 'smooth' });
-      });
-
-      nextBtn?.addEventListener('click', () => {
-        const step = Math.max(260, track.clientWidth * stepFactor);
-        track.scrollBy({ left: step, behavior: 'smooth' });
-      });
-
-      // Desktop click-and-drag horizontal scrolling
-      let isDown = false;
-      let startX = 0;
-      let startScrollLeft = 0;
-      let hasDragged = false;
-
-      track.addEventListener('mousedown', (e) => {
-        if (e.button !== 0) return;
-        isDown = true;
-        hasDragged = false;
-        startX = e.pageX;
-        startScrollLeft = track.scrollLeft;
-      });
-
-      window.addEventListener('mousemove', (e) => {
-        if (!isDown) return;
-        const dx = e.pageX - startX;
-        if (!hasDragged && Math.abs(dx) > 6) {
-          hasDragged = true;
-          track.classList.add('is-dragging');
-        }
-        if (hasDragged) {
-          track.scrollLeft = startScrollLeft - dx;
-        }
-      });
-
-      window.addEventListener('mouseup', () => {
-        if (!isDown) return;
-        isDown = false;
-        track.classList.remove('is-dragging');
-        if (hasDragged) {
-          track.addEventListener(
-            'click',
-            (ev) => {
-              ev.preventDefault();
-              ev.stopPropagation();
-            },
-            { capture: true, once: true }
-          );
-        }
-      });
-
-      track.addEventListener('scroll', updateControls, { passive: true });
-      window.addEventListener('resize', updateControls, { passive: true });
-      updateControls();
-      return updateControls;
-    }
-
-    const refreshProductsRail = setupHorizontalRail({
-      track: grid,
-      prevBtn: document.getElementById('products-prev'),
-      nextBtn: document.getElementById('products-next'),
-      stepFactor: 0.78,
-      progressThumb: document.getElementById('products-scroll-thumb'),
-      progressTrack: document.getElementById('products-scroll-track'),
-    });
-
-    if (ADD8_FEATURES.categories) {
-      setupHorizontalRail({
-        track: document.getElementById('categories-track'),
-        prevBtn: document.getElementById('categories-prev'),
-        nextBtn: document.getElementById('categories-next'),
-        stepFactor: 0.75,
-      });
-    }
-
-    function renderProducts() {
-      const list = activeFilter === 'all' ? products : products.filter((p) => p.group === activeFilter);
-      grid.innerHTML = list
-        .map(
-          (p, idx) => `
-        <article class="product-card product-card-enter group shrink-0 snap-start w-[276px] sm:w-[292px] lg:w-[300px] xl:w-[306px] rounded-[24px] p-4 sm:p-5 flex flex-col justify-between" style="--card-idx:${Math.min(idx, 5)}">
-          <div>
-            <div class="product-stage rounded-[18px] p-2.5 flex items-center justify-center overflow-hidden">
-              <img src="${p.image}" alt="add8 ${p.name}" loading="lazy"
-                class="w-full h-[185px] sm:h-[195px] object-contain transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-1" />
-            </div>
-
-            <h3 class="mt-3 font-display text-[17px] sm:text-[18px] lg:text-[20px] font-bold text-[#342C80] leading-snug">${p.name}</h3>
-            <p class="mt-0.5 text-[12.5px] sm:text-[13.5px] lg:text-[16px] font-bold text-[#676477]">${p.subtitle}</p>
-
-            <div class="product-audience-pill mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11.5px] sm:text-[12.5px] lg:text-[14.5px] font-extrabold">
-              ${getAudienceAvatarSvg(p.avatar)}
-              <span>${p.audience}</span>
-            </div>
-
-            <div class="mt-3 font-ui flex flex-wrap items-center gap-2">
-              <span class="text-[20px] lg:text-[22px] font-extrabold text-[#342C80]">₹${Number(p.price).toLocaleString('en-IN')}</span>
-              <span class="text-[13px] lg:text-[14.5px] font-bold text-[#676477]/70 line-through">₹${Number(p.mrp).toLocaleString('en-IN')}</span>
-              <span class="px-2 py-0.5 rounded-full bg-[#E8F6E3] border border-[#61BB46]/40 text-[11.5px] lg:text-[12.5px] font-extrabold text-[#342C80]">${p.discount}</span>
-            </div>
-          </div>
-
-          <button type="button" data-add-product="${p.id}"
-            class="product-add-btn btn-sheen mt-4 w-full py-2.5 rounded-full font-display font-bold text-[13.5px] lg:text-[15.5px] flex items-center justify-center gap-2 active:scale-[0.98]">
-            ${cartIconMarkup}
-            <span>Add to Cart</span>
-          </button>
-        </article>
-      `
-        )
-        .join('');
-
-      grid.querySelectorAll('.product-card-enter').forEach((card) => {
-        const clearEnter = () => card.classList.remove('product-card-enter');
-        card.addEventListener('animationend', clearEnter, { once: true });
-        setTimeout(clearEnter, 900);
-      });
-
-      grid.querySelectorAll('[data-add-product]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const id = btn.getAttribute('data-add-product');
-          const product = products.find((item) => item.id === id);
-          if (!product) return;
-
-          addCatalogProductToCart(product, 1);
-
-          btn.classList.add('is-added');
-          btn.innerHTML = '<span>Added to Cart ✓</span>';
-          setTimeout(() => {
-            btn.classList.remove('is-added');
-            btn.innerHTML = `${cartIconMarkup}<span>Add to Cart</span>`;
-          }, 1200);
         });
-      });
-
-      refreshProductsRail();
-    }
-
-    if (ADD8_FEATURES.categories) {
-      document.querySelectorAll('[data-product-filter]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeFilter = btn.getAttribute('data-product-filter') || 'all';
-          document.querySelectorAll('[data-product-filter]').forEach((b) => {
-            b.classList.toggle('is-active', b === btn);
-          });
-          grid.scrollTo({ left: 0, behavior: 'smooth' });
-          renderProducts();
-        });
-      });
-    }
-
-    renderProducts();
-    requestAnimationFrame(refreshProductsRail);
+      },
+      { passive: true }
+    );
   }
 
-  initProductsCatalog();
-
-  // Initial cart render
-  renderCart();
-});
+  /* ---------------------------------------------------------
+   * BOOT
+   * --------------------------------------------------------- */
+  document.addEventListener('DOMContentLoaded', () => {
+    applyCategoryFeatureFlag();
+    initNavigation();
+    initProductsSection();
+    initEssentials();
+    initScoopSection();
+    initRitualSection();
+    initModals();
+    initCartAndShop();
+    initFormsAndReveals();
+  });
+})();
