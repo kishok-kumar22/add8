@@ -200,19 +200,12 @@ body {
     linear-gradient(180deg, #CFEBFD 0%, #E7F6FF 44%, #E6F7D8 82%, #D4F0B7 100%);
 }
 
-/* 7 Essentials Sunny Custard & Cream Sunburst Half-Dome */
+/* 7 Essentials blends seamlessly on the warm paper canvas */
 
 .essentials-dome {
-  background:
-    radial-gradient(circle at 50% 68%, rgba(250, 248, 240, 0.92) 0%, rgba(250, 248, 240, 0.52) 38%, rgba(253, 244, 155, 0) 68%),
-    repeating-conic-gradient(
-      from -90deg at 50% 82%,
-      rgba(253, 244, 155, 0.38) 0deg 14deg,
-      rgba(250, 248, 240, 0.78) 14deg 28deg
-    ),
-    radial-gradient(circle at 50% 78%, #FDF49B 0%, #EDE2B8 52%, #FAF8F0 100%);
-  border: 3px solid var(--line);
-  box-shadow: 0 14px 36px rgba(52, 44, 128, 0.09), inset 0 4px 18px rgba(255, 255, 255, 0.92);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 
 /* Seamless boy blend into the pale-yellow dome */
@@ -289,19 +282,27 @@ body {
   box-shadow: 0 6px 14px rgba(244, 63, 110, 0.18);
 }
 
-/* 7 Essentials · Tidy Arc dome: orbs sit at % positions and scale with the dome (cqi) */
+/* 7 Essentials · Natural Golden Warm Arch Dome & Medallions */
 
 .ess-dome {
-  --orb: clamp(48px, 8.2cqi, 58px);
+  --medallion: clamp(54px, 13.6cqi, 94px);
   position: relative;
   width: 100%;
-  aspect-ratio: 713 / 500;
-  overflow: hidden;
+  aspect-ratio: 720 / 515;
+  overflow: visible;
   container-type: inline-size;
-  border-radius: 50% 50% 24px 24px / 71.3% 71.3% 24px 24px;
 }
 
-.ess-track {
+.ess-sun-glow {
+  position: absolute;
+  inset: 10% 14% 6% 14%;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(circle at 50% 56%, rgba(255, 242, 186, 0.72) 0%, rgba(255, 229, 148, 0.28) 46%, rgba(250, 248, 240, 0) 74%);
+}
+
+.ess-arch-svg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -310,144 +311,237 @@ body {
   pointer-events: none;
 }
 
-.ess-track path {
+.ess-arch-shimmer {
   fill: none;
-  stroke: var(--blue);
-  stroke-width: 2.5;
-  stroke-dasharray: 1.5 9;
+  stroke: #FFF8D8;
+  stroke-width: 9;
+  stroke-dasharray: 26 42;
   stroke-linecap: round;
-  opacity: 0.5;
+  opacity: 0.58;
 }
 
-.ess-sparkle {
+.ess-sparks-svg {
   position: absolute;
-  width: 14px;
-  height: 14px;
-  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
   pointer-events: none;
 }
 
-/* The cut-out has a stray patch of studio backdrop in its bottom-right corner */
+.ess-spark-burst {
+  stroke: #EAB325;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: essSparkBeat 2.8s ease-in-out var(--spark-delay, 0s) infinite;
+}
+
+/* Center child cutout sits inside the arch above the scalloped badge */
 
 .ess-child {
   position: absolute;
   left: 50%;
-  bottom: 18px;
-  width: 39.3%;
-  height: auto;
-  z-index: 2;
-  pointer-events: none;
-  -webkit-user-select: none;
-     -moz-user-select: none;
-          user-select: none;
-  clip-path: polygon(0 0, 100% 0, 100% 88%, 74% 88%, 74% 100%, 0 100%);
-}
-
-.ess-sprig {
-  position: absolute;
-  bottom: 0;
-  width: 11%;
+  bottom: 6%;
+  width: 48.5%;
   height: auto;
   z-index: 3;
   pointer-events: none;
   -webkit-user-select: none;
      -moz-user-select: none;
           user-select: none;
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 74% 88%, 74% 100%, 0 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+  filter: drop-shadow(0 12px 24px rgba(102, 50, 44, 0.12));
+}
+
+.ess-corner-sprout {
+  position: absolute;
+  bottom: 3%;
+  width: clamp(32px, 7.6cqi, 54px);
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.88;
+}
+
+.ess-corner-sprout.is-left {
+  left: 3.5%;
+}
+
+.ess-corner-sprout.is-right {
+  right: 3.5%;
+  transform: scaleX(-1);
+}
+
+.ess-cloud-badge {
+  position: absolute;
+  bottom: 0.5%;
+  left: 50%;
+  width: clamp(190px, 47cqi, 336px);
+  aspect-ratio: 360 / 116;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 8px 18px rgba(158, 102, 16, 0.18));
+}
+
+.ess-cloud-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ess-cloud-text {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  line-height: 1.04;
+  padding-inline: 8%;
+}
+
+.ess-cloud-title {
+  font-size: clamp(14.5px, 3.65cqi, 26px);
+  color: #9E2A1B;
+  letter-spacing: -0.01em;
+}
+
+.ess-cloud-sub {
+  margin-top: 1px;
+  font-size: clamp(12.5px, 3.1cqi, 22px);
+  font-weight: 700;
+  color: #2C221E;
 }
 
 .ess-nodes {
   position: absolute;
   inset: 0;
   z-index: 5;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .ess-spot {
   position: absolute;
-  transform: translate(-50%, calc(var(--orb) / -2));
+  transform: translate(-50%, -50%);
 }
 
-.ess-node {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
+.ess-medallion {
+  position: relative;
+  width: var(--medallion);
+  height: var(--medallion);
+  border-radius: 9999px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1px, 0.28cqi, 3px);
+  padding: clamp(2px, 0.5cqi, 4px);
   text-align: center;
-  border-radius: 16px;
+  cursor: pointer;
+  background: radial-gradient(circle at 36% 26%, #FFFFFF 0%, #FFFDF6 62%, #FFF2D1 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 22px rgba(128, 92, 24, 0.13), 0 2px 6px rgba(128, 92, 24, 0.06);
+  transition: transform 0.28s var(--ease-out), box-shadow 0.28s ease, border-color 0.25s ease;
 }
 
-.ess-node:focus-visible {
-  outline: 2px solid var(--blue);
+.ess-medallion:focus-visible {
+  outline: 2.5px solid var(--blue);
   outline-offset: 3px;
 }
 
-.ess-orb {
+.ess-medallion-icon {
   display: grid;
   place-items: center;
+  width: 56%;
+  height: 56%;
   flex-shrink: 0;
-  width: var(--orb, 46px);
-  height: var(--orb, 46px);
-  border-radius: 9999px;
-  color: var(--ink, var(--blue));
+  transition: transform 0.28s var(--ease-out);
 }
 
-.ess-orb > svg {
-  position: relative;
-  z-index: 1;
-  width: 50%;
-  height: 50%;
+.ess-medallion-icon > svg {
+  width: 100%;
+  height: 100%;
 }
 
-.ess-label {
+.ess-medallion-name {
+  display: block;
+  color: #2C221E;
+  font-weight: 700;
+  font-size: clamp(9px, 1.85cqi, 13.5px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.ess-medallion.is-active,
+.ess-medallion[aria-pressed="true"] {
+  z-index: 2;
+  border-color: var(--ess-ring, #61BB46);
+  box-shadow: 0 0 0 3px var(--ess-ring, #61BB46), 0 12px 28px rgba(128, 92, 24, 0.2);
+}
+
+.ess-medallion.is-active .ess-medallion-icon,
+.ess-medallion:hover .ess-medallion-icon {
+  transform: scale(1.08);
+}
+
+.reveal.is-settled .ess-medallion.is-active {
+  transform: scale(1.07);
+  animation: essMedallionPulse 2.6s ease-in-out infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .reveal.is-settled .ess-medallion:hover {
+    z-index: 3;
+    transform: translateY(-4px) scale(1.1);
+    border-color: var(--ess-ring, #61BB46);
+    box-shadow: 0 0 0 3.5px var(--ess-ring, #61BB46), 0 16px 32px rgba(128, 92, 24, 0.22);
+  }
+}
+
+@container (max-width: 460px) {
+  .ess-dome {
+    --medallion: clamp(52px, 14.4cqi, 64px);
+  }
+
+  .ess-medallion {
+    padding: 2px;
+    gap: 1px;
+  }
+
+  .ess-medallion-icon {
+    width: 52%;
+    height: 52%;
+  }
+
+  .ess-medallion-name {
+    font-size: clamp(8.5px, 2.35cqi, 10.5px);
+  }
+}
+
+.ess-spotlight-orb {
   display: grid;
-  justify-items: center;
-  gap: 3px;
-  padding: 5px 12px 6px;
-  border-radius: 14px;
-  background: rgba(250, 248, 240, 0.92);
-  transition: background-color 0.2s var(--ease-smooth);
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  padding: 6px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 36% 26%, #FFFFFF 0%, #FFFDF6 62%, #FFF2D1 100%);
+  border: 2px solid var(--ess-ring, #61BB46);
+  box-shadow: 0 8px 20px rgba(128, 92, 24, 0.14);
 }
 
-.ess-name {
-  font-size: clamp(18px, 2.95cqi, 21px);
-  line-height: 1;
-  white-space: nowrap;
-  color: var(--blue);
+.ess-spotlight-orb > svg {
+  width: 100%;
+  height: 100%;
 }
 
-.ess-means {
-  font-size: clamp(14px, 2.25cqi, 16px);
-  line-height: 1;
-  white-space: nowrap;
-  color: var(--muted);
-}
-
-.ess-node[aria-pressed="true"] .ess-orb,
-.ess-node:hover .ess-orb {
-  transform: scale(1.13);
-  box-shadow: 0 0 0 4px rgba(163, 214, 217, 0.6), 0 10px 24px rgba(52, 44, 128, 0.22);
-}
-
-.ess-node.is-active .ess-orb {
-  animation: essOrbPulse 2.4s ease-in-out infinite;
-}
-
-.ess-node[aria-pressed="true"] .ess-label,
-.ess-node:hover .ess-label {
-  background: var(--blue);
-  box-shadow: 0 8px 18px rgba(52, 44, 128, 0.16);
-}
-
-.ess-node[aria-pressed="true"] .ess-name,
-.ess-node:hover .ess-name {
-  color: var(--custard);
-}
-
-.ess-node[aria-pressed="true"] .ess-means,
-.ess-node:hover .ess-means {
-  color: var(--cream);
-}
-
-.reveal.is-visible.essentials-auto .ess-track path {
-  animation: essTrackFlow 18s linear infinite;
+.reveal.is-visible.essentials-auto .ess-arch-shimmer {
+  animation: essTrackFlow 16s linear infinite;
 }
 
 /* 7 Essentials Spotlight Card & Segment Tour Track */
@@ -526,16 +620,27 @@ body {
 
 @keyframes essTrackFlow {
   to {
-    stroke-dashoffset: -126;
+    stroke-dashoffset: -136;
   }
 }
 
-@keyframes essOrbPulse {
+@keyframes essSparkBeat {
   0%, 100% {
-    box-shadow: 0 0 0 4px rgba(163, 214, 217, 0.6), 0 10px 22px rgba(52, 44, 128, 0.22);
+    transform: scale(1);
+    opacity: 0.78;
   }
   50% {
-    box-shadow: 0 0 0 8px rgba(97, 187, 70, 0.34), 0 12px 28px rgba(52, 44, 128, 0.28);
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes essMedallionPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 3px var(--ess-ring, #61BB46), 0 12px 26px rgba(128, 92, 24, 0.18);
+  }
+  50% {
+    box-shadow: 0 0 0 5px var(--ess-ring, #61BB46), 0 16px 34px rgba(128, 92, 24, 0.25);
   }
 }
 
@@ -809,7 +914,7 @@ body {
 }
 
 .reveal.is-visible .essentials-arc-track {
-  opacity: 0.72;
+  opacity: 0.96;
 }
 
 .reveal .arc-node {
@@ -826,12 +931,12 @@ body {
 
 .reveal.is-settled .arc-node {
   transition-delay: 0ms;
-  transition: opacity 0.2s ease, transform 0.25s var(--ease-out);
+  transition: opacity 0.2s ease, transform 0.28s var(--ease-out), box-shadow 0.28s ease, border-color 0.25s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .reveal.is-settled .arc-node:hover {
-    transform: translateY(-3px);
+    transform: translateY(-4px) scale(1.1);
   }
 }
 
@@ -1874,8 +1979,9 @@ html:not([data-categories-enabled="true"]) [data-feature="categories"] {
   .nav-enter,
   .badge-bump,
   .checkout-success-badge,
-  .ess-node.is-active .ess-orb,
-  .reveal.is-visible.essentials-auto .ess-track path,
+  .ess-medallion.is-active,
+  .ess-spark-burst,
+  .reveal.is-visible.essentials-auto .ess-arch-shimmer,
   #essentials.essentials-auto .ess-live-dot,
   #essentials.essentials-auto .ess-seg.is-active .ess-seg-fill {
     animation: none !important;

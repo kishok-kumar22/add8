@@ -49,7 +49,7 @@
     };
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=30" />
+  <link rel="stylesheet" href="styles.css?v=33" />
 </head>
 <body class="bg-[#FAF8F0] text-[#342C80] antialiased overflow-x-clip">
   <noscript>
@@ -393,7 +393,7 @@
             <path d="M3 7C55 2 125 2 177 6.5" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
           </svg>
           <p class="mt-3.5 text-[17px] lg:text-[19px] text-[#342C80] leading-[1.3] max-w-[22em] mx-auto min-[1200px]:mx-0 min-[1200px]:max-w-[28em]">
-            Seven essentials every growing child needs, working together in one daily sachet for everyday growth, development and well-being.
+            Seven natural essentials every growing child needs, working together in one daily sachet for immunity, gut health, sharp focus and steady growth.
           </p>
           <div class="mt-5 inline-flex items-center gap-3">
             <button id="open-discover-nutrition-btn" type="button"
@@ -409,7 +409,7 @@
           </div>
         </div>
 
-        <!-- Row 2 Left (Desktop) / Below Pills (Mobile/Tablet): Live Interactive Essential Spotlight Card -->
+        <!-- Row 2 Left (Desktop) / Below Arch (Mobile & Tablet): Live Interactive Essential Spotlight Card -->
         <div id="essential-detail" aria-live="polite"
           class="ess-spotlight order-3 min-[1200px]:order-none min-[1200px]:col-start-1 min-[1200px]:row-start-2 min-[1200px]:self-start w-full max-w-[760px] mx-auto min-[1200px]:mx-0 bg-white rounded-[24px] p-4 sm:p-5 lg:p-6 border-2 border-[#D3D0DC] text-left flex flex-col justify-between min-h-[218px] detail-animate">
           <div>
@@ -417,7 +417,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-2">
                 <span id="essential-step-num" class="font-arco text-[12px] px-2.5 py-1 rounded-full bg-[#342C80] text-[#FDF49B] tracking-wide">01 / 07</span>
-                <span id="essential-badge" class="px-2.5 py-1 rounded-full bg-[#DFDEEF] text-[#342C80] text-[15px] leading-none">Everyday nourishment</span>
+                <span id="essential-badge" class="px-2.5 py-1 rounded-full bg-[#DFDEEF] text-[#342C80] text-[15px] leading-none">Daily micronutrient shield</span>
               </div>
               <button id="essential-mode-pill" type="button"
                 class="ess-mode-pill inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FAF8F0] border border-[#D3D0DC] text-[13px] text-[#676477] hover:border-[#342C80] hover:text-[#342C80] transition-colors">
@@ -428,265 +428,307 @@
 
             <!-- Icon + Title + Description -->
             <div class="mt-3.5 flex items-start gap-3.5 sm:gap-4">
-              <span id="essential-icon-wrap" class="glass-orb ess-orb orb-nutrition shrink-0" style="--orb:54px">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M3.5 12.5h17c-.4 4.4-3.9 7.5-8.5 7.5s-8.1-3.1-8.5-7.5Z" />
-                  <path d="M12 12.5c0-3.6 2.4-6.6 6-7-.2 3.6-2.6 6.3-6 7Z" />
-                  <path d="M9.5 12.5c-.3-2-1.6-3.4-3.6-3.8" />
+              <span id="essential-icon-wrap" class="ess-spotlight-orb shrink-0" style="--ess-ring:#E89D1B">
+                <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="spotInitVitOuter" x1="16" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFE485" />
+                      <stop offset="55%" stop-color="#F7B32B" />
+                      <stop offset="100%" stop-color="#D97A12" />
+                    </linearGradient>
+                    <linearGradient id="spotInitVitInner" x1="20" y1="14" x2="44" y2="50" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFF5BE" />
+                      <stop offset="100%" stop-color="#F6AD24" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M32 7L51 14.5V30.5C51 43.2 42.6 52.8 32 57C21.4 52.8 13 43.2 13 30.5V14.5L32 7Z" fill="url(#spotInitVitOuter)" stroke="#B76109" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M32 12.2L46 17.8V30.2C46 39.8 39.7 47.4 32 51.2C24.3 47.4 18 39.8 18 30.2V17.8L32 12.2Z" fill="url(#spotInitVitInner)" stroke="#FFF9D6" stroke-width="1.4" stroke-linejoin="round" />
+                  <path d="M23 19.5C25.5 16.5 29.5 15 34.5 15.2" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.85" />
+                  <path d="M32 21V42" stroke="#9A4D04" stroke-width="2.4" stroke-linecap="round" opacity="0.45" />
                 </svg>
               </span>
               <div class="flex-1 min-w-0">
-                <h3 id="essential-title" class="font-arco text-[22px] sm:text-[24px] leading-tight text-[#342C80]">Nutrition</h3>
+                <h3 id="essential-title" class="font-arco text-[22px] sm:text-[24px] leading-tight text-[#342C80]">Vitamins</h3>
                 <p id="essential-desc" class="mt-1.5 text-[17px] lg:text-[18px] text-[#676477] leading-[1.3] min-h-[3.9em]">
-                  The everyday goodness a growing body runs on, from greens, fruit and Indian superfoods like moringa and amla.
+                  Essential vitamins A, C, D3, E, K2 and active B-complex calibrated for growing bodies, steady immunity and all-day energy.
                 </p>
               </div>
             </div>
 
             <!-- Nutrient Highlight Chips -->
             <div id="essential-highlights" class="mt-3.5 flex flex-wrap gap-1.5">
-              <span class="rounded-full bg-[#EDE2B8]/70 px-3 py-1 text-[14px] leading-none text-[#342C80]">Moringa &amp; Amla</span>
-              <span class="rounded-full bg-[#EDE2B8]/70 px-3 py-1 text-[14px] leading-none text-[#342C80]">Whole-food greens</span>
-              <span class="rounded-full bg-[#EDE2B8]/70 px-3 py-1 text-[14px] leading-none text-[#342C80]">Clean daily nourishment</span>
+              <span class="rounded-full bg-[#EDE2B8]/70 px-3 py-1 text-[14px] leading-none text-[#342C80]">Vitamins A, C, D3 &amp; E</span>
+              <span class="rounded-full bg-[#EDE2B8]/70 px-3 py-1 text-[14px] leading-none text-[#342C80]">Active B-complex</span>
+              <span class="rounded-full bg-[#EDE2B8]/70 px-3 py-1 text-[14px] leading-none text-[#342C80]">Zero megadoses</span>
             </div>
           </div>
 
           <!-- 7-Step Interactive Segment Bar -->
           <div id="essential-steps-bar" class="mt-4 pt-3 border-t border-[#D3D0DC]/70 grid grid-cols-7 gap-1.5" role="group" aria-label="Step through the 7 essentials">
-            <button type="button" data-essential-dot="nutrition" aria-label="Show Nutrition" aria-current="true" class="ess-seg is-active"><span class="ess-seg-fill"></span></button>
-            <button type="button" data-essential-dot="growth" aria-label="Show Growth" aria-current="false" class="ess-seg"><span class="ess-seg-fill"></span></button>
-            <button type="button" data-essential-dot="immunity" aria-label="Show Immunity" aria-current="false" class="ess-seg"><span class="ess-seg-fill"></span></button>
-            <button type="button" data-essential-dot="energy" aria-label="Show Energy" aria-current="false" class="ess-seg"><span class="ess-seg-fill"></span></button>
-            <button type="button" data-essential-dot="learning" aria-label="Show Learning" aria-current="false" class="ess-seg"><span class="ess-seg-fill"></span></button>
-            <button type="button" data-essential-dot="happiness" aria-label="Show Happiness" aria-current="false" class="ess-seg"><span class="ess-seg-fill"></span></button>
-            <button type="button" data-essential-dot="care" aria-label="Show Care" aria-current="false" class="ess-seg"><span class="ess-seg-fill"></span></button>
+            <button type="button" data-essential-dot="vitamins" aria-label="Show Vitamins" aria-current="true" class="ess-seg is-active"><span class="ess-seg-fill"></span></button>
+            <button type="button" data-essential-dot="moringa" aria-label="Show Moringa" aria-current="false" class="ess-seg"><span class="ess-seg-fill"></span></button>
+            <button type="button" data-essential-dot="amla" aria-label="Show Amla" aria-current="false" class="ess-seg"><span class="ess-seg-fill"></span></button>
+            <button type="button" data-essential-dot="algal-dha" aria-label="Show Algal DHA" aria-current="false" class="ess-seg"><span class="ess-seg-fill"></span></button>
+            <button type="button" data-essential-dot="probiotics" aria-label="Show Probiotics" aria-current="false" class="ess-seg"><span class="ess-seg-fill"></span></button>
+            <button type="button" data-essential-dot="prebiotic-fibre" aria-label="Show Prebiotic Fibre" aria-current="false" class="ess-seg"><span class="ess-seg-fill"></span></button>
+            <button type="button" data-essential-dot="minerals" aria-label="Show Minerals" aria-current="false" class="ess-seg"><span class="ess-seg-fill"></span></button>
           </div>
         </div>
 
-        <!-- Column 2 (Desktop Spans Both Rows): 7 Essentials Radial Dome / Mobile Pills -->
-        <div class="reveal-scale order-2 min-[1200px]:order-none min-[1200px]:col-start-2 min-[1200px]:row-start-1 min-[1200px]:row-span-2 min-[1200px]:self-center min-w-0 w-full max-w-[760px] mx-auto min-[1200px]:max-w-[700px]">
-          <!-- Desktop Radial Arch -->
-          <div class="essentials-dome ess-dome hidden lg:block">
-            <svg class="ess-sparkle sparkle-twinkle" style="left:8%;top:12%;--twinkle-delay:0.2s" viewBox="-7 -7 14 14" aria-hidden="true">
-              <path d="M0 -7 L1.8 -1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8 -1.8 Z" fill="#61BB46" opacity="1" />
-            </svg>
-            <svg class="ess-sparkle sparkle-twinkle" style="right:8%;top:12%;--twinkle-delay:1s" viewBox="-7 -7 14 14" aria-hidden="true">
-              <path d="M0 -7 L1.8 -1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8 -1.8 Z" fill="#61BB46" opacity="1" />
-            </svg>
-            <svg class="ess-sparkle sparkle-twinkle" style="left:36%;top:5%;--twinkle-delay:1.7s" viewBox="-7 -7 14 14" aria-hidden="true">
-              <path d="M0 -7 L1.8 -1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8 -1.8 Z" fill="#A3D6D9" opacity="1" />
-            </svg>
-            <svg class="ess-sparkle sparkle-twinkle" style="right:36%;top:5%;--twinkle-delay:2.3s" viewBox="-7 -7 14 14" aria-hidden="true">
-              <path d="M0 -7 L1.8 -1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8 -1.8 Z" fill="#342C80" opacity="0.5" />
-            </svg>
-            <svg class="ess-track essentials-arc-track" viewBox="0 0 713 500" aria-hidden="true">
-              <path d="M106.2 387.5 C103.7 366.3 80.7 303.3 91.3 260.0 C101.8 216.7 125.5 160.0 169.7 127.5 C213.9 95.0 294.2 65.0 356.5 65.0 C418.8 65.0 499.1 95.0 543.3 127.5 C587.5 160.0 611.2 216.7 621.7 260.0 C632.3 303.3 609.3 366.3 606.8 387.5" />
+        <!-- Column 2 (Desktop Spans Both Rows) / Above Spotlight (Mobile & Tablet): Natural Warm Golden Arch Visual -->
+        <div class="reveal-scale order-2 min-[1200px]:order-none min-[1200px]:col-start-2 min-[1200px]:row-start-1 min-[1200px]:row-span-2 min-[1200px]:self-center min-w-0 w-full max-w-[680px] mx-auto min-[1200px]:max-w-[700px]">
+          <div class="essentials-dome ess-dome">
+            <div class="ess-sun-glow" aria-hidden="true"></div>
+
+            <!-- Warm Golden Painted Arch -->
+            <svg class="ess-arch-svg essentials-arc-track" viewBox="0 0 720 515" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="essArchGoldGrad" x1="360" y1="68" x2="360" y2="455" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFE488" stop-opacity="0.96" />
+                  <stop offset="68%" stop-color="#FFD96B" stop-opacity="0.88" />
+                  <stop offset="92%" stop-color="#FFE8A8" stop-opacity="0.4" />
+                  <stop offset="100%" stop-color="#FAF8F0" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path class="ess-arch-band" d="M 84 426 L 84 368 A 276 276 0 0 1 636 368 L 636 426" stroke="url(#essArchGoldGrad)" stroke-width="36" stroke-linecap="round" />
+              <path class="ess-arch-shimmer" d="M 84 405 L 84 368 A 276 276 0 0 1 636 368 L 636 405" />
             </svg>
 
+            <!-- Hand-drawn Cheerful Sparks around the Boy's Head -->
+            <svg class="ess-sparks-svg" viewBox="0 0 720 515" fill="none" aria-hidden="true">
+              <g class="ess-spark-burst" style="--spark-delay:0s">
+                <path d="M 232 192 L 258 206" />
+                <path d="M 222 222 L 252 226" />
+                <path d="M 232 252 L 256 244" />
+              </g>
+              <g class="ess-spark-burst" style="--spark-delay:0.8s">
+                <path d="M 488 192 L 462 206" />
+                <path d="M 498 222 L 468 226" />
+                <path d="M 488 252 L 464 244" />
+              </g>
+            </svg>
+
+            <!-- Center Happy Flexing Boy -->
             <img src="assets/essentials-boy-cutout.webp" alt="A smiling boy flexing both arms" width="600" height="600" loading="lazy" class="essentials-boy-enter ess-child" />
-            <img src="assets/leaf-meadow-sprig.webp" alt="" aria-hidden="true" loading="lazy" class="ess-sprig left-[27%]" />
-            <img src="assets/leaf-meadow-sprig.webp" alt="" aria-hidden="true" loading="lazy" class="ess-sprig right-[27%] -scale-x-100" />
 
-            <div class="essentials-ribbon-enter absolute bottom-3.5 left-1/2 -translate-x-1/2 z-[4] flex items-center pointer-events-none select-none">
-              <svg class="w-[30px] h-[38px] -mr-2.5 shrink-0" viewBox="0 0 36 44" fill="none" aria-hidden="true">
-                <path d="M36 6L6 2L16 22L4 40L36 36V6Z" fill="#F2B800" />
-                <path d="M36 6L28 12V36L36 36V6Z" fill="#D49B00" />
+            <!-- Subtle Botanical Sprouts at Lower Corners -->
+            <svg class="ess-corner-sprout is-left" viewBox="0 0 72 60" fill="none" aria-hidden="true">
+              <path d="M22 52C14 40 6 33 4 22C16 22 24 31 27 46" fill="#7AC943" />
+              <path d="M27 49C25 32 32 16 44 10C45 24 39 38 30 49" fill="#5CB338" />
+              <path d="M31 52C37 40 49 34 62 34C56 46 44 52 31 52Z" fill="#8CD754" />
+            </svg>
+            <svg class="ess-corner-sprout is-right" viewBox="0 0 72 60" fill="none" aria-hidden="true">
+              <path d="M22 52C14 40 6 33 4 22C16 22 24 31 27 46" fill="#7AC943" />
+              <path d="M27 49C25 32 32 16 44 10C45 24 39 38 30 49" fill="#5CB338" />
+              <path d="M31 52C37 40 49 34 62 34C56 46 44 52 31 52Z" fill="#8CD754" />
+            </svg>
+
+            <!-- Scalloped Butter-Yellow Bottom Cloud Badge -->
+            <div class="essentials-ribbon-enter ess-cloud-badge pointer-events-none select-none">
+              <svg class="ess-cloud-bg" viewBox="0 0 360 116" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="essCloudGrad" x1="180" y1="6" x2="180" y2="112" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFE893" />
+                    <stop offset="100%" stop-color="#FFD459" />
+                  </linearGradient>
+                </defs>
+                <path d="M62 22 C86 7,120 14,142 10 C166 5,196 5,220 11 C244 15,274 8,298 23 C321 18,348 33,344 57 C354 76,336 99,310 96 C290 111,258 106,232 108 C198 113,164 113,130 108 C104 106,72 111,52 96 C26 99,8 76,18 57 C14 33,40 18,62 22 Z" fill="url(#essCloudGrad)" />
               </svg>
-              <div class="ribbon-3d relative z-10 px-6 pt-1.5 pb-[7px] rounded-[18px] text-center whitespace-nowrap text-[#342C80]">
-                <div class="font-arco uppercase text-[17px] leading-none">7 Essentials</div>
-                <div class="mt-[3px] text-[16px] leading-none">in every sachet</div>
+              <div class="ess-cloud-text">
+                <div class="ess-cloud-title font-arco">7 Essentials</div>
+                <div class="ess-cloud-sub">in Every Sachet</div>
               </div>
-              <svg class="w-[30px] h-[38px] -ml-2.5 -scale-x-100 shrink-0" viewBox="0 0 36 44" fill="none" aria-hidden="true">
-                <path d="M36 6L6 2L16 22L4 40L36 36V6Z" fill="#F2B800" />
-                <path d="M36 6L28 12V36L36 36V6Z" fill="#D49B00" />
-              </svg>
             </div>
 
+            <!-- 7 Interactive Natural Ingredient Medallions -->
             <ul class="ess-nodes" aria-label="The seven essentials">
-              <li class="ess-spot" style="left:14.9%;top:77.5%">
-                <button type="button" data-essential="nutrition" aria-pressed="true" class="ess-node arc-node is-active" style="--arc-idx:0;--arc-x:-21px;--arc-y:11px;--arc-rot:0deg">
-                  <span class="glass-orb ess-orb orb-nutrition">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M3.5 12.5h17c-.4 4.4-3.9 7.5-8.5 7.5s-8.1-3.1-8.5-7.5Z" />
-                      <path d="M12 12.5c0-3.6 2.4-6.6 6-7-.2 3.6-2.6 6.3-6 7Z" />
-                      <path d="M9.5 12.5c-.3-2-1.6-3.4-3.6-3.8" />
+              <!-- 1. Vitamins -->
+              <li class="ess-spot" style="left:11.8%;top:66.8%">
+                <button type="button" data-essential="vitamins" aria-pressed="true" class="ess-medallion arc-node is-active" style="--arc-idx:0;--arc-x:-20px;--arc-y:12px;--arc-rot:-6deg;--ess-ring:#E89D1B">
+                  <span class="ess-medallion-icon">
+                    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="essVitOuter" x1="16" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#FFE485" />
+                          <stop offset="55%" stop-color="#F7B32B" />
+                          <stop offset="100%" stop-color="#D97A12" />
+                        </linearGradient>
+                        <linearGradient id="essVitInner" x1="20" y1="14" x2="44" y2="50" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#FFF5BE" />
+                          <stop offset="100%" stop-color="#F6AD24" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M32 7L51 14.5V30.5C51 43.2 42.6 52.8 32 57C21.4 52.8 13 43.2 13 30.5V14.5L32 7Z" fill="url(#essVitOuter)" stroke="#B76109" stroke-width="2" stroke-linejoin="round" />
+                      <path d="M32 12.2L46 17.8V30.2C46 39.8 39.7 47.4 32 51.2C24.3 47.4 18 39.8 18 30.2V17.8L32 12.2Z" fill="url(#essVitInner)" stroke="#FFF9D6" stroke-width="1.4" stroke-linejoin="round" />
+                      <path d="M23 19.5C25.5 16.5 29.5 15 34.5 15.2" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.85" />
+                      <path d="M32 21V42" stroke="#9A4D04" stroke-width="2.4" stroke-linecap="round" opacity="0.45" />
                     </svg>
                   </span>
-                  <span class="ess-label"><span class="ess-name">Nutrition</span><span class="ess-means">Everyday nourishment</span></span>
+                  <span class="ess-medallion-name">Vitamins</span>
                 </button>
               </li>
-              <li class="ess-spot" style="left:12.8%;top:52%">
-                <button type="button" data-essential="growth" aria-pressed="false" class="ess-node arc-node" style="--arc-idx:1;--arc-x:-22px;--arc-y:-5px;--arc-rot:0deg">
-                  <span class="glass-orb ess-orb orb-growth">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M12 21v-9" />
-                      <path d="M12 12c0-4 2.8-7 7-7.2-.1 4.1-3 7.1-7 7.2Z" />
-                      <path d="M12 15c0-3-2.2-5.4-5.6-5.6.1 3.3 2.4 5.5 5.6 5.6Z" />
-                      <path d="M7 21h10" />
+
+              <!-- 2. Moringa -->
+              <li class="ess-spot" style="left:17.9%;top:41.9%">
+                <button type="button" data-essential="moringa" aria-pressed="false" class="ess-medallion arc-node" style="--arc-idx:1;--arc-x:-22px;--arc-y:-4px;--arc-rot:-4deg;--ess-ring:#3E8E2E">
+                  <span class="ess-medallion-icon">
+                    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                      <path d="M32 56V18" stroke="#3F7A23" stroke-width="2.8" stroke-linecap="round" />
+                      <path d="M32 45C25 43 18 36 14 28" stroke="#3F7A23" stroke-width="2.2" stroke-linecap="round" />
+                      <path d="M32 45C39 43 46 36 50 28" stroke="#3F7A23" stroke-width="2.2" stroke-linecap="round" />
+                      <ellipse cx="32" cy="14" rx="5.5" ry="7.5" fill="#4BA230" stroke="#2D691B" stroke-width="1.4" />
+                      <ellipse cx="22.5" cy="21" rx="5" ry="6.6" transform="rotate(-38 22.5 21)" fill="#5CB63C" stroke="#2D691B" stroke-width="1.4" />
+                      <ellipse cx="41.5" cy="21" rx="5" ry="6.6" transform="rotate(38 41.5 21)" fill="#45982B" stroke="#2D691B" stroke-width="1.4" />
+                      <ellipse cx="14" cy="30" rx="5" ry="6.8" transform="rotate(-55 14 30)" fill="#6BC546" stroke="#2D691B" stroke-width="1.4" />
+                      <ellipse cx="50" cy="30" rx="5" ry="6.8" transform="rotate(55 50 30)" fill="#4FA732" stroke="#2D691B" stroke-width="1.4" />
+                      <ellipse cx="21" cy="36" rx="4.5" ry="6" transform="rotate(-35 21 36)" fill="#408E27" stroke="#2D691B" stroke-width="1.4" />
+                      <ellipse cx="43" cy="36" rx="4.5" ry="6" transform="rotate(35 43 36)" fill="#5FB93E" stroke="#2D691B" stroke-width="1.4" />
+                      <ellipse cx="16" cy="45" rx="4.6" ry="6" transform="rotate(-62 16 45)" fill="#58B138" stroke="#2D691B" stroke-width="1.4" />
+                      <ellipse cx="48" cy="45" rx="4.6" ry="6" transform="rotate(62 48 45)" fill="#3F8D26" stroke="#2D691B" stroke-width="1.4" />
+                      <path d="M32 10V18" stroke="#9EE66F" stroke-width="1.3" stroke-linecap="round" />
                     </svg>
                   </span>
-                  <span class="ess-label"><span class="ess-name">Growth</span><span class="ess-means">Healthy development</span></span>
+                  <span class="ess-medallion-name">Moringa</span>
                 </button>
               </li>
-              <li class="ess-spot" style="left:23.8%;top:25.5%">
-                <button type="button" data-essential="immunity" aria-pressed="false" class="ess-node arc-node" style="--arc-idx:2;--arc-x:-16px;--arc-y:-21px;--arc-rot:0deg">
-                  <span class="glass-orb ess-orb orb-immunity">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M12 3.2 19 6v5.2c0 4.4-2.9 8-7 9.6-4.1-1.6-7-5.2-7-9.6V6l7-2.8Z" />
-                      <path d="m9 12 2.2 2.2L15.2 10" />
+
+              <!-- 3. Amla -->
+              <li class="ess-spot" style="left:31.8%;top:24.3%">
+                <button type="button" data-essential="amla" aria-pressed="false" class="ess-medallion arc-node" style="--arc-idx:2;--arc-x:-16px;--arc-y:-18px;--arc-rot:-3deg;--ess-ring:#7CB518">
+                  <span class="ess-medallion-icon">
+                    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                      <defs>
+                        <radialGradient id="essAmlaTop" cx="40%" cy="32%" r="68%">
+                          <stop offset="0%" stop-color="#EAF796" />
+                          <stop offset="65%" stop-color="#AFD841" />
+                          <stop offset="100%" stop-color="#76A71B" />
+                        </radialGradient>
+                        <radialGradient id="essAmlaFront" cx="35%" cy="30%" r="70%">
+                          <stop offset="0%" stop-color="#DFF27B" />
+                          <stop offset="60%" stop-color="#9ACA2E" />
+                          <stop offset="100%" stop-color="#619415" />
+                        </radialGradient>
+                      </defs>
+                      <!-- Back berry -->
+                      <circle cx="32" cy="22" r="10.5" fill="url(#essAmlaTop)" stroke="#4F7B12" stroke-width="1.5" />
+                      <path d="M32 12.5C28.5 16 28.5 24 32 30.5M32 12.5C35.5 16 35.5 24 32 30.5" stroke="#5D8C16" stroke-width="1.1" opacity="0.55" />
+                      <circle cx="32" cy="14" r="1.4" fill="#476D0F" />
+                      <!-- Left front berry -->
+                      <circle cx="22.5" cy="39" r="12.5" fill="url(#essAmlaFront)" stroke="#4A7410" stroke-width="1.6" />
+                      <path d="M22.5 27C18 32 18 44 22.5 51M22.5 27C27 32 27 44 22.5 51" stroke="#4D7812" stroke-width="1.2" opacity="0.55" />
+                      <path d="M22.5 27V51" stroke="#4D7812" stroke-width="1.1" opacity="0.45" />
+                      <ellipse cx="17.5" cy="34" rx="2.8" ry="1.8" transform="rotate(-32 17.5 34)" fill="#F6FFBD" opacity="0.85" />
+                      <circle cx="22.5" cy="29.2" r="1.6" fill="#476D0F" />
+                      <!-- Right front berry -->
+                      <circle cx="42" cy="39" r="12.5" fill="url(#essAmlaFront)" stroke="#4A7410" stroke-width="1.6" />
+                      <path d="M42 27C37.5 32 37.5 44 42 51M42 27C46.5 32 46.5 44 42 51" stroke="#4D7812" stroke-width="1.2" opacity="0.55" />
+                      <path d="M42 27V51" stroke="#4D7812" stroke-width="1.1" opacity="0.45" />
+                      <ellipse cx="37" cy="34" rx="2.8" ry="1.8" transform="rotate(-32 37 34)" fill="#F6FFBD" opacity="0.85" />
+                      <circle cx="42" cy="29.2" r="1.6" fill="#476D0F" />
                     </svg>
                   </span>
-                  <span class="ess-label"><span class="ess-name">Immunity</span><span class="ess-means">Immune-system support</span></span>
+                  <span class="ess-medallion-name">Amla</span>
                 </button>
               </li>
-              <li class="ess-spot" style="left:50%;top:13%">
-                <button type="button" data-essential="energy" aria-pressed="false" class="ess-node arc-node" style="--arc-idx:3;--arc-x:0px;--arc-y:-28px;--arc-rot:0deg">
-                  <span class="glass-orb ess-orb orb-energy">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M13.5 2.8 5.8 13.2h5.6l-1 8 7.8-10.6h-5.6l.9-7.8Z" />
+
+              <!-- 4. Algal DHA -->
+              <li class="ess-spot" style="left:50%;top:17.9%">
+                <button type="button" data-essential="algal-dha" aria-pressed="false" class="ess-medallion arc-node" style="--arc-idx:3;--arc-x:0px;--arc-y:-24px;--arc-rot:0deg;--ess-ring:#C9821E">
+                  <span class="ess-medallion-icon">
+                    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="essBrainGrad" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#FFE69A" />
+                          <stop offset="100%" stop-color="#F5BA4B" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M31.5 14C26 14 22.5 17 21 20.5C16.5 21 13.5 24.5 14 29C11 32 11.5 38 16 40.5C16 45.5 20.5 48.5 25.5 47.5C27.5 49.5 30 49.5 31.5 48V14Z" fill="url(#essBrainGrad)" stroke="#9B5B13" stroke-width="2" stroke-linejoin="round" />
+                      <path d="M32.5 14C38 14 41.5 17 43 20.5C47.5 21 50.5 24.5 50 29C53 32 52.5 38 48 40.5C48 45.5 43.5 48.5 38.5 47.5C36.5 49.5 34 49.5 32.5 48V14Z" fill="url(#essBrainGrad)" stroke="#9B5B13" stroke-width="2" stroke-linejoin="round" />
+                      <path d="M29.5 48V54C29.5 55.6 34.5 55.6 34.5 54V48" fill="#F2AE3B" stroke="#9B5B13" stroke-width="2" stroke-linecap="round" />
+                      <!-- Brain folds -->
+                      <path d="M26 21C22.5 22.5 21 26 23 29" stroke="#9B5B13" stroke-width="1.9" stroke-linecap="round" />
+                      <path d="M18.5 33.5C21.5 33 24.5 35 24 38.5" stroke="#9B5B13" stroke-width="1.9" stroke-linecap="round" />
+                      <path d="M27.5 36.5C27.5 39.5 25 42 22 41.5" stroke="#9B5B13" stroke-width="1.9" stroke-linecap="round" />
+                      <path d="M38 21C41.5 22.5 43 26 41 29" stroke="#9B5B13" stroke-width="1.9" stroke-linecap="round" />
+                      <path d="M45.5 33.5C42.5 33 39.5 35 40 38.5" stroke="#9B5B13" stroke-width="1.9" stroke-linecap="round" />
+                      <path d="M36.5 36.5C36.5 39.5 39 42 42 41.5" stroke="#9B5B13" stroke-width="1.9" stroke-linecap="round" />
                     </svg>
                   </span>
-                  <span class="ess-label"><span class="ess-name">Energy</span><span class="ess-means">Active childhood</span></span>
+                  <span class="ess-medallion-name">Algal DHA</span>
                 </button>
               </li>
-              <li class="ess-spot" style="left:76.2%;top:25.5%">
-                <button type="button" data-essential="learning" aria-pressed="false" class="ess-node arc-node" style="--arc-idx:4;--arc-x:16px;--arc-y:-21px;--arc-rot:0deg">
-                  <span class="glass-orb ess-orb orb-learning">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M3.5 5.5c3-.9 5.8-.6 8.5 1.2v13c-2.7-1.8-5.5-2.1-8.5-1.2v-13Z" />
-                      <path d="M20.5 5.5c-3-.9-5.8-.6-8.5 1.2v13c2.7-1.8 5.5-2.1 8.5-1.2v-13Z" />
+
+              <!-- 5. Probiotics -->
+              <li class="ess-spot" style="left:68.2%;top:24.3%">
+                <button type="button" data-essential="probiotics" aria-pressed="false" class="ess-medallion arc-node" style="--arc-idx:4;--arc-x:16px;--arc-y:-18px;--arc-rot:3deg;--ess-ring:#1D8FA3">
+                  <span class="ess-medallion-icon">
+                    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                      <circle cx="21" cy="24" r="6.5" fill="#B8F1F7" stroke="#167B8E" stroke-width="2" />
+                      <circle cx="19" cy="22" r="2" fill="#FFFFFF" opacity="0.85" />
+                      <circle cx="38" cy="18" r="7.5" fill="#7ADCE8" stroke="#167B8E" stroke-width="2" />
+                      <circle cx="35.5" cy="15.5" r="2.2" fill="#FFFFFF" opacity="0.8" />
+                      <circle cx="26" cy="40" r="8.2" fill="#57C6D8" stroke="#167B8E" stroke-width="2" />
+                      <circle cx="23.5" cy="37" r="2.4" fill="#E6FCFF" />
+                      <circle cx="46" cy="36" r="7" fill="#A0ECF5" stroke="#167B8E" stroke-width="2" />
+                      <circle cx="44" cy="33.5" r="2" fill="#FFFFFF" opacity="0.8" />
+                      <circle cx="40" cy="50" r="4.5" fill="#63CEDE" stroke="#167B8E" stroke-width="1.8" />
+                      <circle cx="14" cy="45" r="3.6" fill="#C4F6FC" stroke="#167B8E" stroke-width="1.6" />
+                      <circle cx="52" cy="22" r="3.5" fill="#7CE0EC" stroke="#167B8E" stroke-width="1.6" />
                     </svg>
                   </span>
-                  <span class="ess-label"><span class="ess-name">Learning</span><span class="ess-means">Cognitive development</span></span>
+                  <span class="ess-medallion-name">Probiotics</span>
                 </button>
               </li>
-              <li class="ess-spot" style="left:87.2%;top:52%">
-                <button type="button" data-essential="happiness" aria-pressed="false" class="ess-node arc-node" style="--arc-idx:5;--arc-x:22px;--arc-y:-5px;--arc-rot:0deg">
-                  <span class="glass-orb ess-orb orb-happiness">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <circle cx="12" cy="12" r="8.6" />
-                      <path d="M8.2 13.6c1 1.8 2.3 2.7 3.8 2.7s2.8-.9 3.8-2.7" />
-                      <path d="M9 9.6v.4M15 9.6v.4" />
+
+              <!-- 6. Prebiotic Fibre -->
+              <li class="ess-spot" style="left:82.1%;top:41.9%">
+                <button type="button" data-essential="prebiotic-fibre" aria-pressed="false" class="ess-medallion arc-node" style="--arc-idx:5;--arc-x:22px;--arc-y:-4px;--arc-rot:4deg;--ess-ring:#D45B7A">
+                  <span class="ess-medallion-icon">
+                    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                      <path d="M32 10V17C32 20 28 21.5 24 21.5C17.5 21.5 14 25 14 29.5C14 34 18 36 25 36H40C45.5 36 49 38.5 49 42.5C49 46.5 45.5 49 39 49H24C19.5 49 17 51.5 17 55" stroke="#B63E5F" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M32 10V17C32 20 28 21.5 24 21.5C17.5 21.5 14 25 14 29.5C14 34 18 36 25 36H40C45.5 36 49 38.5 49 42.5C49 46.5 45.5 49 39 49H24C19.5 49 17 51.5 17 55" stroke="#FFB8C9" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M22 25.5C19 26 17.5 28 17.8 30.2M29 33H39M43.5 40C45.5 41 46 43 44.5 44.8" stroke="#FFEBF0" stroke-width="1.8" stroke-linecap="round" />
                     </svg>
                   </span>
-                  <span class="ess-label"><span class="ess-name">Happiness</span><span class="ess-means">Emotional wellbeing</span></span>
+                  <span class="ess-medallion-name">Prebiotic<br>Fibre</span>
                 </button>
               </li>
-              <li class="ess-spot" style="left:85.1%;top:77.5%">
-                <button type="button" data-essential="care" aria-pressed="false" class="ess-node arc-node" style="--arc-idx:6;--arc-x:21px;--arc-y:11px;--arc-rot:0deg">
-                  <span class="glass-orb ess-orb orb-care">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M12 19.8s-7.2-4.3-8.4-9C2.8 7.6 5 5 7.7 5c1.8 0 3.2 1 4.3 2.6C13.1 6 14.5 5 16.3 5c2.7 0 4.9 2.6 4.1 5.8-1.2 4.7-8.4 9-8.4 9Z" />
+
+              <!-- 7. Minerals -->
+              <li class="ess-spot" style="left:88.2%;top:66.8%">
+                <button type="button" data-essential="minerals" aria-pressed="false" class="ess-medallion arc-node" style="--arc-idx:6;--arc-x:20px;--arc-y:12px;--arc-rot:6deg;--ess-ring:#2A9D8F">
+                  <span class="ess-medallion-icon">
+                    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="essMinMain" x1="22" y1="10" x2="42" y2="54" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#D7FFF9" />
+                          <stop offset="50%" stop-color="#6EE6D8" />
+                          <stop offset="100%" stop-color="#1E8E84" />
+                        </linearGradient>
+                        <linearGradient id="essMinSide" x1="12" y1="22" x2="54" y2="52" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#BDF9F0" />
+                          <stop offset="100%" stop-color="#289F92" />
+                        </linearGradient>
+                      </defs>
+                      <!-- Left crystal -->
+                      <path d="M18 22L25 28L23 50H13L11 30L18 22Z" fill="url(#essMinSide)" stroke="#126D65" stroke-width="1.8" stroke-linejoin="round" />
+                      <path d="M18 22V50" stroke="#EFFFFD" stroke-width="1.4" opacity="0.8" />
+                      <!-- Right crystal -->
+                      <path d="M46 25L53 32L51 50H41L39 32L46 25Z" fill="url(#essMinSide)" stroke="#126D65" stroke-width="1.8" stroke-linejoin="round" />
+                      <path d="M46 25V50" stroke="#EFFFFD" stroke-width="1.4" opacity="0.8" />
+                      <!-- Center tall crystal -->
+                      <path d="M32 9L41 19L39 51H25L23 19L32 9Z" fill="url(#essMinMain)" stroke="#126D65" stroke-width="2" stroke-linejoin="round" />
+                      <path d="M32 9L29 22L31 51M32 9L36 22L35 51" stroke="#F4FFFD" stroke-width="1.4" opacity="0.85" />
+                      <!-- Little base crystal -->
+                      <path d="M39 38L45 43L43 52H34L35 42L39 38Z" fill="#9AF2E6" stroke="#126D65" stroke-width="1.6" stroke-linejoin="round" />
+                      <!-- Sparkle -->
+                      <path d="M49 14L50.4 17.6L54 19L50.4 20.4L49 24L47.6 20.4L44 19L47.6 17.6Z" fill="#52D1C2" />
                     </svg>
                   </span>
-                  <span class="ess-label"><span class="ess-name">Care</span><span class="ess-means">Everyday protection</span></span>
+                  <span class="ess-medallion-name">Minerals</span>
                 </button>
               </li>
             </ul>
-          </div>
-
-          <!-- Mobile / Tablet 7 Essentials Interactive Pills -->
-          <div class="lg:hidden text-center relative">
-            <div class="relative mx-auto w-56 sm:w-64 pt-1">
-              <img src="assets/leaf-cluster.png" alt="" aria-hidden="true" loading="lazy" class="w-14 h-auto object-contain absolute bottom-3 -left-3 z-10 pointer-events-none select-none" />
-              <img src="assets/leaf-cluster.png" alt="" aria-hidden="true" loading="lazy" class="w-14 h-auto object-contain -scale-x-100 absolute bottom-3 -right-3 z-10 pointer-events-none select-none" />
-              <img src="assets/essentials-boy-cutout.png" alt="Cheerful kid flexing arms for the 7 essentials" loading="lazy" class="w-48 sm:w-56 h-auto object-contain mx-auto block relative z-10 drop-shadow-[0_6px_12px_rgba(52,44,128,0.12)]" />
-              <div class="-mt-5 inline-flex items-center justify-center relative z-20">
-                <svg class="w-6 h-8 -mr-2 drop-shadow-sm shrink-0" viewBox="0 0 36 44" fill="none" aria-hidden="true">
-                  <path d="M36 6L6 2L16 22L4 40L36 36V6Z" fill="#EDE2B8" />
-                  <path d="M36 6L28 12V36L36 36V6Z" fill="#D3D0DC" />
-                </svg>
-                <div class="ribbon-3d px-4 py-1 rounded-2xl text-center whitespace-nowrap relative z-10">
-                  <div class="font-arco uppercase text-sm text-[#342C80] leading-none">7 Essentials</div>
-                  <div class="font-display text-[13px] text-[#342C80] leading-tight">in every sachet</div>
-                </div>
-                <svg class="w-6 h-8 -ml-2 -scale-x-100 drop-shadow-sm shrink-0" viewBox="0 0 36 44" fill="none" aria-hidden="true">
-                  <path d="M36 6L6 2L16 22L4 40L36 36V6Z" fill="#EDE2B8" />
-                  <path d="M36 6L28 12V36L36 36V6Z" fill="#D3D0DC" />
-                </svg>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-4" role="tablist" aria-label="The seven essentials">
-              <button type="button" role="tab" aria-selected="true" data-essential="nutrition"
-                class="essential-pill min-h-12 px-2.5 py-2 rounded-2xl border border-[#D3D0DC] bg-[#FAF8F0]/95 text-[#342C80] flex items-center gap-2 text-left col-span-2 sm:col-span-3 justify-center is-active">
-                <span class="glass-orb ess-orb orb-nutrition" style="--orb:32px">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M3.5 12.5h17c-.4 4.4-3.9 7.5-8.5 7.5s-8.1-3.1-8.5-7.5Z" />
-                    <path d="M12 12.5c0-3.6 2.4-6.6 6-7-.2 3.6-2.6 6.3-6 7Z" />
-                    <path d="M9.5 12.5c-.3-2-1.6-3.4-3.6-3.8" />
-                  </svg>
-                </span>
-                <span class="leading-tight"><span class="block text-[16px]">Nutrition</span><span class="pill-sub block text-[13px] text-[#676477]">Everyday nourishment</span></span>
-              </button>
-
-              <button type="button" role="tab" aria-selected="false" data-essential="growth"
-                class="essential-pill min-h-12 px-2.5 py-2 rounded-2xl border border-[#D3D0DC] bg-[#FAF8F0]/95 text-[#342C80] flex items-center gap-2 text-left">
-                <span class="glass-orb ess-orb orb-growth" style="--orb:32px">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 21v-9" />
-                    <path d="M12 12c0-4 2.8-7 7-7.2-.1 4.1-3 7.1-7 7.2Z" />
-                    <path d="M12 15c0-3-2.2-5.4-5.6-5.6.1 3.3 2.4 5.5 5.6 5.6Z" />
-                    <path d="M7 21h10" />
-                  </svg>
-                </span>
-                <span class="leading-tight"><span class="block text-[16px]">Growth</span><span class="pill-sub block text-[13px] text-[#676477]">Healthy development</span></span>
-              </button>
-
-              <button type="button" role="tab" aria-selected="false" data-essential="immunity"
-                class="essential-pill min-h-12 px-2.5 py-2 rounded-2xl border border-[#D3D0DC] bg-[#FAF8F0]/95 text-[#342C80] flex items-center gap-2 text-left">
-                <span class="glass-orb ess-orb orb-immunity" style="--orb:32px">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 3.2 19 6v5.2c0 4.4-2.9 8-7 9.6-4.1-1.6-7-5.2-7-9.6V6l7-2.8Z" />
-                    <path d="m9 12 2.2 2.2L15.2 10" />
-                  </svg>
-                </span>
-                <span class="leading-tight"><span class="block text-[16px]">Immunity</span><span class="pill-sub block text-[13px] text-[#676477]">Immune-system support</span></span>
-              </button>
-
-              <button type="button" role="tab" aria-selected="false" data-essential="energy"
-                class="essential-pill min-h-12 px-2.5 py-2 rounded-2xl border border-[#D3D0DC] bg-[#FAF8F0]/95 text-[#342C80] flex items-center gap-2 text-left">
-                <span class="glass-orb ess-orb orb-energy" style="--orb:32px">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M13.5 2.8 5.8 13.2h5.6l-1 8 7.8-10.6h-5.6l.9-7.8Z" />
-                  </svg>
-                </span>
-                <span class="leading-tight"><span class="block text-[16px]">Energy</span><span class="pill-sub block text-[13px] text-[#676477]">Active childhood</span></span>
-              </button>
-
-              <button type="button" role="tab" aria-selected="false" data-essential="learning"
-                class="essential-pill min-h-12 px-2.5 py-2 rounded-2xl border border-[#D3D0DC] bg-[#FAF8F0]/95 text-[#342C80] flex items-center gap-2 text-left">
-                <span class="glass-orb ess-orb orb-learning" style="--orb:32px">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M3.5 5.5c3-.9 5.8-.6 8.5 1.2v13c-2.7-1.8-5.5-2.1-8.5-1.2v-13Z" />
-                    <path d="M20.5 5.5c-3-.9-5.8-.6-8.5 1.2v13c2.7-1.8 5.5-2.1 8.5-1.2v-13Z" />
-                  </svg>
-                </span>
-                <span class="leading-tight"><span class="block text-[16px]">Learning</span><span class="pill-sub block text-[13px] text-[#676477]">Cognitive development</span></span>
-              </button>
-
-              <button type="button" role="tab" aria-selected="false" data-essential="happiness"
-                class="essential-pill min-h-12 px-2.5 py-2 rounded-2xl border border-[#D3D0DC] bg-[#FAF8F0]/95 text-[#342C80] flex items-center gap-2 text-left">
-                <span class="glass-orb ess-orb orb-happiness" style="--orb:32px">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="8.6" />
-                    <path d="M8.2 13.6c1 1.8 2.3 2.7 3.8 2.7s2.8-.9 3.8-2.7" />
-                    <path d="M9 9.6v.4M15 9.6v.4" />
-                  </svg>
-                </span>
-                <span class="leading-tight"><span class="block text-[16px]">Happiness</span><span class="pill-sub block text-[13px] text-[#676477]">Emotional wellbeing</span></span>
-              </button>
-
-              <button type="button" role="tab" aria-selected="false" data-essential="care"
-                class="essential-pill min-h-12 px-2.5 py-2 rounded-2xl border border-[#D3D0DC] bg-[#FAF8F0]/95 text-[#342C80] flex items-center gap-2 text-left">
-                <span class="glass-orb ess-orb orb-care" style="--orb:32px">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 19.8s-7.2-4.3-8.4-9C2.8 7.6 5 5 7.7 5c1.8 0 3.2 1 4.3 2.6C13.1 6 14.5 5 16.3 5c2.7 0 4.9 2.6 4.1 5.8-1.2 4.7-8.4 9-8.4 9Z" />
-                  </svg>
-                </span>
-                <span class="leading-tight"><span class="block text-[16px]">Care</span><span class="pill-sub block text-[13px] text-[#676477]">Everyday protection</span></span>
-              </button>
-            </div>
           </div>
         </div>
       </div>
@@ -1810,6 +1852,6 @@
     class="toast-pill fixed bottom-5 left-1/2 z-[60] bg-[#342C80] text-[#FDF49B] border border-[#EDE2B8]/35 text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-xl whitespace-nowrap max-w-[90vw] truncate">
   </div>
 
-  <script src="app.js?v=28"></script>
+  <script src="app.js?v=29"></script>
 </body>
 </html>

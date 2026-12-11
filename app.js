@@ -181,47 +181,54 @@
   ];
 
   const ESSENTIALS = {
-    nutrition: {
-      title: 'Nutrition',
-      badge: 'Everyday nourishment',
-      desc: 'The everyday goodness a growing body runs on, from greens, fruit and Indian superfoods like moringa and amla.',
-      highlights: ['Moringa & Amla', 'Whole-food greens', 'Clean daily nourishment'],
+    vitamins: {
+      title: 'Vitamins',
+      badge: 'Daily micronutrient shield',
+      accent: '#E89D1B',
+      desc: 'Essential vitamins A, C, D3, E, K2 and active B-complex calibrated for growing bodies, steady immunity and all-day energy.',
+      highlights: ['Vitamins A, C, D3 & E', 'Active B-complex', 'Zero megadoses'],
     },
-    growth: {
-      title: 'Growth',
-      badge: 'Healthy development',
-      desc: 'Vitamin D3, K2, calcium and magnesium to support healthy bones and development, at their own pace.',
-      highlights: ['Vitamin D3 + K2', 'Calcium & Magnesium', 'Steady bone strength'],
+    moringa: {
+      title: 'Moringa',
+      badge: 'Green leaf superfood',
+      accent: '#3E8E2E',
+      desc: 'Shade-dried Indian moringa leaves packed with natural plant iron, calcium and gentle phytonutrients to fuel everyday growth.',
+      highlights: ['Organic green leaf', 'Plant iron & calcium', 'No bitter aftertaste'],
     },
-    immunity: {
-      title: 'Immunity',
-      badge: 'Immune-system support',
-      desc: 'Vitamins C, D, A and E with zinc and selenium, to support normal immune function all through the school term.',
-      highlights: ['Vitamins C, D, A & E', 'Zinc & Selenium', 'Year-round school readiness'],
+    amla: {
+      title: 'Amla',
+      badge: 'Natural vitamin C berry',
+      accent: '#7CB518',
+      desc: 'Indian gooseberry rich in whole-food vitamin C and antioxidants that boost immunity and help growing bodies absorb iron naturally.',
+      highlights: ['Whole-food Vitamin C', 'Antioxidant rich', 'School-term immunity'],
     },
-    energy: {
-      title: 'Energy',
-      badge: 'Active childhood',
-      desc: 'B vitamins that help turn food into usable energy for school, sport and play.',
-      highlights: ['Active B-complex', 'Clean metabolism', 'Fuel for sport & play'],
+    'algal-dha': {
+      title: 'Algal DHA',
+      badge: 'Plant-based brain omega-3',
+      accent: '#C9821E',
+      desc: '100% vegetarian microalgae DHA supporting focus, memory and healthy brain and vision development with zero fishy smell.',
+      highlights: ['40 mg vegan DHA', 'Focus & memory support', 'Zero fishy aftertaste'],
     },
-    learning: {
-      title: 'Learning',
-      badge: 'Cognitive development',
-      desc: 'Vegetarian algal DHA, B vitamins and iodine for curious, growing minds.',
-      highlights: ['Vegan Algal DHA', 'Iodine + B vitamins', 'Focus & memory support'],
+    probiotics: {
+      title: 'Probiotics',
+      badge: 'Active tummy flora',
+      accent: '#1D8FA3',
+      desc: 'One billion kid-friendly active probiotic cultures designed to stay shelf-stable in dry sachets for calm digestion and nutrient uptake.',
+      highlights: ['1 Billion CFU active', 'Smooth absorption', 'Happy everyday tummies'],
     },
-    happiness: {
-      title: 'Happiness',
-      badge: 'Emotional wellbeing',
-      desc: 'A treat-like taste and a small daily ritual they look forward to.',
-      highlights: ['Kid-loved chocolaty taste', 'Happy milk routine', 'Zero fussy mornings'],
+    'prebiotic-fibre': {
+      title: 'Prebiotic Fibre',
+      badge: 'Gentle gut nourishment',
+      accent: '#D45B7A',
+      desc: 'Prebiotic chicory-root fibre paired with beneficial cultures to feed good gut bacteria and support comfortable, regular digestion.',
+      highlights: ['1.5 g prebiotic fibre', 'Feeds good gut flora', 'Gentle on little tummies'],
     },
-    care: {
-      title: 'Care',
-      badge: 'Everyday protection',
-      desc: 'Prebiotic fibre, three probiotic strains and a clean label with no refined sugar.',
-      highlights: ['1.5 g Prebiotic fibre', '1B CFU Probiotics', 'Zero refined sugar'],
+    minerals: {
+      title: 'Minerals',
+      badge: 'Bone & strength builders',
+      accent: '#2A9D8F',
+      desc: 'Balanced calcium, magnesium, zinc and iron formulated for children 3\u201312 to build strong bones, teeth and active resilience.',
+      highlights: ['Calcium & Magnesium', 'Zinc + bio-available Iron', 'Age-calibrated balance'],
     },
   };
 
@@ -300,7 +307,7 @@
 
   let products = [...FALLBACK_PRODUCTS];
   let activeAgeGroup = '3-7';
-  let activeEssential = 'nutrition';
+  let activeEssential = 'vitamins';
   let activePillarKey = 'moringa';
   let wheelTurn = 0;
   let lastFocusedTrigger = null;
@@ -809,11 +816,26 @@
     });
 
     if (iconWrap) {
-      iconWrap.className = `glass-orb ess-orb orb-${key} shrink-0`;
-      iconWrap.style.setProperty('--orb', '54px');
+      iconWrap.className = 'ess-spotlight-orb shrink-0';
+      iconWrap.style.setProperty('--ess-ring', data.accent || '#61BB46');
       if (sourceSvg) {
         const clone = sourceSvg.cloneNode(true);
         clone.removeAttribute('class');
+        const idMap = {};
+        clone.querySelectorAll('[id]').forEach((node) => {
+          const oldId = node.getAttribute('id');
+          if (!oldId) return;
+          const newId = `spot-${oldId}`;
+          idMap[oldId] = newId;
+          node.setAttribute('id', newId);
+        });
+        if (Object.keys(idMap).length > 0) {
+          let serialized = clone.innerHTML;
+          Object.entries(idMap).forEach(([oldId, newId]) => {
+            serialized = serialized.split(`url(#${oldId})`).join(`url(#${newId})`);
+          });
+          clone.innerHTML = serialized;
+        }
         iconWrap.replaceChildren(clone);
       }
     }
