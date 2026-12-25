@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="M. Victor James Edward sample portrait">
+  <defs>
+    <radialGradient id="bg-ve" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#F7F8FC"/>
+      <stop offset="65%" stop-color="#DFDEEF"/>
+      <stop offset="100%" stop-color="#C8C6E3"/>
+    </radialGradient>
+    <linearGradient id="skin-ve" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#BD855E"/>
+      <stop offset="100%" stop-color="#9F6946"/>
+    </linearGradient>
+    <clipPath id="clip-ve"><rect width="240" height="240"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip-ve)">
+    <rect width="240" height="240" fill="url(#bg-ve)"/>
+    <circle cx="120" cy="108" r="78" fill="#FFFFFF" fill-opacity="0.34"/>
+
+    <!-- Tailored Deep Navy Blazer -->
+    <path d="M24 240 C30 184 66 165 120 165 C174 165 210 184 216 240 Z" fill="#232257"/>
+    <!-- Light Blue Dress Shirt -->
+    <path d="M90 166 L120 226 L150 166 L136 160 L104 160 Z" fill="#D9ECFA"/>
+    <!-- Tie -->
+    <path d="M114 178 L126 178 L123 190 L128 232 L120 240 L112 232 L117 190 Z" fill="#A62B4D"/>
+    <!-- Shirt Collar -->
+    <path d="M98 160 L120 181 L104 191 L90 170 Z" fill="#EEF7FD"/>
+    <path d="M142 160 L120 181 L136 191 L150 170 Z" fill="#EEF7FD"/>
+    <!-- Blazer Lapels -->
+    <path d="M84 166 L112 240 L92 240 L70 184 Z" fill="#312F73"/>
+    <path d="M156 166 L128 240 L148 240 L170 184 Z" fill="#312F73"/>
+    <!-- Pocket square -->
+    <path d="M168 214 L182 208 L188 218 L168 220 Z" fill="#FDF49B"/>
+
+    <!-- Neck -->
+    <path d="M101 138 L101 168 C101 178 139 178 139 168 L139 138 Z" fill="#A26C48"/>
+    <path d="M101 138 Q120 156 139 138 L139 152 Q120 164 101 152 Z" fill="#824F31" fill-opacity="0.32"/>
+
+    <!-- Ears -->
+    <ellipse cx="75" cy="108" rx="8.5" ry="12.5" fill="#AC744F"/>
+    <ellipse cx="165" cy="108" rx="8.5" ry="12.5" fill="#AC744F"/>
+
+    <!-- Face -->
+    <path d="M78 96 C78 62 96 46 120 46 C144 46 162 62 162 96 C162 128 143 151 120 151 C97 151 78 128 78 96 Z" fill="url(#skin-ve)"/>
+    <ellipse cx="94" cy="117" rx="9" ry="5.5" fill="#C9735B" fill-opacity="0.18"/>
+    <ellipse cx="146" cy="117" rx="9" ry="5.5" fill="#C9735B" fill-opacity="0.18"/>
+
+    <!-- Combed Silver-Grey Hair -->
+    <path d="M74 96 C72 60 90 36 120 36 C152 36 169 60 166 96 C162 76 154 62 140 58 C122 52 100 54 87 64 C78 72 76 82 74 96 Z" fill="#8F96A6"/>
+    <path d="M84 62 C98 46 126 42 150 54 C132 50 108 54 88 68 Z" fill="#C7CCD6"/>
+    <path d="M82 54 C96 42 114 39 128 40" fill="none" stroke="#6E7585" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Eyebrows -->
+    <path d="M90 94 Q101 89 112 93" fill="none" stroke="#636976" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M128 93 Q139 89 150 94" fill="none" stroke="#636976" stroke-width="3.2" stroke-linecap="round"/>
+
+    <!-- Eyes -->
+    <ellipse cx="101" cy="105" rx="4.2" ry="4.4" fill="#231B1A"/>
+    <circle cx="102.5" cy="103.5" r="1.4" fill="#FFFFFF"/>
+    <ellipse cx="139" cy="105" rx="4.2" ry="4.4" fill="#231B1A"/>
+    <circle cx="140.5" cy="103.5" r="1.4" fill="#FFFFFF"/>
+
+    <!-- Nose -->
+    <path d="M120 104 L118 119 Q120 123 125 120" fill="none" stroke="#804E30" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Composed Smile -->
+    <path d="M106 132 Q120 140 134 132" fill="none" stroke="#6E3B25" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+</svg>

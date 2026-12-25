@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Dr. Uma Rajmohan sample portrait">
+  <defs>
+    <radialGradient id="bg-ur" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#FFF8FA"/>
+      <stop offset="65%" stop-color="#F6DDE5"/>
+      <stop offset="100%" stop-color="#E7C2CE"/>
+    </radialGradient>
+    <linearGradient id="skin-ur" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C48D67"/>
+      <stop offset="100%" stop-color="#A6704C"/>
+    </linearGradient>
+    <clipPath id="clip-ur"><rect width="240" height="240"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip-ur)">
+    <rect width="240" height="240" fill="url(#bg-ur)"/>
+    <circle cx="120" cy="108" r="78" fill="#FFFFFF" fill-opacity="0.35"/>
+
+    <!-- Shoulder-length Dark Hair (Back) -->
+    <path d="M68 102 C64 140 68 172 80 186 L160 186 C172 172 176 140 172 102 Z" fill="#241C24"/>
+
+    <!-- Blouse & Elegant Berry-Plum Handloom Saree -->
+    <path d="M30 240 C34 188 68 168 120 168 C172 168 206 188 210 240 Z" fill="#8C234B"/>
+    <!-- Saree Blouse Peek -->
+    <path d="M98 168 Q120 198 142 168 L138 164 L102 164 Z" fill="#EDE2B8"/>
+    <!-- Draped Pallu with Warm Custard-Gold Border -->
+    <path d="M56 196 L154 240 L76 240 L44 218 Z" fill="#A62A5A"/>
+    <path d="M74 176 L176 240 L146 240 L60 188 Z" fill="#B53064"/>
+    <path d="M74 176 L176 240" stroke="#FDF49B" stroke-width="5"/>
+    <path d="M60 188 L146 240" stroke="#E8C96A" stroke-width="2.5"/>
+
+    <!-- Neck -->
+    <path d="M104 138 L104 170 C104 180 136 180 136 170 L136 138 Z" fill="#A8734F"/>
+
+    <!-- Subtle Necklace -->
+    <path d="M98 168 Q120 184 142 168" fill="none" stroke="#F0D06B" stroke-width="2.6"/>
+    <circle cx="120" cy="177" r="3.2" fill="#FDF49B" stroke="#C79E30" stroke-width="1"/>
+
+    <!-- Earrings -->
+    <circle cx="77" cy="119" r="4.5" fill="#FDF49B" stroke="#C79E30" stroke-width="1"/>
+    <circle cx="163" cy="119" r="4.5" fill="#FDF49B" stroke="#C79E30" stroke-width="1"/>
+
+    <!-- Ears -->
+    <ellipse cx="78" cy="108" rx="8" ry="11.5" fill="#B27B56"/>
+    <ellipse cx="162" cy="108" rx="8" ry="11.5" fill="#B27B56"/>
+
+    <!-- Face -->
+    <path d="M80 96 C80 62 97 46 120 46 C143 46 160 62 160 96 C160 128 142 150 120 150 C98 150 80 128 80 96 Z" fill="url(#skin-ur)"/>
+    <ellipse cx="95" cy="117" rx="10" ry="6" fill="#D47463" fill-opacity="0.24"/>
+    <ellipse cx="145" cy="117" rx="10" ry="6" fill="#D47463" fill-opacity="0.24"/>
+
+    <!-- Hair Front -->
+    <path d="M72 104 C70 60 90 38 120 38 C150 38 170 60 168 104 C162 76 146 60 124 58 C100 60 80 78 72 104 Z" fill="#241C24"/>
+    <path d="M90 54 C104 44 118 42 128 43" fill="none" stroke="#4D414D" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Subtle Bindi -->
+    <circle cx="120" cy="83" r="2.8" fill="#8C234B"/>
+
+    <!-- Eyebrows -->
+    <path d="M92 93 Q102 88 112 92" fill="none" stroke="#2B2125" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M128 92 Q138 88 148 93" fill="none" stroke="#2B2125" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- Eyes -->
+    <ellipse cx="102" cy="104" rx="4.5" ry="4.4" fill="#23181A"/>
+    <circle cx="103.5" cy="102.6" r="1.4" fill="#FFFFFF"/>
+    <ellipse cx="138" cy="104" rx="4.5" ry="4.4" fill="#23181A"/>
+    <circle cx="139.5" cy="102.6" r="1.4" fill="#FFFFFF"/>
+
+    <!-- Nose -->
+    <path d="M120 104 L118.5 117 Q120 121 124 118.5" fill="none" stroke="#855132" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Warm Intelligent Smile -->
+    <path d="M104 129 Q120 141 136 129" fill="#FFFFFF" stroke="#8D3B3D" stroke-width="2.1" stroke-linecap="round"/>
+  </g>
+</svg>

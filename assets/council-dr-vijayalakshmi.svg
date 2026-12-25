@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Dr. Vijayalakshmi Samuel sample portrait">
+  <defs>
+    <radialGradient id="bg-vs" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#F8FFF5"/>
+      <stop offset="65%" stop-color="#E2F0D9"/>
+      <stop offset="100%" stop-color="#CBE2BE"/>
+    </radialGradient>
+    <linearGradient id="skin-vs" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#BD8661"/>
+      <stop offset="100%" stop-color="#A16B49"/>
+    </linearGradient>
+    <clipPath id="clip-vs"><rect width="240" height="240"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip-vs)">
+    <rect width="240" height="240" fill="url(#bg-vs)"/>
+    <circle cx="120" cy="106" r="78" fill="#FFFFFF" fill-opacity="0.38"/>
+
+    <!-- Hair Bun Back -->
+    <circle cx="120" cy="126" r="38" fill="#231D29"/>
+
+    <!-- Shoulders / White Lab Coat -->
+    <path d="M28 240 C32 188 66 168 120 168 C174 168 208 188 212 240 Z" fill="#FFFFFF"/>
+    <!-- Muted Green Saree with Gold Trim inside Coat -->
+    <path d="M84 170 L120 240 L156 170 L138 164 L102 164 Z" fill="#3B8A55"/>
+    <path d="M90 168 L138 240 L124 240 L82 178 Z" fill="#4BA366"/>
+    <path d="M93 168 L138 240" stroke="#F0D06B" stroke-width="3.5"/>
+    <path d="M148 168 Q120 198 92 172" fill="none" stroke="#F0D06B" stroke-width="2.5"/>
+
+    <!-- Coat Lapels -->
+    <path d="M82 168 L104 240 L74 240 L64 190 Z" fill="#F0F3F8"/>
+    <path d="M158 168 L136 240 L166 240 L176 190 Z" fill="#F0F3F8"/>
+    <path d="M84 168 L102 204 L88 208 L72 178 Z" fill="#FFFFFF" stroke="#D9E0EC" stroke-width="1.2"/>
+    <path d="M156 168 L138 204 L152 208 L168 178 Z" fill="#FFFFFF" stroke="#D9E0EC" stroke-width="1.2"/>
+
+    <!-- Stethoscope -->
+    <path d="M85 170 C78 194 82 212 96 222" fill="none" stroke="#342C80" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M155 170 C162 194 158 212 146 222" fill="none" stroke="#342C80" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="145" cy="224" r="8.5" fill="#342C80"/>
+    <circle cx="145" cy="224" r="4.5" fill="#C4CEE0"/>
+
+    <!-- Neck -->
+    <path d="M104 138 L104 170 C104 178 136 178 136 170 L136 138 Z" fill="#A56F4B"/>
+
+    <!-- Earrings -->
+    <circle cx="77" cy="119" r="4.5" fill="#F0D06B" stroke="#C59D31" stroke-width="1"/>
+    <circle cx="163" cy="119" r="4.5" fill="#F0D06B" stroke="#C59D31" stroke-width="1"/>
+
+    <!-- Ears -->
+    <ellipse cx="78" cy="108" rx="8" ry="11.5" fill="#AD7652"/>
+    <ellipse cx="162" cy="108" rx="8" ry="11.5" fill="#AD7652"/>
+
+    <!-- Face -->
+    <path d="M80 96 C80 62 97 47 120 47 C143 47 160 62 160 96 C160 128 142 150 120 150 C98 150 80 128 80 96 Z" fill="url(#skin-vs)"/>
+    <ellipse cx="95" cy="117" rx="10" ry="6" fill="#D47463" fill-opacity="0.24"/>
+    <ellipse cx="145" cy="117" rx="10" ry="6" fill="#D47463" fill-opacity="0.24"/>
+
+    <!-- Neat Parted Dark Hair -->
+    <path d="M74 102 C71 62 91 39 120 39 C149 39 169 62 166 102 C162 76 146 60 122 57 C100 60 80 76 74 102 Z" fill="#231D29"/>
+    <path d="M120 40 L120 58" stroke="#D7B293" stroke-width="1.6" stroke-opacity="0.5"/>
+    <path d="M90 56 C100 47 112 44 119 44" fill="none" stroke="#4D4457" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Bindi -->
+    <circle cx="120" cy="84" r="3" fill="#CD1F4C"/>
+
+    <!-- Eyebrows -->
+    <path d="M92 94 Q102 89 112 93" fill="none" stroke="#2B2125" stroke-width="2.9" stroke-linecap="round"/>
+    <path d="M128 93 Q138 89 148 94" fill="none" stroke="#2B2125" stroke-width="2.9" stroke-linecap="round"/>
+
+    <!-- Eyes -->
+    <ellipse cx="102" cy="104" rx="4.5" ry="4.4" fill="#23181A"/>
+    <circle cx="103.5" cy="102.6" r="1.4" fill="#FFFFFF"/>
+    <ellipse cx="138" cy="104" rx="4.5" ry="4.4" fill="#23181A"/>
+    <circle cx="139.5" cy="102.6" r="1.4" fill="#FFFFFF"/>
+
+    <!-- Nose -->
+    <path d="M120 104 L118.5 117 Q120 121 124 118.5" fill="none" stroke="#855132" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Warm Confident Smile -->
+    <path d="M104 128 Q120 141 136 128" fill="#FFFFFF" stroke="#8D3B3D" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -181,65 +181,71 @@
   ];
 
   const ESSENTIALS = {
-    vitamins: {
-      title: 'Vitamins',
-      badge: 'Daily micronutrient shield',
-      accent: '#E89D1B',
-      desc: 'Essential vitamins A, C, D3, E, K2 and active B-complex calibrated for growing bodies, steady immunity and all-day energy.',
-      highlights: ['Vitamins A, C, D3 & E', 'Active B-complex', 'Zero megadoses'],
+    nutrition: {
+      title: 'Nutrition',
+      badge: 'Everyday nourishment',
+      desc: 'The everyday goodness a growing body runs on, from greens, fruit and Indian superfoods like moringa and amla.',
     },
-    moringa: {
-      title: 'Moringa',
-      badge: 'Green leaf superfood',
-      accent: '#3E8E2E',
-      desc: 'Shade-dried Indian moringa leaves packed with natural plant iron, calcium and gentle phytonutrients to fuel everyday growth.',
-      highlights: ['Organic green leaf', 'Plant iron & calcium', 'No bitter aftertaste'],
+    growth: {
+      title: 'Growth',
+      badge: 'Healthy development',
+      desc: 'Vitamin D3, K2, calcium and magnesium to support healthy bones and development, at their own pace.',
     },
-    amla: {
-      title: 'Amla',
-      badge: 'Natural vitamin C berry',
-      accent: '#7CB518',
-      desc: 'Indian gooseberry rich in whole-food vitamin C and antioxidants that boost immunity and help growing bodies absorb iron naturally.',
-      highlights: ['Whole-food Vitamin C', 'Antioxidant rich', 'School-term immunity'],
+    immunity: {
+      title: 'Immunity',
+      badge: 'Immune-system support',
+      desc: 'Vitamins C, D, A and E with zinc and selenium, to support normal immune function all through the school term.',
     },
-    'algal-dha': {
-      title: 'Algal DHA',
-      badge: 'Plant-based brain omega-3',
-      accent: '#C9821E',
-      desc: '100% vegetarian microalgae DHA supporting focus, memory and healthy brain and vision development with zero fishy smell.',
-      highlights: ['40 mg vegan DHA', 'Focus & memory support', 'Zero fishy aftertaste'],
+    energy: {
+      title: 'Energy',
+      badge: 'Active childhood',
+      desc: 'B vitamins that help turn food into usable energy for school, sport and play.',
     },
-    probiotics: {
-      title: 'Probiotics',
-      badge: 'Active tummy flora',
-      accent: '#1D8FA3',
-      desc: 'One billion kid-friendly active probiotic cultures designed to stay shelf-stable in dry sachets for calm digestion and nutrient uptake.',
-      highlights: ['1 Billion CFU active', 'Smooth absorption', 'Happy everyday tummies'],
+    learning: {
+      title: 'Learning',
+      badge: 'Cognitive development',
+      desc: 'Vegetarian algal DHA, B vitamins and iodine for curious, growing minds.',
     },
-    'prebiotic-fibre': {
-      title: 'Prebiotic Fibre',
-      badge: 'Gentle gut nourishment',
-      accent: '#D45B7A',
-      desc: 'Prebiotic chicory-root fibre paired with beneficial cultures to feed good gut bacteria and support comfortable, regular digestion.',
-      highlights: ['1.5 g prebiotic fibre', 'Feeds good gut flora', 'Gentle on little tummies'],
+    happiness: {
+      title: 'Happiness',
+      badge: 'Emotional wellbeing',
+      desc: 'A treat-like taste and a small daily ritual they look forward to.',
     },
-    minerals: {
-      title: 'Minerals',
-      badge: 'Bone & strength builders',
-      accent: '#2A9D8F',
-      desc: 'Balanced calcium, magnesium, zinc and iron formulated for children 3\u201312 to build strong bones, teeth and active resilience.',
-      highlights: ['Calcium & Magnesium', 'Zinc + bio-available Iron', 'Age-calibrated balance'],
+    care: {
+      title: 'Care',
+      badge: 'Everyday protection',
+      desc: 'Prebiotic fibre, three probiotic strains and a clean label with no refined sugar.',
     },
   };
 
-  const ESSENTIAL_KEYS = Object.keys(ESSENTIALS);
+  const ESSENTIAL_KEYS = ['nutrition', 'growth', 'immunity', 'energy', 'learning', 'happiness', 'care'];
+
+  const ESSENTIAL_LOOP = {
+    nutrition: 'body',
+    growth: 'body',
+    immunity: 'body',
+    care: 'body',
+    energy: 'mind',
+    learning: 'mind',
+    happiness: 'mind',
+  };
+
+  const ESSENTIAL_INGREDIENT = {
+    nutrition: 'moringa',
+    growth: 'vitamins',
+    immunity: 'vitamins',
+    energy: 'vitamins',
+    learning: 'dha',
+    happiness: 'probiotics',
+    care: 'probiotics',
+  };
 
   const SCOOP_PILLARS = [
     {
       key: 'moringa',
       pillar: 'Superfood',
       name: 'Moringa & Amla',
-      copy: 'Indian plant superfoods rich in natural vitamin C, iron and gentle antioxidants for everyday immunity.',
+      copy: 'Traditional Indian superfoods rich in natural vitamin C, plant iron, and gentle antioxidants for resilient daily immunity.',
       dose: '250 mg per sachet',
       img: 'assets/ing-moringa-amla.png',
       supports: ['nutrition', 'immunity', 'energy'],
@@ -252,12 +258,12 @@
       key: 'dha',
       pillar: 'Cognitive',
       name: 'Algal DHA (Omega-3)',
-      copy: '100% vegetarian microalgae Omega-3 crafted to support growing focus, memory and brain development.',
+      copy: '100% vegetarian microalgae Omega-3 crafted to nourish focus, memory, and bright growing minds \u2014 with zero fishy taste.',
       dose: '40 mg per sachet',
       img: 'assets/ing-algal-dha.png',
       supports: ['learning', 'growth'],
       story: [
-        'Pure vegetarian microalgae source — zero fishy smell, zero heavy-metal risk.',
+        'Pure vegetarian microalgae source \u2014 zero fishy smell, zero heavy-metal risk.',
         'Micro-encapsulated powder disperses evenly into warm or chilled milk with gentle stirring.',
       ],
     },
@@ -265,7 +271,7 @@
       key: 'probiotics',
       pillar: 'Digestive',
       name: 'Prebiotics + Probiotics',
-      copy: 'Dietary fibre paired with 1B kid-friendly active cultures for happy tummies and smooth nutrient absorption.',
+      copy: 'Gentle chicory-root fibre paired with 1B active kid-friendly cultures for calm tummies and smoother nutrient absorption.',
       dose: '1.5 g fibre + 1B CFU',
       img: 'assets/ing-probiotics.png',
       supports: ['nutrition', 'happiness', 'care'],
@@ -278,7 +284,7 @@
       key: 'vitamins',
       pillar: 'Immunity',
       name: 'Vitamins & Minerals',
-      copy: '14 balanced micronutrients including vitamin D3, folic acid, calcium and zinc for steady daily growth.',
+      copy: '14 age-calibrated micronutrients including vitamin D3, calcium, iron, and zinc for steady bones and all-day energy.',
       dose: '14 vitamins & minerals',
       img: 'assets/ing-vitamins-minerals.png',
       supports: ['immunity', 'growth', 'energy', 'care'],
@@ -299,6 +305,93 @@
     care: 'Care',
   };
 
+  const STUDIO_FLAVOURS = {
+    chocolate: {
+      name: 'Chocolate',
+      tagline: 'Real cocoa',
+      image: 'assets/prod-superfood-choco.svg',
+      stop1: '#B06B47',
+      stop2: '#6A3820',
+      wave: '#D59876',
+      foam: '#F6DFC9',
+      aura: '#FDF49B',
+    },
+    vanilla: {
+      name: 'Vanilla',
+      tagline: 'Creamy bean',
+      image: 'assets/prod-superfood-vanilla.svg',
+      stop1: '#FFF5CA',
+      stop2: '#E3C376',
+      wave: '#FFFBE4',
+      foam: '#FFFFFF',
+      aura: '#FDF49B',
+    },
+    strawberry: {
+      name: 'Strawberry',
+      tagline: 'Real berry',
+      image: 'assets/prod-superfood-strawberry.svg',
+      stop1: '#FFC0D3',
+      stop2: '#E46A92',
+      wave: '#FFE0EA',
+      foam: '#FFF5F8',
+      aura: '#FFD9E6',
+    },
+  };
+
+  const STUDIO_GOALS = {
+    immunity: {
+      label: 'Immunity',
+      spotlight: 'Amla + Vitamins C, D & Zinc',
+      timing: 'Ideal with morning breakfast milk.',
+    },
+    focus: {
+      label: 'Brain Focus',
+      spotlight: 'Vegan Algal DHA + B-Vitamins & Iodine',
+      timing: 'Great before school or study time.',
+    },
+    tummy: {
+      label: 'Happy Tummy',
+      spotlight: '1.5 g Prebiotic Fibre + 1B Probiotics',
+      timing: 'Gentle everyday gut comfort.',
+    },
+    growth: {
+      label: 'Daily Growth',
+      spotlight: 'Moringa Leaf + Calcium, D3 & K2',
+      timing: 'Best after active afternoon play.',
+    },
+  };
+
+  /* Shopify Basic Plan Ajax Cart & Native Discount Bridge */
+  window.ADD8_SHOPIFY_BRIDGE = {
+    isShopifyRuntime() {
+      return Boolean(window.Shopify && window.Shopify.routes && window.ADD8_SHOPIFY_VARIANTS);
+    },
+    async addItems(items, discountCode) {
+      if (!this.isShopifyRuntime()) return false;
+      const root = (window.Shopify.routes && window.Shopify.routes.root) || '/';
+      const variantMap = window.ADD8_SHOPIFY_VARIANTS || {};
+      const payloadItems = items
+        .map((entry) => ({
+          id: variantMap[entry.productId],
+          quantity: entry.qty,
+          properties: entry.shopifyProperties || {},
+        }))
+        .filter((entry) => Boolean(entry.id));
+
+      if (!payloadItems.length) return false;
+      const res = await fetch(`${root}cart/add.js`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: payloadItems }),
+      });
+      if (!res.ok) throw new Error('Shopify cart add failed');
+      window.location.href = discountCode
+        ? `${root}discount/${encodeURIComponent(discountCode)}?redirect=/cart`
+        : `${root}cart`;
+      return true;
+    },
+  };
+
   /* ---------------------------------------------------------
    * DOM & STATE
    * --------------------------------------------------------- */
@@ -307,12 +400,15 @@
 
   let products = [...FALLBACK_PRODUCTS];
   let activeAgeGroup = '3-7';
-  let activeEssential = 'vitamins';
+  let activeEssential = 'nutrition';
   let activePillarKey = 'moringa';
   let wheelTurn = 0;
   let lastFocusedTrigger = null;
 
   let cart = loadJSON(CART_STORAGE_KEY, []);
+  let lastAddedCartKey = null;
+  let cartOpenTimer = null;
+  let cartBillExpanded = false;
   let appliedCouponCode = loadJSON(COUPON_STORAGE_KEY, null);
   let selectedPack = 30;
   let quickShopQty = 1;
@@ -343,6 +439,15 @@
 
   function formatINR(amount) {
     return '\u20B9' + Number(Math.round(amount || 0)).toLocaleString('en-IN');
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 
   /* ---------------------------------------------------------
@@ -398,7 +503,27 @@
     }
   }
 
+  function setCartBillExpanded(expanded) {
+    cartBillExpanded = Boolean(expanded);
+    const panel = document.getElementById('cart-bill-panel');
+    const toggle = document.getElementById('cart-bill-toggle');
+    const hint = document.getElementById('cart-bill-toggle-hint');
+    if (panel) {
+      panel.classList.toggle('is-open', cartBillExpanded);
+      panel.setAttribute('aria-hidden', String(!cartBillExpanded));
+    }
+    if (toggle) {
+      toggle.setAttribute('aria-expanded', String(cartBillExpanded));
+    }
+    if (hint) {
+      hint.textContent = cartBillExpanded ? 'Hide bill' : 'View bill';
+    }
+  }
+
   function closeAllOverlays(restoreFocus = false) {
+    clearTimeout(cartOpenTimer);
+    cartOpenTimer = null;
+    setCartBillExpanded(false);
     OVERLAY_ELEMENTS.forEach((el) => {
       if (!el) return;
       el.classList.remove('is-open');
@@ -665,11 +790,14 @@
             : '';
 
         return `<article style="--stagger:${idx}" class="product-card stagger-item flex w-[58%] shrink-0 snap-start flex-col items-center text-center sm:w-auto">
-          <div class="product-stage relative w-full rounded-[24px] bg-brand-cream p-2 sm:rounded-[28px] sm:p-3">
-            ${badgeMarkup}
-            <img src="${p.image}" alt="add8 ${p.name}, ${p.subtitle}" width="320" height="230" loading="lazy" class="w-full aspect-[32/23] object-contain" />
-          </div>
-          <h3 class="mt-3 text-[20px] leading-[1.15] text-brand-blue sm:mt-4 sm:text-[22px]">${p.name}</h3>
+          <a href="product.html?id=${encodeURIComponent(p.id)}" class="group block w-full rounded-[24px] sm:rounded-[28px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2">
+            <div class="product-stage relative w-full rounded-[24px] bg-brand-cream p-2 sm:rounded-[28px] sm:p-3 transition-transform duration-200 group-hover:-translate-y-0.5">
+              ${badgeMarkup}
+              <img src="${p.image}" alt="add8 ${p.name}, ${p.subtitle}" width="320" height="230" loading="lazy" class="w-full aspect-[32/23] object-contain" />
+              <span class="pdp-card-peek pointer-events-none hidden sm:inline-flex items-center gap-1 absolute bottom-2.5 left-1/2 -translate-x-1/2 rounded-full bg-brand-paper/95 border border-brand-line px-3 py-1 text-[13px] leading-none text-brand-blue shadow-sm opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">View details →</span>
+            </div>
+            <h3 class="mt-3 text-[20px] leading-[1.15] text-brand-blue group-hover:text-brand-green transition-colors sm:mt-4 sm:text-[22px]">${p.name}</h3>
+          </a>
           <p class="mt-1.5 text-[16px] leading-[1.2] text-brand-brown">${p.subtitle}</p>
           <p class="mt-1.5 mb-2.5 flex flex-wrap items-baseline justify-center gap-x-2 sm:mt-2 sm:mb-3.5 sm:gap-x-2.5">
             <span class="text-[22px] text-brand-blue">${formatINR(p.price)}</span>
@@ -690,7 +818,7 @@
     grid.querySelectorAll('[data-add-product]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const prod = getProductById(btn.dataset.addProduct);
-        addToCart(prod.id, 1);
+        addToCart(prod.id, 1, true, null, btn, 280);
 
         const spans = btn.querySelectorAll('.label-swap > span');
         if (spans.length === 2) {
@@ -740,7 +868,10 @@
     fetch('data/products.json')
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((data) => {
-        if (Array.isArray(data) && data.length > 0) products = data;
+        if (Array.isArray(data) && data.length > 0) {
+          products = data;
+          window.dispatchEvent(new CustomEvent('add8:products-ready', { detail: products }));
+        }
       })
       .catch(() => {})
       .finally(() => renderProducts(false));
@@ -749,230 +880,165 @@
   }
 
   /* ---------------------------------------------------------
-   * THE 7 ESSENTIALS DOME, LEFT SPOTLIGHT & HOVER PREVIEW
+   * THE 7 ESSENTIALS: "THE INFINITE 8"
    * --------------------------------------------------------- */
-  let pinnedEssential = null;
-
-  function setActiveEssential(key, mode = 'auto') {
+  function setActiveEssential(key, animate = true) {
     if (!ESSENTIALS[key]) return;
     activeEssential = key;
-    if (mode === 'pinned') {
-      pinnedEssential = key;
-      essUserInteracted = true;
-    }
 
     const data = ESSENTIALS[key];
-    const stepIdx = ESSENTIAL_KEYS.indexOf(key);
-    const essSection = document.getElementById('essentials');
-    const stepEl = document.getElementById('essential-step-num');
+    const stage = document.getElementById('ess8-stage');
     const titleEl = document.getElementById('essential-title');
     const badgeEl = document.getElementById('essential-badge');
     const descEl = document.getElementById('essential-desc');
-    const highlightsEl = document.getElementById('essential-highlights');
-    const modeLabelEl = document.getElementById('essential-mode-label');
-    const modePillEl = document.getElementById('essential-mode-pill');
     const iconWrap = document.getElementById('essential-icon-wrap');
     const detailEl = document.getElementById('essential-detail');
 
-    if (stepEl) stepEl.textContent = `${String(stepIdx + 1).padStart(2, '0')} / 07`;
+    if (stage) {
+      stage.dataset.loop = ESSENTIAL_LOOP[key] || 'body';
+    }
     if (titleEl) titleEl.textContent = data.title;
     if (badgeEl) badgeEl.textContent = data.badge;
     if (descEl) descEl.textContent = data.desc;
 
-    if (highlightsEl && Array.isArray(data.highlights)) {
-      highlightsEl.innerHTML = data.highlights
-        .map((chip) => `<span class="rounded-full bg-[#EDE2B8]/70 px-3 py-1 text-[14px] leading-none text-[#342C80]">${chip}</span>`)
-        .join('');
-    }
-
-    if (modeLabelEl) {
-      modeLabelEl.textContent =
-        mode === 'hover' ? 'Hover preview' : mode === 'pinned' ? 'Selected \u00B7 Resume tour' : 'Auto-tour';
-    }
-    if (modePillEl) {
-      modePillEl.classList.toggle('bg-[#E8F6E3]', mode === 'hover');
-      modePillEl.classList.toggle('border-[#61BB46]', mode === 'hover');
-      modePillEl.classList.toggle('text-[#342C80]', mode === 'hover' || mode === 'pinned');
-    }
-
-    const btns = Array.from(document.querySelectorAll('[data-essential]'));
     let sourceSvg = null;
-    btns.forEach((btn) => {
+    document.querySelectorAll('.ess8-bead[data-essential]').forEach((btn) => {
       const match = btn.dataset.essential === key;
-      btn.classList.toggle('is-active', match);
-      if (btn.hasAttribute('aria-pressed')) btn.setAttribute('aria-pressed', String(match));
-      if (btn.hasAttribute('aria-selected')) btn.setAttribute('aria-selected', String(match));
+      btn.setAttribute('aria-pressed', String(match));
       if (match && !sourceSvg) sourceSvg = btn.querySelector('svg');
     });
 
     document.querySelectorAll('[data-essential-dot]').forEach((dot) => {
-      const dotKey = dot.dataset.essentialDot;
-      const dotIdx = ESSENTIAL_KEYS.indexOf(dotKey);
-      const isCurrent = dotKey === key;
-      const isPassed = dotIdx >= 0 && dotIdx < stepIdx;
+      const isCurrent = dot.dataset.essentialDot === key;
       dot.classList.toggle('is-active', isCurrent);
-      dot.classList.toggle('is-passed', isPassed);
       dot.setAttribute('aria-current', String(isCurrent));
     });
 
     if (iconWrap) {
-      iconWrap.className = 'ess-spotlight-orb shrink-0';
-      iconWrap.style.setProperty('--ess-ring', data.accent || '#61BB46');
+      iconWrap.className = `ess8-panel-icon tone-${key}`;
       if (sourceSvg) {
-        const clone = sourceSvg.cloneNode(true);
-        clone.removeAttribute('class');
-        const idMap = {};
-        clone.querySelectorAll('[id]').forEach((node) => {
-          const oldId = node.getAttribute('id');
-          if (!oldId) return;
-          const newId = `spot-${oldId}`;
-          idMap[oldId] = newId;
-          node.setAttribute('id', newId);
-        });
-        if (Object.keys(idMap).length > 0) {
-          let serialized = clone.innerHTML;
-          Object.entries(idMap).forEach(([oldId, newId]) => {
-            serialized = serialized.split(`url(#${oldId})`).join(`url(#${newId})`);
-          });
-          clone.innerHTML = serialized;
-        }
-        iconWrap.replaceChildren(clone);
+        iconWrap.replaceChildren(sourceSvg.cloneNode(true));
       }
     }
 
-    if (detailEl) {
+    if (detailEl && animate) {
       detailEl.classList.remove('detail-animate');
       void detailEl.offsetWidth;
       detailEl.classList.add('detail-animate');
-    }
-
-    if (essSection) {
-      const isAuto = mode === 'auto' && !essUserInteracted && !prefersReducedMotion();
-      essSection.classList.remove('essentials-auto');
-      if (isAuto) {
-        void essSection.offsetWidth;
-        essSection.classList.add('essentials-auto');
-      }
     }
   }
 
   function initEssentials() {
     const essSection = document.getElementById('essentials');
-    const dome = document.querySelector('.essentials-dome');
-    const detailCard = document.getElementById('essential-detail');
-    const modePillEl = document.getElementById('essential-mode-pill');
-    let essInView = false;
-    let essHovering = false;
+    if (!essSection) return;
+    const stage = document.getElementById('ess8-stage');
+    const prevBtn = document.getElementById('ess8-prev');
+    const nextBtn = document.getElementById('ess8-next');
+    const seeInsideBtn = document.getElementById('essential-see-inside');
 
-    function stopCycle() {
+    let essTourDone = false;
+    let essTourPaused = false;
+    let essTourSteps = 0;
+
+    function stopTour(permanently = false) {
       clearInterval(essAutoTimer);
       essAutoTimer = null;
-      essSection?.classList.remove('essentials-auto');
+      if (permanently) {
+        essUserInteracted = true;
+        essTourDone = true;
+      }
     }
 
-    function startCycle() {
-      stopCycle();
-      if (essUserInteracted || essHovering || !essInView || prefersReducedMotion() || document.hidden) {
+    function startTour() {
+      if (essAutoTimer || essUserInteracted || essTourDone || essTourPaused || prefersReducedMotion() || document.hidden) {
         return;
       }
-      essSection?.classList.add('essentials-auto');
       essAutoTimer = setInterval(() => {
-        if (essUserInteracted || essHovering || !essInView) {
-          stopCycle();
+        if (essUserInteracted || essTourDone || essTourPaused) {
+          stopTour(false);
           return;
         }
         const nextIdx = (ESSENTIAL_KEYS.indexOf(activeEssential) + 1) % ESSENTIAL_KEYS.length;
-        setActiveEssential(ESSENTIAL_KEYS[nextIdx], 'auto');
-      }, 3200);
+        setActiveEssential(ESSENTIAL_KEYS[nextIdx], true);
+        essTourSteps += 1;
+        if (essTourSteps >= ESSENTIAL_KEYS.length - 1) {
+          stopTour(true);
+        }
+      }, 2500);
     }
 
-    // Hover preview + click selection on desktop dome orbs
-    document.querySelectorAll('.ess-dome [data-essential]').forEach((btn) => {
-      const preview = () => {
-        essHovering = true;
-        stopCycle();
-        setActiveEssential(btn.dataset.essential, 'hover');
-      };
-      btn.addEventListener('mouseenter', preview);
-      btn.addEventListener('focus', preview);
-    });
+    function stepEssential(delta) {
+      stopTour(true);
+      const count = ESSENTIAL_KEYS.length;
+      const idx = ESSENTIAL_KEYS.indexOf(activeEssential);
+      setActiveEssential(ESSENTIAL_KEYS[(idx + delta + count) % count], true);
+    }
 
-    // Click selection on dome orbs, mobile pills, and 7-segment dots
-    document.querySelectorAll('[data-essential]').forEach((btn) => {
+    document.querySelectorAll('.ess8-bead[data-essential]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        stopCycle();
-        setActiveEssential(btn.dataset.essential, 'pinned');
+        stopTour(true);
+        setActiveEssential(btn.dataset.essential, true);
       });
     });
 
     document.querySelectorAll('[data-essential-dot]').forEach((dot) => {
       dot.addEventListener('click', () => {
-        stopCycle();
-        setActiveEssential(dot.dataset.essentialDot, 'pinned');
+        stopTour(true);
+        setActiveEssential(dot.dataset.essentialDot, true);
       });
     });
 
-    // Leaving dome resumes tour (or returns cleanly to pinned essential)
-    if (dome) {
-      dome.addEventListener('mouseleave', () => {
-        essHovering = false;
-        if (essUserInteracted && pinnedEssential) {
-          setActiveEssential(pinnedEssential, 'pinned');
+    prevBtn?.addEventListener('click', () => stepEssential(-1));
+    nextBtn?.addEventListener('click', () => stepEssential(1));
+
+    seeInsideBtn?.addEventListener('click', () => {
+      stopTour(true);
+      const pillarKey = ESSENTIAL_INGREDIENT[activeEssential] || 'moringa';
+      if (typeof setActiveScoopPillar === 'function') {
+        setActiveScoopPillar(pillarKey);
+      }
+      scrollToId('scoop-science');
+    });
+
+    if (stage) {
+      const pause = () => {
+        essTourPaused = true;
+        stopTour(false);
+      };
+      const resume = () => {
+        essTourPaused = false;
+        if (!essUserInteracted && !essTourDone) startTour();
+      };
+      stage.addEventListener('mouseenter', pause);
+      stage.addEventListener('mouseleave', resume);
+      stage.addEventListener('focusin', pause);
+      stage.addEventListener('focusout', resume);
+    }
+
+    const memory = navigator.deviceMemory;
+    const allowIdleBob = !prefersReducedMotion() && (memory === undefined || memory > 2);
+
+    if (stage && 'IntersectionObserver' in window) {
+      const stageObs = new IntersectionObserver(([entry]) => {
+        if (allowIdleBob) {
+          stage.dataset.idle = entry.isIntersecting ? 'on' : 'off';
+        }
+        if (entry.isIntersecting) {
+          startTour();
         } else {
-          setActiveEssential(activeEssential, 'auto');
-          startCycle();
+          stopTour(false);
         }
       });
-    }
-
-    // Pause tour while reader hovers directly on the spotlight card
-    if (detailCard) {
-      detailCard.addEventListener('mouseenter', () => {
-        essHovering = true;
-        stopCycle();
-      });
-      detailCard.addEventListener('mouseleave', () => {
-        essHovering = false;
-        if (!essUserInteracted) {
-          setActiveEssential(activeEssential, 'auto');
-          startCycle();
-        }
-      });
-    }
-
-    // Clicking mode pill resumes auto-tour when pinned
-    modePillEl?.addEventListener('click', () => {
-      essUserInteracted = false;
-      pinnedEssential = null;
-      setActiveEssential(activeEssential, 'auto');
-      startCycle();
-    });
-
-    if (essSection && 'IntersectionObserver' in window) {
-      const obs = new IntersectionObserver(
-        ([entry]) => {
-          essInView = entry.isIntersecting;
-          if (essInView && !essUserInteracted) {
-            setActiveEssential(activeEssential, 'auto');
-            startCycle();
-          } else {
-            stopCycle();
-          }
-        },
-        { threshold: 0.2 }
-      );
-      obs.observe(essSection);
+      stageObs.observe(stage);
       document.addEventListener('visibilitychange', () => {
-        if (document.hidden) stopCycle();
-        else if (essInView && !essUserInteracted) startCycle();
+        if (document.hidden) stopTour(false);
+        else if (essSection && stage.dataset.idle === 'on') startTour();
       });
-    } else {
-      essInView = true;
-      setActiveEssential(activeEssential, 'auto');
-      startCycle();
+    } else if (essSection && allowIdleBob && stage) {
+      stage.dataset.idle = 'on';
     }
 
-    setActiveEssential(activeEssential, 'auto');
+    setActiveEssential(activeEssential, false);
   }
 
   /* ---------------------------------------------------------
@@ -1157,6 +1223,7 @@
 
   function initScoopSection() {
     const scoopSection = document.getElementById('scoop-science');
+    if (!scoopSection) return;
     const scoopOrbit = document.querySelector('.scoop-orbit');
     let autoTimer = null;
     let userLocked = false;
@@ -1350,9 +1417,9 @@
    * HOW IT WORKS: ANIMATED SVG RITUAL (k(t) 0 -> 5200ms)
    * --------------------------------------------------------- */
   const RITUAL_STEPS = [
-    { start: 400, end: 1900, desc: "One sachet is one day's serve, already measured." },
-    { start: 1900, end: 3400, desc: 'Mix it into a glass of 150\u2013200 ml milk.' },
-    { start: 3400, end: 5200, desc: 'Once a day.' },
+    { start: 400, end: 1900, desc: 'One pre-measured sachet holds a full day\u2019s clean nutrition \u2014 no scoops, no spills.' },
+    { start: 1900, end: 3400, desc: 'Mix effortlessly into 150\u2013200 ml of warm or chilled milk until smooth and velvety.' },
+    { start: 3400, end: 5200, desc: 'One delicious glass a day \u2014 turning everyday nutrition into a happy ritual they look forward to.' },
   ];
 
   const RITUAL_SWIRL_PTS = Array.from({ length: 121 }, (_, idx) => {
@@ -1708,7 +1775,7 @@
         kicker: "What's in every sachet",
         title: 'Nutrition facts',
         bodyHtml: `
-          <p>Calibrated by pediatric nutritionists for growing kids aged 3\u201312, with zero refined white sugar and zero preservatives.</p>
+          <p>Calibrated by paediatric nutritionists for growing kids aged 3\u201312, with zero refined white sugar and zero preservatives.</p>
           <div class="rounded-2xl bg-brand-cream/70 p-4 space-y-2 text-[16px]">
             <div class="flex justify-between border-b border-brand-line/60 pb-1.5"><span>Added Refined Sugar</span><strong class="text-brand-blue">0 g</strong></div>
             <div class="flex justify-between border-b border-brand-line/60 pb-1.5"><span>Prebiotic Fibre + Probiotics</span><strong class="text-brand-blue">1.5 g + 1B CFU</strong></div>
@@ -1716,7 +1783,7 @@
             <div class="flex justify-between border-b border-brand-line/60 pb-1.5"><span>Vegan Algal DHA (Omega-3)</span><strong class="text-brand-blue">40 mg</strong></div>
             <div class="flex justify-between"><span>Essential Vitamins &amp; Minerals</span><strong class="text-brand-blue">14 Bio-actives</strong></div>
           </div>
-          <p class="text-[15px] text-brand-muted">Mix 1 single-serve nitrogen-flushed sachet daily into 180 ml of warm or chilled milk.</p>
+          <p class="text-[15px] text-brand-muted">Mix 1 single-serve nitrogen-flushed sachet daily into 150\u2013200 ml of warm or chilled milk.</p>
         `,
       },
       triggerEl
@@ -1729,10 +1796,10 @@
         kicker: 'Why we built add8',
         title: 'Dr. Monisha Bakthavatsalam',
         bodyHtml: `
-          <p><strong>Pediatric Dental Surgeon, Food Technologist &amp; ICMR-funded researcher</strong> — and mom to 8-year-old Pugazhvi.</p>
-          <p>Every kids\u2019 drink mix on Indian supermarket shelves had 40\u201360% refined sugar or chalky synthetic premixes. So she spent two years building a single-serve superfood sachet parents don\u2019t have to second-guess.</p>
+          <p><strong>Paediatric Dental Surgeon, Food Technologist &amp; ICMR-funded researcher</strong> \u2014 and mom to 8-year-old Pugazhvi.</p>
+          <p>Every kids\u2019 drink mix on Indian supermarket shelves had 40\u201360% refined sugar or chalky synthetic premixes. So she spent two years building a single-serve superfood sachet parents never have to second-guess.</p>
           <ul class="list-disc pl-5 space-y-1.5 text-[16px]">
-            <li>Reviewed by add8\u2019s paediatrician-led council</li>
+            <li>Guided by add8\u2019s paediatrician-led Governing Council</li>
             <li>Batch-tested for purity, heavy metals &amp; label accuracy</li>
             <li>Zero refined sugar, zero artificial colours, zero preservatives</li>
           </ul>
@@ -1858,26 +1925,70 @@
     };
   }
 
-  function addToCart(productId, qty = 1, openCart = false) {
-    const existing = cart.find((item) => item.id === productId);
+  function scrollCartToHighlightedItem() {
+    const bodyEl = document.getElementById('cart-scroll-body');
+    if (!bodyEl) return;
+    const highlighted = bodyEl.querySelector('.cart-item-highlight');
+    const behavior = prefersReducedMotion() ? 'auto' : 'smooth';
+    if (highlighted) {
+      highlighted.scrollIntoView({ behavior, block: 'nearest' });
+    } else {
+      bodyEl.scrollTo({ top: 0, behavior });
+    }
+  }
+
+  function scheduleOpenCartDrawer(highlightKey, triggerEl = null, delayMs = 280) {
+    clearTimeout(cartOpenTimer);
+    cartOpenTimer = null;
+    const isAlreadyOpen = Boolean(cartDrawer && cartDrawer.classList.contains('is-open'));
+    const wait = prefersReducedMotion() || isAlreadyOpen ? 0 : delayMs;
+
+    const openNow = () => {
+      cartOpenTimer = null;
+      lastAddedCartKey = highlightKey || null;
+      renderCart();
+      if (cartDrawer && !cartDrawer.classList.contains('is-open')) {
+        openOverlay(cartDrawer, triggerEl);
+      }
+      requestAnimationFrame(() => scrollCartToHighlightedItem());
+    };
+
+    if (wait === 0) {
+      openNow();
+    } else {
+      cartOpenTimer = setTimeout(openNow, wait);
+    }
+  }
+
+  function addToCart(productId, qty = 1, openCart = true, props = null, triggerEl = null, openDelayMs = 280) {
+    const propKey = props ? JSON.stringify(props) : '';
+    const existing = cart.find(
+      (item) => item.id === productId && (item.propKey || '') === propKey
+    );
     if (existing) existing.qty += qty;
-    else cart.push({ id: productId, qty });
+    else cart.push(props ? { id: productId, qty, props, propKey } : { id: productId, qty });
 
     saveJSON(CART_STORAGE_KEY, cart);
     renderCart();
 
     const p = getProductById(productId);
     showToast(`Added ${p.flavour} ${p.name} to cart`);
-    if (openCart) openOverlay(cartDrawer);
+    if (openCart) {
+      scheduleOpenCartDrawer(`${productId}|${propKey}`, triggerEl, openDelayMs);
+    }
   }
 
-  function updateCartQty(productId, delta) {
-    const idx = cart.findIndex((i) => i.id === productId);
-    if (idx === -1) return;
+  function updateCartQtyByIdx(idx, delta) {
+    if (idx < 0 || idx >= cart.length) return;
     cart[idx].qty += delta;
     if (cart[idx].qty <= 0) cart.splice(idx, 1);
     saveJSON(CART_STORAGE_KEY, cart);
     renderCart();
+  }
+
+  function updateCartQty(productId, delta) {
+    const idx = cart.findIndex((i) => i.id === productId);
+    updateCartQtyByIdx(idx, delta);
   }
 
   function applyCouponCode(rawCode, feedbackId = 'cart-coupon-feedback') {
@@ -1937,6 +2048,7 @@
     if (!container) return;
 
     if (isEmpty) {
+      setCartBillExpanded(false);
       container.innerHTML = `<div class="rounded-[24px] bg-brand-cream/60 px-6 py-10 text-center">
         <p class="font-arco text-[20px] text-brand-blue">Your cart is empty</p>
         <p class="mt-2 text-[17px] text-brand-brown">Pick a flavour to get started.</p>
@@ -1969,26 +2081,37 @@
 
     // Cart items
     container.innerHTML = `<div class="space-y-3">${cart
-      .map((entry) => {
+      .map((entry, idx) => {
         const p = getProductById(entry.id);
-        return `<div class="flex items-center gap-3 rounded-[20px] border border-brand-line/70 bg-white p-3">
+        const packedLabel = entry.props?.packedFor ? `Packed for ${escapeHtml(entry.props.packedFor)}` : '';
+        const goalLabel = entry.props?.goal ? escapeHtml(entry.props.goal) : '';
+        const metaTag = [packedLabel, goalLabel].filter(Boolean).join(' \u00B7 ');
+        const itemKey = `${entry.id}|${entry.propKey || ''}`;
+        const highlightClass = lastAddedCartKey && itemKey === lastAddedCartKey ? ' cart-item-highlight' : '';
+        return `<div class="flex items-center gap-3 rounded-[20px] border border-brand-line/70 bg-white p-3${highlightClass}">
           <img src="${p.image}" alt="${p.flavour}" width="56" height="56" class="size-14 shrink-0 rounded-2xl bg-brand-cream p-1 object-contain" />
           <div class="min-w-0 flex-1">
             <h4 class="text-[16px] leading-tight text-brand-blue truncate">${p.flavour} ${p.name}</h4>
             <p class="text-[13px] text-brand-muted truncate">${p.audience}</p>
+            ${metaTag ? `<span class="mt-1 inline-block rounded-full bg-[#DFDEEF] px-2 py-0.5 text-[11px] leading-tight text-[#342C80]">${metaTag}</span>` : ''}
             <p class="mt-1 text-[16px] text-brand-blue tabular-nums">${formatINR(p.price * entry.qty)} <span class="text-[13px] text-brand-muted line-through">${formatINR((p.mrp || p.price) * entry.qty)}</span></p>
           </div>
           <div class="flex h-10 items-center rounded-full border border-brand-line bg-brand-paper px-1">
-            <button type="button" data-cart-minus="${p.id}" aria-label="Decrease quantity" class="grid size-8 place-items-center rounded-full hover:bg-brand-cream text-[18px]">\u2212</button>
+            <button type="button" data-cart-minus="${idx}" aria-label="Decrease quantity" class="grid size-8 place-items-center rounded-full hover:bg-brand-cream text-[18px]">\u2212</button>
             <span class="w-6 text-center text-[15px] tabular-nums">${entry.qty}</span>
-            <button type="button" data-cart-plus="${p.id}" aria-label="Increase quantity" class="grid size-8 place-items-center rounded-full hover:bg-brand-cream text-[18px]">+</button>
+            <button type="button" data-cart-plus="${idx}" aria-label="Increase quantity" class="grid size-8 place-items-center rounded-full hover:bg-brand-cream text-[18px]">+</button>
           </div>
         </div>`;
       })
       .join('')}</div>`;
+    lastAddedCartKey = null;
 
-    container.querySelectorAll('[data-cart-minus]').forEach((b) => b.addEventListener('click', () => updateCartQty(b.dataset.cartMinus, -1)));
-    container.querySelectorAll('[data-cart-plus]').forEach((b) => b.addEventListener('click', () => updateCartQty(b.dataset.cartPlus, 1)));
+    container.querySelectorAll('[data-cart-minus]').forEach((b) =>
+      b.addEventListener('click', () => updateCartQtyByIdx(Number(b.dataset.cartMinus), -1))
+    );
+    container.querySelectorAll('[data-cart-plus]').forEach((b) =>
+      b.addEventListener('click', () => updateCartQtyByIdx(Number(b.dataset.cartPlus), 1))
+    );
 
     // Upsells
     const upsellTrack = document.getElementById('cart-upsell-track');
@@ -2010,7 +2133,7 @@
         </div>`
       ).join('');
       upsellTrack.querySelectorAll('[data-add-upsell]').forEach((b) => {
-        b.addEventListener('click', () => addToCart(b.dataset.addUpsell, 1));
+        b.addEventListener('click', () => addToCart(b.dataset.addUpsell, 1, true));
       });
     }
 
@@ -2094,6 +2217,10 @@
       openOverlay(cartDrawer, e.currentTarget);
     });
     document.getElementById('cart-close-btn')?.addEventListener('click', () => closeAllOverlays(true));
+    document.getElementById('cart-bill-toggle')?.addEventListener('click', () => {
+      setCartBillExpanded(!cartBillExpanded);
+    });
+    setCartBillExpanded(false);
 
     document.querySelectorAll('[data-pack-option]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -2113,11 +2240,16 @@
       syncQuickShopUI();
     });
 
-    document.getElementById('add-to-cart-btn')?.addEventListener('click', () => {
+    document.getElementById('add-to-cart-btn')?.addEventListener('click', (e) => {
+      const btn = e.currentTarget;
       const pack = PACK_CATALOG[selectedPack] || PACK_CATALOG[30];
-      addToCart(pack.id, quickShopQty, true);
+      btn.textContent = 'Added to cart \u2713';
+      addToCart(pack.id, quickShopQty, true, null, btn, 240);
       quickShopQty = 1;
-      syncQuickShopUI();
+      clearTimeout(btn._resetTimer);
+      btn._resetTimer = setTimeout(() => {
+        syncQuickShopUI();
+      }, prefersReducedMotion() ? 0 : 260);
     });
 
     document.getElementById('cart-coupon-apply-btn')?.addEventListener('click', () => {
@@ -2185,7 +2317,8 @@
 
     function markRevealed(el) {
       el.classList.add('is-visible');
-      setTimeout(() => el.classList.add('is-settled'), 550);
+      const settleMs = el.id === 'essentials' ? 1300 : 550;
+      setTimeout(() => el.classList.add('is-settled'), settleMs);
     }
 
     if (!('IntersectionObserver' in window) || prefersReducedMotion()) {
@@ -2231,6 +2364,317 @@
   }
 
   /* ---------------------------------------------------------
+   * THE CLEAN SWAP & CURATED ROUTINE BUILDER (SHOPIFY BASIC NATIVE)
+   * --------------------------------------------------------- */
+  function initRoutineStudio() {
+    const section = document.getElementById('routine-studio');
+    if (!section) return;
+
+    const PLANS = {
+      starter: { label: 'Starter', count: 1 },
+      duo: { label: 'Tasting Duo', count: 2 },
+      trio: { label: 'Family Trio', count: 3 },
+    };
+
+    const ALL_FLAVOURS = ['chocolate', 'vanilla', 'strawberry'];
+
+    const HORIZON_INSIGHTS = {
+      1: 'Just one sachet replaces ~2\u00BC teaspoons of refined sugar with moringa, amla, algal DHA and active probiotics.',
+      30: 'Switching for just 30 mornings keeps over a quarter-kilo of refined white sugar out of your child\u2019s diet \u2014 while adding daily Indian superfoods and omega-3 DHA.',
+      90: 'One school term (90 days) avoids ~810 g of white sugar while delivering 22.5 g of superfood greens and 3.6 g of pure vegetarian DHA.',
+      365: 'Over a full growing year, one daily swap eliminates more than 3.2 kg of refined white sugar \u2014 replaced by 365 billion probiotics and whole-food micronutrients.',
+    };
+
+    const state = {
+      horizon: 30,
+      ageGroup: '3-7',
+      plan: 'duo',
+      selectedFlavours: ['chocolate', 'vanilla'],
+    };
+
+    const usualSugarEl = document.getElementById('swap-usual-sugar');
+    const usualSpoonsEl = document.getElementById('swap-usual-spoons');
+    const cubesGridEl = document.getElementById('swap-cubes-grid');
+    const superfoodEl = document.getElementById('swap-stat-superfood');
+    const dhaEl = document.getElementById('swap-stat-dha');
+    const probioticsEl = document.getElementById('swap-stat-probiotics');
+    const fibreEl = document.getElementById('swap-stat-fibre');
+    const insightEl = document.getElementById('swap-insight-text');
+
+    const flavourHintEl = document.getElementById('studio-flavour-hint');
+    const totalPayableEl = document.getElementById('studio-total-payable');
+    const totalMrpEl = document.getElementById('studio-total-mrp');
+    const metaSummaryEl = document.getElementById('studio-meta-summary');
+    const addBoxBtn = document.getElementById('studio-add-box-btn');
+
+    function formatGrams(mgTotal) {
+      if (mgTotal >= 1000) {
+        const g = mgTotal / 1000;
+        return Number.isInteger(g) ? `${g.toLocaleString('en-IN')} g` : `${g.toFixed(1)} g`;
+      }
+      return `${mgTotal.toLocaleString('en-IN')} mg`;
+    }
+
+    function renderComparator() {
+      const days = Number(state.horizon) || 30;
+      const sugarGrams = days * 9;
+      const tsp = Math.max(2, Math.round(sugarGrams / 4));
+
+      section.querySelectorAll('[data-swap-horizon]').forEach((btn) => {
+        const active = Number(btn.dataset.swapHorizon) === days;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      if (usualSugarEl) {
+        usualSugarEl.textContent =
+          sugarGrams >= 1000 ? `${(sugarGrams / 1000).toFixed(2)} kg` : `${sugarGrams.toLocaleString('en-IN')} g`;
+      }
+      if (usualSpoonsEl) {
+        usualSpoonsEl.textContent = `~${tsp.toLocaleString('en-IN')} tsp refined white sugar`;
+      }
+
+      if (cubesGridEl) {
+        const cubeCount = days === 1 ? 2 : days === 30 ? 6 : days === 90 ? 9 : 12;
+        cubesGridEl.innerHTML = Array.from({ length: cubeCount }, (_, idx) =>
+          `<span class="swap-cube" style="--cube-i:${idx}"></span>`
+        ).join('');
+      }
+
+      if (superfoodEl) superfoodEl.textContent = formatGrams(days * 250);
+      if (dhaEl) {
+        const dhaMg = days * 40;
+        dhaEl.textContent = dhaMg >= 10000 ? `${(dhaMg / 1000).toFixed(1)} g` : `${dhaMg.toLocaleString('en-IN')} mg`;
+      }
+      if (probioticsEl) probioticsEl.textContent = `${days.toLocaleString('en-IN')}B CFU`;
+      if (fibreEl) {
+        const fibreG = days * 1.5;
+        fibreEl.textContent = Number.isInteger(fibreG) ? `${fibreG.toLocaleString('en-IN')} g` : `${fibreG.toFixed(1)} g`;
+      }
+      if (insightEl) {
+        insightEl.textContent = HORIZON_INSIGHTS[days] || HORIZON_INSIGHTS[30];
+      }
+    }
+
+    function computeRoutinePricing() {
+      const planCfg = PLANS[state.plan] || PLANS.duo;
+      const unitPrice = state.ageGroup === '8-12' ? 1299 : 749;
+      const unitMrp = state.ageGroup === '8-12' ? 1499 : 849;
+      const unitSachets = state.ageGroup === '8-12' ? 30 : 15;
+      const count = planCfg.count;
+      const totalSelling = count * unitPrice;
+      const totalMrp = count * unitMrp;
+      const bundleDiscount = totalSelling >= 1799 ? Math.round(totalSelling * 0.05) : 0;
+      const afterBundle = totalSelling - bundleDiscount;
+
+      let bestCode = 'ADD8FIRST';
+      let couponDiscount = Math.min(250, Math.round(afterBundle * 0.1));
+      if (totalSelling >= 1799) {
+        bestCode = 'GROW20';
+        couponDiscount = Math.min(500, Math.round(afterBundle * 0.2));
+      } else if (totalSelling >= 1199) {
+        bestCode = 'SUPER150';
+        couponDiscount = 150;
+      }
+
+      const payable = Math.max(0, afterBundle - couponDiscount);
+      const totalSaved = Math.max(0, totalMrp - payable);
+
+      return {
+        planCfg,
+        unitSachets,
+        count,
+        totalSelling,
+        totalMrp,
+        bestCode,
+        payable,
+        totalSaved,
+      };
+    }
+
+    function renderBuilder() {
+      const pricing = computeRoutinePricing();
+
+      section.querySelectorAll('[data-studio-age]').forEach((btn) => {
+        const active = btn.dataset.studioAge === state.ageGroup;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      const base = pricing.unitSachets;
+      section.querySelectorAll('[data-swap-sachets]').forEach((el) => { el.textContent = `${base} sachets`; });
+      section.querySelectorAll('[data-swap-sachets-2]').forEach((el) => { el.textContent = `${base * 2} sachets`; });
+      section.querySelectorAll('[data-swap-sachets-3]').forEach((el) => { el.textContent = `${base * 3} sachets`; });
+      section.querySelectorAll('[data-swap-starter-perk]').forEach((el) => {
+        el.textContent = state.ageGroup === '8-12' ? '13% off + Free Ship' : '12% off + Code';
+      });
+
+      section.querySelectorAll('[data-studio-plan]').forEach((btn) => {
+        const active = btn.dataset.studioPlan === state.plan;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      if (flavourHintEl) {
+        flavourHintEl.textContent =
+          pricing.count === 1
+            ? 'Select 1 flavour'
+            : pricing.count === 2
+              ? 'Select any 2 flavours'
+              : 'All 3 flavours included';
+      }
+
+      const selectedSet = new Set(state.selectedFlavours);
+      section.querySelectorAll('[data-studio-flavour]').forEach((btn) => {
+        const isSel = selectedSet.has(btn.dataset.studioFlavour);
+        btn.classList.toggle('is-selected', isSel);
+        btn.setAttribute('aria-pressed', String(isSel));
+      });
+
+      if (totalPayableEl) totalPayableEl.textContent = formatINR(pricing.payable);
+      if (totalMrpEl) {
+        totalMrpEl.textContent = formatINR(pricing.totalMrp);
+        totalMrpEl.classList.toggle('hidden', pricing.totalMrp <= pricing.payable);
+      }
+      if (metaSummaryEl) {
+        const freeShip = pricing.totalSelling >= 999 ? ' + Free Delivery' : '';
+        metaSummaryEl.textContent = `Save ${formatINR(pricing.totalSaved)} \u00B7 ${pricing.bestCode}${freeShip}`;
+      }
+      if (addBoxBtn) {
+        addBoxBtn.textContent = `Add ${pricing.planCfg.label} to Cart \u2192`;
+      }
+    }
+
+    section.querySelectorAll('[data-swap-horizon]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.horizon = Number(btn.dataset.swapHorizon) || 30;
+        renderComparator();
+      });
+    });
+
+    section.querySelectorAll('[data-studio-age]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.ageGroup = btn.dataset.studioAge;
+        renderBuilder();
+      });
+    });
+
+    section.querySelectorAll('[data-studio-plan]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextPlan = btn.dataset.studioPlan;
+        state.plan = nextPlan;
+        const targetCount = (PLANS[nextPlan] || PLANS.duo).count;
+        if (targetCount === 3) {
+          state.selectedFlavours = [...ALL_FLAVOURS];
+        } else if (targetCount === 2) {
+          if (state.selectedFlavours.length < 2) {
+            const fill = ALL_FLAVOURS.find((f) => !state.selectedFlavours.includes(f));
+            if (fill) state.selectedFlavours.push(fill);
+          } else if (state.selectedFlavours.length > 2) {
+            state.selectedFlavours = state.selectedFlavours.slice(0, 2);
+          }
+        } else {
+          state.selectedFlavours = [state.selectedFlavours[0] || 'chocolate'];
+        }
+        renderBuilder();
+      });
+    });
+
+    section.querySelectorAll('[data-studio-flavour]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const picked = btn.dataset.studioFlavour;
+        const targetCount = (PLANS[state.plan] || PLANS.duo).count;
+
+        if (targetCount === 3) {
+          state.selectedFlavours = [...ALL_FLAVOURS];
+        } else if (targetCount === 1) {
+          state.selectedFlavours = [picked];
+        } else {
+          if (!state.selectedFlavours.includes(picked)) {
+            state.selectedFlavours = [state.selectedFlavours[1] || state.selectedFlavours[0], picked].slice(-2);
+          }
+        }
+        renderBuilder();
+      });
+    });
+
+    if (addBoxBtn) {
+      addBoxBtn.addEventListener('click', async () => {
+        const pricing = computeRoutinePricing();
+        const ageLabel = state.ageGroup === '8-12' ? '8\u201312 yrs' : '3\u20137 yrs';
+        const props = {
+          goal: pricing.planCfg.label,
+          ageStage: ageLabel,
+        };
+
+        const chosen = state.selectedFlavours.map((flavourKey) => ({
+          productId: `add8-superfood-${flavourKey}-${state.ageGroup}`,
+          qty: 1,
+          shopifyProperties: {
+            'Age Stage': ageLabel,
+            'Routine Plan': pricing.planCfg.label,
+          },
+        }));
+
+        if (window.ADD8_SHOPIFY_BRIDGE && window.ADD8_SHOPIFY_BRIDGE.isShopifyRuntime()) {
+          addBoxBtn.disabled = true;
+          try {
+            await window.ADD8_SHOPIFY_BRIDGE.addItems(chosen, pricing.bestCode);
+            return;
+          } catch {
+            addBoxBtn.disabled = false;
+          }
+        }
+
+        chosen.forEach((entry) => addToCart(entry.productId, entry.qty, false, props));
+        const firstKey = chosen.length ? `${chosen[0].productId}|${JSON.stringify(props)}` : null;
+
+        if (pricing.bestCode) {
+          appliedCouponCode = pricing.bestCode;
+          saveJSON(COUPON_STORAGE_KEY, appliedCouponCode);
+        }
+        renderCart();
+        showToast(`Added your ${pricing.planCfg.label} (${pricing.bestCode} applied)`);
+        addBoxBtn.textContent = 'Added to cart \u2713';
+        clearTimeout(addBoxBtn._resetTimer);
+        addBoxBtn._resetTimer = setTimeout(() => {
+          renderBuilder();
+        }, 1200);
+        scheduleOpenCartDrawer(firstKey, addBoxBtn, 280);
+      });
+    }
+
+    renderComparator();
+    renderBuilder();
+  }
+
+  /* ---------------------------------------------------------
+   * SHARED STOREFRONT API (used by product.html / pdp.js)
+   * --------------------------------------------------------- */
+  window.ADD8_STORE = {
+    getProducts: () => products,
+    getProductById,
+    addToCart,
+    scheduleOpenCartDrawer,
+    openCartDrawer: (triggerEl = null) => {
+      renderCart();
+      openOverlay(cartDrawer, triggerEl);
+    },
+    openNutritionModal,
+    openFounderModal,
+    openScoopModal,
+    showToast,
+    formatINR,
+    applyCouponCode,
+    getCoupons: () => COUPONS,
+    setActiveCoupon: (code) => {
+      appliedCouponCode = code || null;
+      saveJSON(COUPON_STORAGE_KEY, appliedCouponCode);
+      renderCart();
+    },
+  };
+
+  /* ---------------------------------------------------------
    * BOOT
    * --------------------------------------------------------- */
   document.addEventListener('DOMContentLoaded', () => {
@@ -2240,6 +2684,7 @@
     initEssentials();
     initScoopSection();
     initRitualSection();
+    initRoutineStudio();
     initModals();
     initCartAndShop();
     initFormsAndReveals();

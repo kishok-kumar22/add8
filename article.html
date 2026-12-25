@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en" data-categories-enabled="false">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- Shopify Liquid: <title>{{ article.title }} — {{ shop.name }}</title> -->
+  <title>Article — The add8 Journal</title>
+  <meta name="description" content="Paediatrician-reviewed parenting and nutrition guides from The add8 Journal." />
+  <link rel="icon" type="image/svg+xml" href="assets/add8-mark.svg?v=2" />
+
+  <link rel="preload" as="image" href="assets/add8-logo.svg" />
+
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              blue: '#342C80',
+              green: '#61BB46',
+              cream: '#EDE2B8',
+              custard: '#FDF49B',
+              milk: '#DFDEEF',
+              aqua: '#A3D6D9',
+              brown: '#66322C',
+              paper: '#FAF8F0',
+              line: '#D3D0DC',
+              muted: '#676477',
+              berry: '#CD1F4C',
+              grape: '#D5BBDA',
+            },
+          },
+          fontFamily: {
+            arco: ['ARCO', 'sans-serif'],
+            display: ['Patrick Hand', 'cursive', 'sans-serif'],
+            hand: ['Patrick Hand', 'cursive', 'sans-serif'],
+            body: ['Patrick Hand', 'cursive', 'sans-serif'],
+            ui: ['Patrick Hand', 'cursive', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css?v=48" />
+</head>
+<body class="bg-[#FAF8F0] text-[#342C80] antialiased overflow-x-clip">
+  <!-- Reading Progress Bar -->
+  <div id="article-read-progress" class="article-read-progress" aria-hidden="true"></div>
+
+  <!-- 1. STICKY PILL NAVBAR (Shared -> sections/header.liquid) -->
+  <header id="site-header" class="sticky top-0 z-40 lg:h-[82px] pt-2.5 pb-1 px-2.5 sm:px-6 lg:px-4 pointer-events-none">
+    <div class="pointer-events-auto">
+      <div id="nav-pill-bar" class="nav-pill-bar nav-enter mx-auto bg-[#FAF8F0]/95 backdrop-blur-md rounded-full pl-4 pr-1.5 lg:pl-6 lg:pr-2 h-[58px] flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-2 border border-[#D3D0DC]">
+        <a aria-label="add8 Home" class="flex items-center justify-self-start shrink-0 rounded-lg transition hover:scale-[1.03] press" href="index.html#home">
+          <img src="assets/add8-logo.svg" alt="add8" width="125" height="47" class="h-[26px] lg:h-[30px] w-auto block shrink-0" />
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-0.5">
+          <div class="relative" id="desktop-shop-wrapper">
+            <button id="desktop-shop-btn" type="button" aria-expanded="false" aria-haspopup="true"
+              class="whitespace-nowrap px-3 xl:px-3.5 py-2 rounded-full text-[18px] xl:text-[19px] text-[#342C80] hover:bg-[#DFDEEF] transition flex items-center gap-1">
+              <span>Shop</span>
+              <svg id="desktop-shop-chevron" class="w-3.5 h-3.5 transition-transform" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="m6 8 4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <div id="desktop-shop-menu" role="menu" aria-label="Shop Pack Options" inert
+              class="desktop-dropdown absolute left-0 top-full mt-2 w-72 bg-[#FAF8F0] rounded-[20px] border border-[#D3D0DC] p-2 z-50">
+              <a role="menuitem" href="product.html?id=add8-superfood-chocolate-3-7"
+                class="w-full text-left px-3 py-2.5 rounded-[14px] hover:bg-[#EDE2B8]/60 transition flex items-center justify-between">
+                <div>
+                  <div class="text-[18px] leading-tight text-[#342C80]">15-day trial pack</div>
+                  <div class="text-[15px] text-[#66322C]">15 sachets · 3–7 yrs</div>
+                </div>
+                <span class="text-[19px] text-[#342C80]">₹749</span>
+              </a>
+              <a role="menuitem" href="product.html?id=add8-superfood-chocolate-8-12"
+                class="w-full text-left px-3 py-2.5 rounded-[14px] hover:bg-[#EDE2B8]/60 transition flex items-center justify-between mt-1">
+                <div>
+                  <div class="text-[18px] leading-tight text-[#342C80] flex items-center gap-1.5">
+                    <span>30-day pack</span>
+                    <span class="px-2 rounded-full bg-[#CD1F4C] text-[#FDF49B] text-[13px]">Best</span>
+                  </div>
+                  <div class="text-[15px] text-[#66322C]">30 sachets · 8–12 yrs</div>
+                </div>
+                <span class="text-[19px] text-[#342C80]">₹1,299</span>
+              </a>
+            </div>
+          </div>
+
+          <a class="whitespace-nowrap px-3 xl:px-3.5 py-2 rounded-full text-[18px] xl:text-[19px] transition text-[#342C80] hover:bg-[#DFDEEF]" href="index.html#essentials">7 essentials</a>
+          <a class="whitespace-nowrap px-3 xl:px-3.5 py-2 rounded-full text-[18px] xl:text-[19px] transition text-[#342C80] hover:bg-[#DFDEEF]" href="index.html#ingredients">Ingredients</a>
+          <a class="whitespace-nowrap px-3 xl:px-3.5 py-2 rounded-full text-[18px] xl:text-[19px] transition text-[#342C80] hover:bg-[#DFDEEF]" href="our-story.html">Our story</a>
+          <a class="whitespace-nowrap px-3 xl:px-3.5 py-2 rounded-full text-[18px] xl:text-[19px] transition bg-[#342C80] text-[#FDF49B]" href="blog.html" aria-current="page">Blog</a>
+          <a class="whitespace-nowrap px-3 xl:px-3.5 py-2 rounded-full text-[18px] xl:text-[19px] transition text-[#342C80] hover:bg-[#DFDEEF]" href="index.html#faqs">FAQs</a>
+        </nav>
+
+        <div class="flex items-center justify-self-end gap-0.5 shrink-0">
+          <button type="button" data-open-shop
+            class="btn-arrow order-first lg:order-last mr-0.5 lg:mr-0 lg:ml-1 h-10 lg:h-11 px-3.5 lg:px-5 rounded-full bg-[#61BB46] hover:bg-[#342C80] text-[#342C80] hover:text-[#FDF49B] text-[17px] lg:text-[19px] press transition flex items-center gap-1.5 whitespace-nowrap">
+            <span>Shop now</span>
+            <svg class="hidden lg:block w-[15px] h-[15px]" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 10h12M11 5l5 5-5 5" />
+            </svg>
+          </button>
+
+          <button id="cart-open-btn" type="button" aria-label="Open shopping cart"
+            class="relative w-11 h-11 rounded-full flex items-center justify-center text-[#342C80] hover:bg-[#DFDEEF] press transition shrink-0">
+            <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="20" r="1.4" />
+              <circle cx="18" cy="20" r="1.4" />
+              <path d="M2.5 3.5h2.6l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h9.3a1.5 1.5 0 0 0 1.4-1.1l1.5-6.8H6.2" />
+            </svg>
+            <span id="cart-badge" class="hidden absolute top-0.5 right-0 min-w-[18px] h-[18px] px-1 rounded-full bg-[#61BB46] text-[#342C80] text-[13px] leading-none flex items-center justify-center">0</span>
+          </button>
+
+          <button id="menu-open-btn" type="button" aria-label="Open navigation menu"
+            class="lg:hidden w-11 h-11 rounded-full flex items-center justify-center text-[#342C80] hover:bg-[#DFDEEF] press transition shrink-0">
+            <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h11" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Shopify Liquid Blueprint: sections/main-article.liquid -->
+  <main id="article-main" data-shopify-section="main-article">
+    <!-- 2. BREADCRUMB -->
+    <nav aria-label="Breadcrumb" class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-10 pt-5 pb-2">
+      <ol class="flex flex-wrap items-center gap-1.5 text-[15px] text-brand-muted">
+        <li><a href="index.html" class="hover:text-brand-blue transition-colors">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="blog.html" class="hover:text-brand-blue transition-colors">Blog</a></li>
+        <li aria-hidden="true">/</li>
+        <li id="article-breadcrumb-title" class="text-brand-blue truncate max-w-[260px] sm:max-w-[440px]" aria-current="page">Article</li>
+      </ol>
+    </nav>
+
+    <!-- 3. ARTICLE HEADER (article.tags, article.title, article.excerpt, article.author, article.published_at) -->
+    <header class="max-w-[920px] mx-auto px-4 sm:px-6 lg:px-10 pt-4 pb-6 text-center">
+      <div id="article-tags" data-shopify-field="article.tags" class="flex flex-wrap items-center justify-center gap-2"></div>
+
+      <!-- Shopify Liquid: {{ article.title }} -->
+      <h1 id="article-title" data-shopify-field="article.title" class="mt-4 font-arco text-[clamp(1.75rem,3.8vw,2.9rem)] text-brand-blue leading-[1.08] [text-wrap:balance]">
+        Loading article…
+      </h1>
+
+      <!-- Shopify Liquid: {{ article.excerpt }} -->
+      <p id="article-excerpt" data-shopify-field="article.excerpt" class="mt-3 text-[19px] sm:text-[21px] text-brand-brown max-w-[54ch] mx-auto leading-[1.38]"></p>
+
+      <!-- Author, Date, Read Time + Share -->
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[15px] text-brand-muted">
+        <span>By <strong id="article-author" data-shopify-field="article.author" class="text-brand-blue font-normal">add8 Team</strong></span>
+        <span aria-hidden="true">•</span>
+        <time id="article-date" data-shopify-field="article.published_at"></time>
+        <span aria-hidden="true">•</span>
+        <span id="article-read-time">4 min read</span>
+        <button id="article-share-btn" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-brand-milk hover:bg-brand-custard px-3.5 py-1 text-[14px] text-brand-blue transition press cursor-pointer">
+          <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+          <span>Share</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 4. HERO IMAGE (Shopify Liquid: {{ article.image | image_url: width: 1400 }}) -->
+    <div class="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-10 pb-8 lg:pb-12">
+      <div class="rounded-[28px] sm:rounded-[34px] overflow-hidden border-2 border-brand-cream bg-brand-cream aspect-[16/9] max-h-[520px] w-full shadow-md shadow-brand-blue/5">
+        <img id="article-hero-img" data-shopify-field="article.image" src="assets/hero-kids-product.webp" alt="" width="1100" height="620" class="w-full h-full object-cover object-top" />
+      </div>
+    </div>
+
+    <!-- 5. 2-COLUMN READING BODY + STICKY SIDEBAR -->
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-10 pb-12 lg:pb-16 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_330px] gap-10 lg:gap-12 items-start">
+      <!-- Main Rich-Text Body (Shopify Liquid: {{ article.content }}) -->
+      <div class="min-w-0">
+        <article id="article-content" data-shopify-field="article.content" class="blog-prose bg-white rounded-[28px] border border-brand-line/80 p-5 sm:p-8 lg:p-10 shadow-sm"></article>
+
+        <!-- Bottom Clickable Tags (Shopify Liquid: article.tags) -->
+        <div class="mt-6 flex flex-wrap items-center gap-2">
+          <span class="text-[15px] text-brand-muted">Tagged:</span>
+          <div id="article-footer-tags" data-shopify-field="article.tags" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Author Bio Card (Shopify Liquid: article.author) -->
+        <div id="article-author-card" class="mt-6 rounded-[24px] bg-brand-cream/55 border border-brand-cream p-5 sm:p-6 flex items-start gap-4">
+          <div id="article-author-avatar" class="grid size-14 shrink-0 place-items-center rounded-full bg-brand-blue text-brand-custard font-arco text-[18px]">DM</div>
+          <div class="min-w-0">
+            <p class="text-[13px] text-brand-muted uppercase tracking-wide">Written by</p>
+            <h2 id="article-author-bio-name" data-shopify-field="article.author" class="text-[20px] text-brand-blue leading-tight mt-0.5">Dr. Monisha Bakthavatsalam</h2>
+            <p class="mt-1.5 text-[15px] text-brand-muted leading-snug">Reviewed by the add8 Paediatric Nutrition Team — honest, practical guides for growing kids.</p>
+          </div>
+        </div>
+
+        <!-- Prev / Next Article Navigation (blog.previous_article / blog.next_article) -->
+        <nav id="article-prev-next" aria-label="Article navigation" class="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4"></nav>
+      </div>
+
+      <!-- Sticky Right Sidebar: Shoppable Featured Product -->
+      <aside class="lg:sticky lg:top-[100px] space-y-5 min-w-0">
+        <div id="article-shop-card" data-shopify-setting="section.settings.featured_product" class="rounded-[24px] bg-brand-blue text-brand-cream p-5 space-y-3.5"></div>
+      </aside>
+    </div>
+
+    <!-- 6. RELATED ARTICLES -->
+    <section class="bg-brand-cream/45 border-t border-brand-cream py-12 lg:py-16">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-7">
+          <div>
+            <p class="text-[16px] text-brand-brown">Keep reading</p>
+            <h2 class="font-arco text-[clamp(1.5rem,2.6vw,2.1rem)] text-brand-blue mt-0.5">More from The add8 Journal</h2>
+          </div>
+          <a href="blog.html" class="text-[17px] text-brand-blue underline decoration-brand-green decoration-2 underline-offset-4 hover:text-brand-green transition-colors">View all articles →</a>
+        </div>
+        <div id="article-related" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SHARED FOOTER -->
+  <footer class="relative overflow-clip bg-brand-blue pt-11 pb-[88px] text-[19px] leading-[1.2] text-brand-cream [font-synthesis:none] lg:pt-12 lg:pb-[72px]">
+    <div class="relative z-10 mx-auto max-w-[1440px] px-5 lg:px-10">
+      <div class="grid gap-9 lg:grid-cols-[minmax(0,3fr)_minmax(0,6fr)_minmax(0,3.2fr)] lg:gap-0">
+        <div class="lg:pr-8">
+          <img src="assets/add8-logo-light.svg" alt="add8" width="117" height="44" class="block h-11 w-auto" />
+          <p class="mt-2.5 text-[22px]">Growing healthy, growing happy — one glass at a time.</p>
+        </div>
+
+        <nav aria-label="Footer" class="grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-4 lg:px-8 lg:border-l lg:border-brand-cream/20">
+          <div>
+            <h2 class="font-arco font-bold text-[16px] leading-none text-brand-custard">Quick links</h2>
+            <ul class="mt-3.5 grid gap-0.5">
+              <li><a class="inline-block py-1 text-left transition-colors hover:text-brand-custard" href="index.html#home">Home</a></li>
+              <li><a class="inline-block py-1 text-left transition-colors hover:text-brand-custard" href="index.html#products">Shop</a></li>
+              <li><a class="inline-block py-1 text-left transition-colors hover:text-brand-custard" href="our-story.html">Our story</a></li>
+              <li><a class="inline-block py-1 text-left transition-colors hover:text-brand-custard" href="blog.html">Blog</a></li>
+              <li><a class="inline-block py-1 text-left transition-colors hover:text-brand-custard" href="index.html#faqs">FAQs</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="font-arco font-bold text-[16px] leading-none text-brand-custard">Product info</h2>
+            <ul class="mt-3.5 grid gap-0.5">
+              <li><a class="inline-block py-1 text-left transition-colors hover:text-brand-custard" href="index.html#essentials">7 Essentials</a></li>
+              <li><a class="inline-block py-1 text-left transition-colors hover:text-brand-custard" href="index.html#ingredients">Ingredients</a></li>
+              <li><button type="button" id="open-nutrition-btn" class="inline-block py-1 text-left transition-colors hover:text-brand-custard">Nutrition facts</button></li>
+              <li><a class="inline-block py-1 text-left transition-colors hover:text-brand-custard" href="our-story.html">Our story</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="font-arco font-bold text-[16px] leading-none text-brand-custard">Support</h2>
+            <ul class="mt-3.5 grid gap-0.5">
+              <li><button type="button" data-toast="Reach us at care@add8nutrition.com" class="inline-block py-1 text-left transition-colors hover:text-brand-custard">Contact us</button></li>
+              <li><button type="button" data-toast="Order tracking opens after checkout" class="inline-block py-1 text-left transition-colors hover:text-brand-custard">Track order</button></li>
+              <li><button type="button" data-toast="Easy 14-day unopened pack returns" class="inline-block py-1 text-left transition-colors hover:text-brand-custard">Returns &amp; refunds</button></li>
+              <li><button type="button" data-toast="Help Centre: Mon–Sat, 9am–6pm IST" class="inline-block py-1 text-left transition-colors hover:text-brand-custard">Help centre</button></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="font-arco font-bold text-[16px] leading-none text-brand-custard">Legal</h2>
+            <ul class="mt-3.5 grid gap-0.5">
+              <li><button type="button" data-toast="Terms &amp; Conditions — ADD8 Nutraceuticals" class="inline-block py-1 text-left transition-colors hover:text-brand-custard">Terms &amp; conditions</button></li>
+              <li><button type="button" data-toast="We respect your family's privacy" class="inline-block py-1 text-left transition-colors hover:text-brand-custard">Privacy policy</button></li>
+              <li><button type="button" data-toast="Free shipping on orders above ₹999" class="inline-block py-1 text-left transition-colors hover:text-brand-custard">Shipping policy</button></li>
+              <li><button type="button" data-toast="Orders can be cancelled before dispatch" class="inline-block py-1 text-left transition-colors hover:text-brand-custard">Cancellation policy</button></li>
+            </ul>
+          </div>
+        </nav>
+
+        <div class="lg:pl-8 lg:border-l lg:border-brand-cream/20">
+          <h2 class="font-arco font-bold text-[16px] leading-none text-brand-custard text-[18px]">Stay connected</h2>
+          <p class="mt-2">Join parents getting paediatric tips, new flavours &amp; subscriber-only offers.</p>
+          <form id="newsletter-form" class="relative mt-3.5 max-w-[420px]" novalidate>
+            <input id="newsletter-email" type="email" placeholder="Enter your email" aria-label="Email address" autocomplete="email" required
+              class="h-[52px] w-full rounded-full border-0 bg-brand-paper pl-5 pr-[60px] text-[19px] text-brand-blue placeholder:text-brand-muted" />
+            <button type="submit" aria-label="Subscribe to newsletter"
+              class="absolute right-1 top-1 grid size-11 place-items-center rounded-full bg-brand-green text-brand-blue transition hover:bg-brand-custard press">
+              <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10h12M11 5l5 5-5 5"></path>
+              </svg>
+            </button>
+          </form>
+          <p id="newsletter-feedback" class="mt-2 min-h-[22px] text-[17px] text-brand-custard" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="mt-7 flex flex-col items-center gap-3 border-t border-brand-cream/20 pt-6 text-center text-[17px] lg:mt-10 lg:flex-row lg:justify-between lg:px-[72px]">
+        <p>© 2026 add8. All rights reserved.</p>
+        <p class="inline-flex items-center gap-1.5">Powered by
+          <a href="https://www.pugazhvi.com/" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-9 items-center rounded-full bg-brand-paper px-3 py-1 transition hover:scale-105">
+            <img src="assets/pugazhvi-logo.webp" alt="Pugazhvi Tech" width="72" height="24" loading="lazy" class="block h-6 w-auto" />
+          </a>
+        </p>
+        <p class="inline-flex flex-wrap items-center justify-center gap-1.5">Made with love for healthier, happier kids · India</p>
+      </div>
+    </div>
+
+    <img src="assets/leaf-cluster.webp" alt="" aria-hidden="true" loading="lazy" class="pointer-events-none absolute -left-1.5 bottom-1.5 z-[2] w-[60px] select-none lg:w-[88px]" />
+    <img src="assets/leaf-cluster.webp" alt="" aria-hidden="true" loading="lazy" class="pointer-events-none absolute -right-1.5 bottom-1.5 z-[2] w-[60px] -scale-x-100 select-none lg:w-[88px]" />
+    <svg class="pointer-events-none absolute bottom-0 left-0 block h-[22px] w-full lg:h-7" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,12 C320,30 620,2 960,18 C1180,28 1340,8 1440,14 L1440,28 L0,28 Z" fill="#FDF49B"></path>
+    </svg>
+  </footer>
+
+  <!-- OVERLAYS -->
+  <div id="overlay-backdrop" class="overlay-backdrop fixed inset-0 bg-[#211C54]/70 backdrop-blur-[2px] z-50"></div>
+
+  <!-- MOBILE DRAWER -->
+  <aside id="mobile-drawer" aria-label="Mobile Navigation" aria-hidden="true" inert
+    class="lg:hidden drawer-right fixed top-0 right-0 h-full w-[88%] max-w-[360px] bg-[#FAF8F0] z-50 flex flex-col px-[18px] py-4 overflow-y-auto">
+    <div class="flex items-center justify-between">
+      <img src="assets/add8-logo.svg" alt="add8" width="112" height="42" class="h-[26px] w-auto block" />
+      <button id="menu-close-btn" type="button" aria-label="Close menu"
+        class="w-11 h-11 rounded-full bg-[#DFDEEF] flex items-center justify-center text-[#342C80] hover:bg-[#EDE2B8] transition">
+        <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mt-5">
+      <a data-drawer-link class="w-full flex items-center justify-between px-1 py-3 border-b border-[#D3D0DC] text-[24px] leading-none text-[#342C80] hover:text-[#61BB46] transition" href="index.html#home">Home</a>
+      <a data-drawer-link class="w-full flex items-center justify-between px-1 py-3 border-b border-[#D3D0DC] text-[24px] leading-none text-[#342C80] hover:text-[#61BB46] transition" href="index.html#products">Shop All</a>
+      <a data-drawer-link class="w-full flex items-center justify-between px-1 py-3 border-b border-[#D3D0DC] text-[24px] leading-none text-[#342C80] hover:text-[#61BB46] transition" href="index.html#essentials">7 essentials</a>
+      <a data-drawer-link class="w-full flex items-center justify-between px-1 py-3 border-b border-[#D3D0DC] text-[24px] leading-none text-[#342C80] hover:text-[#61BB46] transition" href="index.html#ingredients">Ingredients</a>
+      <a data-drawer-link class="w-full flex items-center justify-between px-1 py-3 border-b border-[#D3D0DC] text-[24px] leading-none text-[#342C80] hover:text-[#61BB46] transition" href="our-story.html">Our story</a>
+      <a data-drawer-link class="w-full flex items-center justify-between px-1 py-3 border-b border-[#D3D0DC] text-[24px] leading-none text-[#61BB46]" href="blog.html">Blog</a>
+      <a data-drawer-link class="w-full flex items-center justify-between px-1 py-3 border-b border-[#D3D0DC] text-[24px] leading-none text-[#342C80] hover:text-[#61BB46] transition" href="index.html#faqs">FAQs</a>
+    </nav>
+  </aside>
+
+  <!-- QUICK SHOP SHEET -->
+  <section id="shop-sheet" role="dialog" aria-modal="true" aria-labelledby="shop-sheet-title" aria-hidden="true" inert
+    class="sheet-bottom fixed z-50 w-full max-w-[460px] rounded-t-[28px] bg-brand-paper px-5 pb-[max(24px,env(safe-area-inset-bottom))] pt-3 text-brand-blue [font-synthesis:none] sm:p-6">
+    <div class="mx-auto mb-3 h-1 w-10 rounded-full bg-brand-line sm:hidden"></div>
+    <div class="flex items-start justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <img src="assets/prod-superfood-choco.svg" alt="" width="72" height="72" class="size-[72px] shrink-0 rounded-[20px] bg-brand-cream object-contain p-1.5" />
+        <div>
+          <h2 id="shop-sheet-title" class="font-arco text-[18px] uppercase leading-none">Superfood Drink Mix</h2>
+          <p class="mt-1.5 text-[17px] leading-[1.15] text-brand-brown">Chocolate · zero refined sugar</p>
+        </div>
+      </div>
+      <button id="shop-close-btn" type="button" aria-label="Close quick shop" class="-mr-1.5 grid size-11 shrink-0 place-items-center rounded-full bg-brand-milk transition-colors hover:bg-brand-cream">
+        <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <fieldset class="mt-5">
+      <legend class="text-[17px] leading-none">Choose a pack</legend>
+      <div class="mt-2.5 grid grid-cols-2 gap-2.5">
+        <button type="button" data-pack-option="15" aria-pressed="false" class="relative rounded-[20px] px-4 py-3 text-left transition-colors bg-brand-cream hover:bg-brand-milk">
+          <span class="block text-[19px] leading-[1.15]">15 sachets</span>
+          <span data-pack-sub class="block text-[16px] leading-[1.2] text-brand-brown">15-day trial pack</span>
+          <span class="mt-1.5 block text-[20px] leading-none tabular-nums">₹749</span>
+        </button>
+        <button type="button" data-pack-option="30" aria-pressed="true" class="relative rounded-[20px] px-4 py-3 text-left transition-colors bg-brand-blue text-brand-custard">
+          <span class="absolute -top-2.5 right-3 rounded-full bg-brand-berry px-2.5 py-0.5 text-[15px] leading-[1.2] text-brand-custard">Best value</span>
+          <span class="block text-[19px] leading-[1.15]">30 sachets</span>
+          <span data-pack-sub class="block text-[16px] leading-[1.2] text-brand-paper">30-day pack</span>
+          <span class="mt-1.5 block text-[20px] leading-none tabular-nums">₹1,299</span>
+        </button>
+      </div>
+    </fieldset>
+
+    <div class="mt-5 flex items-center gap-3">
+      <div role="group" aria-label="Quantity" class="flex h-14 items-center rounded-full border border-brand-line bg-white">
+        <button id="shop-qty-minus" type="button" aria-label="Decrease quantity" disabled class="grid size-12 place-items-center rounded-full text-[22px] leading-none transition-colors hover:bg-brand-milk disabled:opacity-40">−</button>
+        <span id="shop-qty-val" aria-live="polite" class="w-7 text-center text-[19px] leading-none tabular-nums">1</span>
+        <button id="shop-qty-plus" type="button" aria-label="Increase quantity" class="grid size-12 place-items-center rounded-full text-[22px] leading-none transition-colors hover:bg-brand-milk disabled:opacity-40">+</button>
+      </div>
+      <button id="add-to-cart-btn" type="button" class="flex min-h-14 flex-1 items-center justify-center rounded-full bg-brand-green px-5 text-[19px] text-brand-blue transition-colors hover:bg-brand-blue hover:text-brand-custard press">
+        Add to cart · ₹1,299
+      </button>
+    </div>
+  </section>
+
+  <!-- SLIDE-OVER SIDE CART DRAWER -->
+  <aside id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true" inert
+    class="drawer-right fixed top-0 right-0 z-50 flex h-full w-full max-w-[440px] flex-col bg-brand-paper text-brand-blue [font-synthesis:none] sm:border-l sm:border-brand-line">
+    <header class="shrink-0 px-5 pb-3.5 pt-[max(16px,env(safe-area-inset-top))] border-b border-brand-line/70">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <h2 id="cart-title" class="font-arco text-[22px] uppercase leading-none">Your cart</h2>
+          <span id="cart-count-pill" class="px-2.5 py-0.5 rounded-full bg-brand-milk text-brand-blue text-[13px] hidden">0 items</span>
+        </div>
+        <button id="cart-close-btn" type="button" aria-label="Close cart" class="-mr-1.5 grid size-11 place-items-center rounded-full bg-brand-milk transition-colors hover:bg-brand-cream">
+          <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="cart-shipping-banner" class="hidden mt-3 bg-[#E8F6E3] border border-[#61BB46]/45 rounded-2xl px-3 py-2">
+        <p id="shipping-note" class="text-[14px] text-[#342C80] leading-snug">Add ₹999+ for FREE delivery!</p>
+        <div class="cart-progress-track w-full h-2 rounded-full mt-1.5">
+          <div id="cart-progress-fill" class="cart-progress-fill h-full rounded-full" style="width: 0%;"></div>
+        </div>
+        <div class="flex items-center justify-between text-[12px] text-[#676477] mt-1">
+          <span id="cart-milestone-ship">₹999 Free Delivery</span>
+          <span id="cart-milestone-bundle">₹1,799 Extra 5% Off</span>
+        </div>
+      </div>
+    </header>
+
+    <div id="cart-scroll-body" class="flex-1 overflow-y-auto px-5 py-4 space-y-4">
+      <div id="cart-items-container"></div>
+
+      <section id="cart-upsell-section" aria-label="Recommended Add-ons" class="hidden pt-3 border-t border-brand-line/80">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h4 class="text-[17px] text-brand-blue">Pair With Your Pack</h4>
+          <span class="px-2.5 py-0.5 rounded-full bg-brand-custard text-brand-blue text-[12px]">Popular Add-ons</span>
+        </div>
+        <div id="cart-upsell-track" class="h-scroll-rail no-scrollbar gap-2.5 py-0.5"></div>
+      </section>
+
+      <section id="cart-coupon-section" aria-label="Coupons and Offers" class="hidden pt-3 border-t border-brand-line/80">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h4 class="text-[17px] text-brand-blue">Coupons &amp; Offers</h4>
+          <span class="text-[13px] text-brand-muted">Tap to apply</span>
+        </div>
+
+        <div id="cart-applied-coupon-banner" class="hidden mb-2.5 rounded-xl bg-[#E8F6E3] border border-[#61BB46] px-3 py-2 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[15px] text-brand-blue truncate"><span id="cart-applied-code"></span> Applied</div>
+            <div id="cart-applied-savings-text" class="text-[13px] text-brand-green"></div>
+          </div>
+          <button id="cart-remove-coupon-btn" type="button" class="shrink-0 px-2.5 py-1 rounded-full bg-white border border-brand-line text-[13px] text-brand-brown hover:bg-brand-cream transition">Remove</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <input id="cart-coupon-input" type="text" placeholder="Enter code (e.g. SUPER150)" autocomplete="off"
+            class="checkout-input flex-1 min-w-0 px-3 py-2 rounded-xl text-[14px] uppercase tracking-wide" />
+          <button id="cart-coupon-apply-btn" type="button"
+            class="shrink-0 px-4 py-2 rounded-xl bg-brand-blue hover:bg-brand-green text-brand-custard hover:text-brand-blue text-[14px] transition press">
+            Apply
+          </button>
+        </div>
+        <p id="cart-coupon-feedback" class="hidden mt-1.5 text-[13px]"></p>
+        <div id="cart-coupon-list" class="mt-2.5 space-y-2"></div>
+      </section>
+    </div>
+
+    <div id="cart-footer-summary" class="hidden shrink-0 px-5 pt-3 pb-4 border-t border-brand-line bg-white/95 shadow-[0_-8px_24px_rgba(52,44,128,0.06)]">
+      <div id="cart-bill-panel" class="cart-bill-panel" aria-hidden="true">
+        <div class="cart-bill-panel-inner">
+          <div class="mb-2.5 rounded-2xl border border-brand-line/70 bg-brand-paper/90 px-3.5 py-2.5 space-y-1 text-[14px] text-brand-muted">
+            <div class="flex items-center justify-between pb-1 mb-1 border-b border-brand-line/60 text-[13px] text-brand-blue">
+              <span>Bill &amp; Discount Summary</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span>Total MRP</span>
+              <span id="cart-mrp" class="text-brand-blue tabular-nums">₹0</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span>Product Discount</span>
+              <span id="cart-product-discount" class="text-brand-green tabular-nums">-₹0</span>
+            </div>
+            <div id="cart-bundle-row" class="hidden flex items-center justify-between">
+              <span>Auto Bundle Discount (5%)</span>
+              <span id="cart-bundle-discount" class="text-brand-green tabular-nums">-₹0</span>
+            </div>
+            <div id="cart-coupon-row" class="hidden flex items-center justify-between">
+              <span>Coupon (<span id="cart-summary-coupon-code"></span>)</span>
+              <span id="cart-coupon-discount" class="text-brand-green tabular-nums">-₹0</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span>Delivery</span>
+              <span id="cart-delivery-fee" class="text-brand-blue tabular-nums">FREE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="cart-savings-pill" class="hidden mb-2 px-3 py-1 rounded-xl bg-brand-custard border border-brand-cream text-[14px] text-brand-blue text-center"></div>
+
+      <button id="cart-bill-toggle" type="button" aria-expanded="false" aria-controls="cart-bill-panel"
+        class="cart-bill-toggle group w-full flex items-center justify-between gap-2 rounded-2xl px-2 py-1.5 -mx-2 mb-2 text-left text-brand-blue hover:bg-brand-milk/45 transition-colors">
+        <span class="flex items-center gap-2 min-w-0">
+          <span class="text-[18px] leading-tight">Total Payable</span>
+          <span id="cart-bill-toggle-hint" class="inline-block rounded-full bg-brand-milk px-2 py-0.5 text-[12px] text-brand-blue leading-none">View bill</span>
+        </span>
+        <span class="flex items-center gap-2 shrink-0">
+          <span id="cart-subtotal" class="text-[19px] tabular-nums">₹0</span>
+          <span class="cart-bill-arrow-badge grid size-8 shrink-0 place-items-center rounded-full bg-brand-milk group-hover:bg-brand-custard text-brand-blue transition-colors">
+            <svg class="cart-bill-chevron size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12.5 10 7.5l5 5" />
+            </svg>
+          </span>
+        </span>
+      </button>
+      <button id="checkout-btn" type="button"
+        class="btn-sheen w-full py-3 rounded-full bg-brand-green hover:bg-brand-custard text-brand-blue font-display text-[17px] shadow-md press transition">
+        Proceed to Checkout →
+      </button>
+    </div>
+  </aside>
+
+  <!-- NUTRITION / STORY MODAL -->
+  <div id="story-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true" inert
+    class="modal-center fixed inset-0 z-50 m-auto h-fit max-h-[88vh] w-[calc(100%-2rem)] max-w-[520px] overflow-y-auto rounded-[28px] bg-brand-paper p-5 text-[18px] leading-[1.3] text-brand-brown shadow-2xl sm:p-8">
+    <div class="flex items-start gap-4">
+      <div class="min-w-0 flex-1">
+        <p id="modal-kicker" class="text-[16px] leading-none text-brand-muted">What's in every sachet</p>
+        <h3 id="modal-title" class="mt-2 font-arco text-[22px] text-brand-blue [text-wrap:balance] sm:text-[24px]">Nutrition facts</h3>
+      </div>
+      <button id="modal-close-btn" type="button" aria-label="Close dialog"
+        class="-mr-2 -mt-2 grid size-11 shrink-0 place-items-center rounded-full bg-brand-milk text-brand-blue transition-colors hover:bg-brand-cream">
+        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+    <div id="modal-body" class="mt-5 space-y-3"></div>
+  </div>
+
+  <!-- FLOATING BACK TO TOP -->
+  <button id="back-to-top-btn" type="button" aria-label="Back to top"
+    class="back-to-top fixed bottom-5 right-4 sm:right-6 z-40 w-11 h-11 rounded-full bg-[#342C80] hover:bg-[#61BB46] text-[#FDF49B] hover:text-[#342C80] shadow-lg border-2 border-[#EDE2B8] flex items-center justify-center press">
+    <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 15V5M5 10l5-5 5 5" />
+    </svg>
+  </button>
+
+  <!-- TOAST -->
+  <div id="toast" role="status" aria-live="polite"
+    class="toast-pill fixed bottom-5 left-1/2 z-[60] bg-[#342C80] text-[#FDF49B] border border-[#EDE2B8]/35 text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-xl whitespace-nowrap max-w-[90vw] truncate">
+  </div>
+
+  <script src="app.js?v=38"></script>
+  <script src="blog.js?v=6"></script>
+</body>
+</html>

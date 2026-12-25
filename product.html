@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en" data-categories-enabled="false" data-reviews-enabled="false">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Superfood Drink Mix — add8</title>
+  <meta name="description" content="Explore add8 Superfood Drink Mix — zero refined sugar, 7 daily essentials, moringa, amla, algal DHA, probiotics and 14 vitamins & minerals for growing kids." />
+  <meta property="og:title" content="Superfood Drink Mix — add8" />
+  <meta property="og:description" content="A tasty, everyday nutrition drink made with superfoods, essential nutrients and thoughtful care for growing kids." />
+  <meta property="og:site_name" content="add8" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="assets/add8-mark.svg?v=2" />
+
+  <link rel="preload" as="image" href="assets/add8-logo.svg" />
+  <link rel="preload" as="image" href="assets/prod-superfood-choco.svg" />
+
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              blue: '#342C80',
+              green: '#61BB46',
+              cream: '#EDE2B8',
+              custard: '#FDF49B',
+              milk: '#DFDEEF',
+              aqua: '#A3D6D9',
+              brown: '#66322C',
+              paper: '#FAF8F0',
+              line: '#D3D0DC',
+              muted: '#676477',
+              berry: '#CD1F4C',
+              grape: '#D5BBDA',
+            },
+          },
+          fontFamily: {
+            arco: ['ARCO', 'sans-serif'],
+            display: ['Patrick Hand', 'cursive', 'sans-serif'],
+            hand: ['Patrick Hand', 'cursive', 'sans-serif'],
+            body: ['Patrick Hand', 'cursive', 'sans-serif'],
+            ui: ['Patrick Hand', 'cursive', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css?v=49" />
+</head>
+<body class="bg-[#FAF8F0] text-[#342C80] antialiased overflow-x-clip">
+  <!-- 1. STICKY TRANSLUCENT PILL NAVBAR -->
+  <header id="site-header" class="sticky top-0 z-40 lg:h-[82px] pt-2.5 pb-1 px-2.5 sm:px-6 lg:px-4 pointer-events-none">
+    <div class="pointer-events-auto">
+      <div id="nav-pill-bar" class="nav-pill-bar nav-enter mx-auto bg-[#FAF8F0]/95 backdrop-blur-md rounded-full pl-4 pr-1.5 lg:pl-6 lg:pr-2 h-[58px] flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-2 border border-[#D3D0DC]">
+        <a aria-label="add8 Home" class="flex items-center justify-self-start shrink-0 rounded-lg transition hover:scale-[1.03] press" href="index.html#home">
+          <img src="assets/add8-logo.svg" alt="add8" width="125" height="47" class="h-[26px] lg:h-[30px] w-auto block shrink-0" />
+        </a>
+
+        <!-- Center Desktop Nav Links -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-0.5">
+          <div class="relative" id="desktop-shop-wrapper">
+            <button id="desktop-shop-btn" type="button" aria-expanded="false" aria-haspopup="true"
+              class="whitespace-nowrap px-3.5 py-2 rounded-full text-[19px] bg-[#342C80] text-[#FDF49B] transition flex items-center gap-1">
+              <span>Shop</span>
+              <svg id="desktop-shop-chevron" class="w-3.5 h-3.5 transition-transform" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="m6 8 4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <div id="desktop-shop-menu" role="menu" aria-label="Shop Pack Options" inert
+              class="desktop-dropdown absolute left-0 top-full mt-2 w-72 bg-[#FAF8F0] rounded-[20px] border border-[#D3D0DC] p-2 z-50">
+              <a role="menuitem" href="product.html?id=add8-superfood-chocolate-3-7"
+                class="w-full text-left px-3 py-2.5 rounded-[14px] hover:bg-[#EDE2B8]/60 transition flex items-center justify-between">
+                <div>
+                  <div class="text-[18px] leading-tight text-[#342C80]">15-day trial pack</div>
+                  <div class="text-[15px] text-[#66322C]">15 sachets · 3–7 yrs</div>
+                </div>
+                <span class="text-[19px] text-[#342C80]">₹749</span>
+              </a>
+              <a role="menuitem" href="product.html?id=add8-superfood-chocolate-8-12"
+                class="w-full text-left px-3 py-2.5 rounded-[14px] hover:bg-[#EDE2B8]/60 transition flex items-center justify-between mt-1">
+                <div>
+                  <div class="text-[18px] leading-tight text-[#342C80] flex items-center gap-1.5">
+                    <span>30-day pack</span>
+                    <span class="px-2 rounded-full bg-[#CD1F4C] text-[#FDF49B] text-[13px]">Best</span>
+                  </div>
+                  <div class="text-[15px] text-[#66322C]">30 sachets · 8–12 yrs</div>
+                </div>
+                <span class="text-[19px] text-[#342C80]">₹1,299</span>
+              </a>
+            </div>
+          </div>
+
+          <a class="whitespace-nowrap px-3 xl:px-3.5 py-2 rounded-full text-[18px] xl:text-[19px] transition text-[#342C80] hover:bg-[#DFDEEF]" href="index.html#essentials">7 essentials</a>
+          <a class="whitespace-nowrap px-3 xl:px-3.5 py-2 rounded-full text-[18px] xl:text-[19px] transition text-[#342C80] hover:bg-[#DFDEEF]" href="index.html#ingredients">Ingredients</a>
+          <a class="whitespace-nowrap px-3 xl:px-3.5 py-2 rounded-full text-[18px] xl:text-[19px] transition text-[#342C80] hover:bg-[#DFDEEF]" href="our-story.html">Our story</a>
+          <a class="whitespace-nowrap px-3 xl:px-3.5 py-2 rounded-full text-[18px] xl:text-[19px] transition text-[#342C80] hover:bg-[#DFDEEF]" href="blog.html">Blog</a>
+          <a class="whitespace-nowrap px-3 xl:px-3.5 py-2 rounded-full text-[18px] xl:text-[19px] transition text-[#342C80] hover:bg-[#DFDEEF]" href="index.html#faqs">FAQs</a>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center justify-self-end gap-0.5 shrink-0">
+          <a href="#pdp-buy-box"
+            class="btn-arrow order-first lg:order-last mr-0.5 lg:mr-0 lg:ml-1 h-10 lg:h-11 px-3.5 lg:px-5 rounded-full bg-[#61BB46] hover:bg-[#342C80] text-[#342C80] hover:text-[#FDF49B] text-[17px] lg:text-[19px] press transition flex items-center gap-1.5 whitespace-nowrap">
+            <span>Buy now</span>
+            <svg class="hidden lg:block w-[15px] h-[15px]" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 10h12M11 5l5 5-5 5" />
+            </svg>
+          </a>
+
+          <button id="cart-open-btn" type="button" aria-label="Open shopping cart"
+            class="relative w-11 h-11 rounded-full flex items-center justify-center text-[#342C80] hover:bg-[#DFDEEF] press transition shrink-0">
+            <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="20" r="1.4" />
+              <circle cx="18" cy="20" r="1.4" />
+              <path d="M2.5 3.5h2.6l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h9.3a1.5 1.5 0 0 0 1.4-1.1l1.5-6.8H6.2" />
+            </svg>
+            <span id="cart-badge" class="hidden absolute top-0.5 right-0 min-w-[18px] h-[18px] px-1 rounded-full bg-[#61BB46] text-[#342C80] text-[13px] leading-none flex items-center justify-center">0</span>
+          </button>
+
+          <button id="menu-open-btn" type="button" aria-label="Open navigation menu"
+            class="lg:hidden w-11 h-11 rounded-full flex items-center justify-center text-[#342C80] hover:bg-[#DFDEEF] press transition shrink-0">
+            <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h11" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Shopify Liquid Blueprint: sections/main-product.liquid -->
+  <main id="pdp-main" class="pb-24 lg:pb-0" data-shopify-section="main-product">
+    <!-- 2. BREADCRUMBS -->
+    <nav aria-label="Breadcrumb" class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 pt-4 pb-2">
+      <ol class="flex flex-wrap items-center gap-1.5 text-[15px] text-brand-muted">
+        <li><a href="index.html" class="hover:text-brand-blue transition-colors">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="index.html#products" class="hover:text-brand-blue transition-colors">Shop</a></li>
+        <li aria-hidden="true">/</li>
+        <li id="pdp-breadcrumb-current" class="text-brand-blue truncate max-w-[260px] sm:max-w-none" aria-current="page">Superfood Drink Mix — Chocolate (3–7 yrs)</li>
+      </ol>
+    </nav>
+
+    <!-- 3. TWO-COLUMN HERO BUY BOX -->
+    <section id="pdp-buy-box" class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 pt-3 pb-12 lg:pb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)] gap-7 lg:gap-12 items-start">
+        <!-- LEFT: Sticky Gallery (Shopify Liquid: product.media) -->
+        <div class="lg:sticky lg:top-[100px] space-y-3.5 min-w-0" data-shopify-field="product.media">
+          <div id="pdp-gallery-stage" data-flavour="chocolate" class="pdp-gallery-stage rounded-[28px] sm:rounded-[34px] p-4 sm:p-8 aspect-[4/3.35] sm:aspect-[4/3.2] flex items-center justify-center overflow-hidden">
+            <!-- Most Loved Starburst -->
+            <span id="pdp-most-loved-badge" class="product-burst absolute top-3.5 left-3.5 sm:top-5 sm:left-5 z-10 grid place-items-center w-16 h-16 sm:w-[82px] sm:h-[82px] text-brand-custard">
+              <svg class="absolute inset-0 w-full h-full fill-brand-berry" viewBox="0 0 92 92" aria-hidden="true">
+                <path d="M46 0L54.2 9.9L66 4.6L69.1 17.1L82 17.3L79.3 29.9L90.8 35.8L83 46L90.8 56.2L79.3 62.1L82 74.7L69.1 74.9L66 87.4L54.2 82.1L46 92L37.8 82.1L26 87.4L22.9 74.9L10 74.7L12.7 62.1L1.2 56.2L9 46L1.2 35.8L12.7 29.9L10 17.3L22.9 17.1L26 4.6L37.8 9.9Z"></path>
+              </svg>
+              <span class="relative -rotate-[8deg] text-[13px] leading-none sm:text-[15px] text-center">Most<br>loved</span>
+            </span>
+
+            <!-- Prev / Next Arrows -->
+            <button id="pdp-gallery-prev" type="button" aria-label="Previous product image"
+              class="absolute left-3 top-1/2 -translate-y-1/2 z-10 grid size-10 sm:size-11 place-items-center rounded-full bg-brand-paper/90 hover:bg-brand-custard border border-brand-line text-brand-blue shadow-sm press transition">
+              <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12.5 4.5 7 10l5.5 5.5" />
+              </svg>
+            </button>
+            <button id="pdp-gallery-next" type="button" aria-label="Next product image"
+              class="absolute right-3 top-1/2 -translate-y-1/2 z-10 grid size-10 sm:size-11 place-items-center rounded-full bg-brand-paper/90 hover:bg-brand-custard border border-brand-line text-brand-blue shadow-sm press transition">
+              <svg class="size-5 -scale-x-100" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12.5 4.5 7 10l5.5 5.5" />
+              </svg>
+            </button>
+
+            <img id="pdp-main-img" data-shopify-field="product.featured_media" src="assets/prod-superfood-choco.svg" alt="add8 Superfood Drink Mix — Chocolate packshot" width="560" height="440" class="pdp-main-img w-full h-full max-h-[380px] object-contain" />
+
+            <!-- Slide caption pill -->
+            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-paper/95 border border-brand-line text-[14px] text-brand-blue shadow-sm whitespace-nowrap">
+              <span id="pdp-slide-caption">Real cocoa · Clean pack</span>
+            </div>
+          </div>
+
+          <!-- 4 Thumbnail Buttons -->
+          <div id="pdp-thumbs" class="grid grid-cols-4 gap-2.5 sm:gap-3" role="group" aria-label="Product gallery thumbnails">
+            <button type="button" data-pdp-slide="0" aria-pressed="true" aria-label="Show packshot" class="pdp-thumb rounded-[18px] p-2 aspect-square overflow-hidden flex items-center justify-center">
+              <img id="pdp-thumb-0-img" src="assets/prod-superfood-choco.svg" alt="" width="110" height="110" class="w-full h-full object-contain" />
+            </button>
+            <button type="button" data-pdp-slide="1" aria-pressed="false" aria-label="Show real powder texture" class="pdp-thumb rounded-[18px] p-0 aspect-square overflow-hidden flex items-center justify-center bg-brand-cream">
+              <img src="assets/scoop-blend-overhead.png" alt="" width="110" height="110" class="w-full h-full object-cover" />
+            </button>
+            <button type="button" data-pdp-slide="2" aria-pressed="false" aria-label="Show 30-second daily stir ritual" class="pdp-thumb rounded-[18px] p-0 aspect-square overflow-hidden flex items-center justify-center bg-brand-cream">
+              <img src="assets/ritual-stir.jpg" alt="" width="110" height="110" class="w-full h-full object-cover" />
+            </button>
+            <button type="button" data-pdp-slide="3" aria-pressed="false" aria-label="Show happy kids enjoying add8" class="pdp-thumb rounded-[18px] p-0 aspect-square overflow-hidden flex items-center justify-center bg-brand-cream">
+              <img src="assets/hero-kids-product.webp" alt="" width="110" height="110" class="w-full h-full object-cover" />
+            </button>
+          </div>
+
+          <!-- 4-Item Trust Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+            <div class="rounded-2xl bg-brand-milk/60 px-3 py-2.5 text-center border border-brand-line/60">
+              <span class="block font-arco text-[15px] text-brand-blue leading-none">0 g</span>
+              <span class="block mt-1 text-[13px] text-brand-brown leading-tight">Refined sugar</span>
+            </div>
+            <div class="rounded-2xl bg-[#E8F6E3] px-3 py-2.5 text-center border border-[#61BB46]/35">
+              <span class="block font-arco text-[15px] text-brand-blue leading-none">Doctor</span>
+              <span class="block mt-1 text-[13px] text-brand-brown leading-tight">Council guided</span>
+            </div>
+            <div class="rounded-2xl bg-brand-custard/60 px-3 py-2.5 text-center border border-brand-cream">
+              <span class="block font-arco text-[15px] text-brand-blue leading-none">14+</span>
+              <span class="block mt-1 text-[13px] text-brand-brown leading-tight">Vitamins &amp; min.</span>
+            </div>
+            <div class="rounded-2xl bg-brand-aqua/35 px-3 py-2.5 text-center border border-brand-aqua/60">
+              <span class="block font-arco text-[15px] text-brand-blue leading-none">Fresh</span>
+              <span class="block mt-1 text-[13px] text-brand-brown leading-tight">Nitrogen-flushed</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Structured Buy Box -->
+        <div class="min-w-0 space-y-5">
+          <!-- Meta / Availability / SKU / Rating (Shopify: variant.available, variant.sku) -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="pdp-audience-pill" data-shopify-field="product.metafields.custom.age_group" class="inline-flex items-center px-3 py-1 rounded-full bg-brand-blue text-brand-custard text-[14px] leading-none">Kids · 3–7 Yrs</span>
+            <span id="pdp-stock-pill" data-shopify-field="variant.available" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8F6E3] text-brand-blue text-[14px] leading-none">
+              <span class="size-2 rounded-full bg-brand-green" aria-hidden="true"></span>In stock
+            </span>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-brand-milk/80 text-brand-muted text-[13px] leading-none">SKU: <span id="pdp-sku" data-shopify-field="variant.sku" class="ml-1 text-brand-blue tabular-nums">ADD8-CHOC-15</span></span>
+            <a href="#pdp-reviews" data-feature="reviews" hidden aria-hidden="true" class="inline-flex items-center gap-1.5 text-[15px] text-brand-muted hover:text-brand-blue transition-colors">
+              <span class="tracking-tight text-[#C7C2B2]" aria-hidden="true">☆☆☆☆☆</span>
+              <span class="underline decoration-brand-line underline-offset-4 hover:decoration-brand-blue">Be the first to review</span>
+            </a>
+          </div>
+
+          <!-- Title & Flavour Descriptor (Shopify: product.title, product.description) -->
+          <div>
+            <h1 id="pdp-title" data-shopify-field="product.title" class="font-arco text-[clamp(1.75rem,3.6vw,2.6rem)] text-brand-blue leading-[1.06]">Superfood Drink Mix</h1>
+            <p id="pdp-flavour-line" data-shopify-field="product.description" class="mt-1.5 text-[19px] text-brand-brown leading-snug">Rich real cocoa blend with moringa, amla, algal DHA &amp; active probiotics — zero chalky aftertaste.</p>
+          </div>
+
+          <!-- Price Block (Shopify: variant.price, variant.compare_at_price) -->
+          <div class="rounded-[22px] bg-white border border-brand-line/80 px-4 py-3.5 flex flex-wrap items-baseline justify-between gap-3">
+            <div class="flex flex-wrap items-baseline gap-2.5">
+              <span id="pdp-price" data-shopify-field="variant.price" class="font-arco text-[30px] sm:text-[34px] text-brand-blue tabular-nums leading-none">₹749</span>
+              <s id="pdp-mrp" data-shopify-field="variant.compare_at_price" class="text-[20px] text-brand-muted tabular-nums">₹849</s>
+              <span id="pdp-discount-pill" class="px-2.5 py-0.5 rounded-full bg-brand-berry text-brand-custard text-[14px] leading-tight">Save 12%</span>
+            </div>
+            <div class="text-right">
+              <span id="pdp-pack-meta" data-shopify-field="variant.metafields.custom.pack_info" class="inline-block rounded-full bg-brand-custard/80 px-3 py-1 text-[15px] text-brand-blue leading-none">15 sachets · 10 g each</span>
+              <span class="block mt-1 text-[12px] text-brand-muted">Inclusive of all taxes</span>
+            </div>
+          </div>
+
+          <!-- Shopify Native Product Form: {% form 'product', product %} -->
+          <form id="pdp-product-form" method="post" action="/cart/add" data-shopify-form="product" class="space-y-5">
+            <input type="hidden" id="pdp-variant-id" name="id" value="add8-superfood-chocolate-3-7" data-shopify-field="product.selected_or_first_available_variant.id" />
+
+            <!-- Option 1: Age Stage & Pack Size (Shopify: product.options_with_values[0]) -->
+            <fieldset class="space-y-2.5" data-shopify-option="Age Stage & Pack Size">
+              <legend class="text-[16px] text-brand-blue">1. Age Stage &amp; Pack Size</legend>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" data-pdp-age="3-7" aria-pressed="true" class="pdp-variant-card rounded-[20px] px-4 py-3 text-left">
+                  <span class="block text-[18px] leading-tight">3–7 yrs · 15 Sachets</span>
+                  <span class="pdp-variant-sub block mt-0.5 text-[14px] text-brand-muted">10 g sachet · 15-day trial</span>
+                  <span class="mt-1.5 flex items-baseline gap-2">
+                    <span class="text-[19px] tabular-nums">₹749</span>
+                    <s class="pdp-variant-sub text-[14px] opacity-75 tabular-nums">₹849</s>
+                  </span>
+                </button>
+                <button type="button" data-pdp-age="8-12" aria-pressed="false" class="pdp-variant-card rounded-[20px] px-4 py-3 text-left">
+                  <span class="absolute -top-2.5 right-3 rounded-full bg-brand-berry px-2.5 py-0.5 text-[12px] leading-tight text-brand-custard">Best value</span>
+                  <span class="block text-[18px] leading-tight">8–12 yrs · 30 Sachets</span>
+                  <span class="pdp-variant-sub block mt-0.5 text-[14px] text-brand-muted">15 g sachet · Full month</span>
+                  <span class="mt-1.5 flex items-baseline gap-2">
+                    <span class="text-[19px] tabular-nums">₹1,299</span>
+                    <s class="pdp-variant-sub text-[14px] opacity-75 tabular-nums">₹1,499</s>
+                  </span>
+                </button>
+              </div>
+            </fieldset>
+
+            <!-- Option 2: Flavour (Shopify: product.options_with_values[1]) -->
+            <fieldset class="space-y-2.5" data-shopify-option="Flavour">
+              <legend class="text-[16px] text-brand-blue">2. Flavour: <span id="pdp-selected-flavour-label" class="text-brand-green">Chocolate</span></legend>
+              <div class="grid grid-cols-3 gap-2.5">
+                <button type="button" data-pdp-flavour="chocolate" aria-pressed="true" class="pdp-flavour-chip rounded-[18px] p-2.5 text-center flex flex-col items-center gap-1.5">
+                  <img src="assets/prod-superfood-choco.svg" alt="" width="64" height="48" class="h-12 w-auto object-contain" />
+                  <span class="text-[16px] leading-tight">Chocolate</span>
+                  <span class="text-[12px] text-brand-muted leading-none">Real cocoa</span>
+                </button>
+                <button type="button" data-pdp-flavour="vanilla" aria-pressed="false" class="pdp-flavour-chip rounded-[18px] p-2.5 text-center flex flex-col items-center gap-1.5">
+                  <img src="assets/prod-superfood-vanilla.svg" alt="" width="64" height="48" class="h-12 w-auto object-contain" />
+                  <span class="text-[16px] leading-tight">Vanilla</span>
+                  <span class="text-[12px] text-brand-muted leading-none">Creamy bean</span>
+                </button>
+                <button type="button" data-pdp-flavour="strawberry" aria-pressed="false" class="pdp-flavour-chip rounded-[18px] p-2.5 text-center flex flex-col items-center gap-1.5">
+                  <img src="assets/prod-superfood-strawberry.svg" alt="" width="64" height="48" class="h-12 w-auto object-contain" />
+                  <span class="text-[16px] leading-tight">Strawberry</span>
+                  <span class="text-[12px] text-brand-muted leading-none">Real berry</span>
+                </button>
+              </div>
+            </fieldset>
+
+            <!-- Native Shopify Quantity Input + Add to Cart Submit -->
+            <div class="flex items-center gap-3 pt-1">
+              <div role="group" aria-label="Quantity" class="flex h-14 items-center rounded-full border-2 border-brand-line bg-white shrink-0">
+                <button id="pdp-qty-minus" type="button" aria-label="Decrease quantity" disabled class="grid size-12 place-items-center rounded-full text-[22px] leading-none transition-colors hover:bg-brand-milk disabled:opacity-40 cursor-pointer">−</button>
+                <label for="pdp-qty-input" class="sr-only">Quantity</label>
+                <input id="pdp-qty-input" type="number" name="quantity" value="1" min="1" max="10" readonly aria-live="polite"
+                  class="pdp-qty-input w-9 bg-transparent text-center text-[19px] leading-none tabular-nums text-brand-blue focus:outline-none" />
+                <button id="pdp-qty-plus" type="button" aria-label="Increase quantity" class="grid size-12 place-items-center rounded-full text-[22px] leading-none transition-colors hover:bg-brand-milk cursor-pointer">+</button>
+              </div>
+              <button id="pdp-add-to-cart-btn" type="submit" name="add"
+                class="btn-sheen flex min-h-14 flex-1 items-center justify-center rounded-full bg-brand-green hover:bg-brand-blue text-brand-blue hover:text-brand-custard px-5 text-[19px] shadow-md shadow-[#61BB46]/25 press transition cursor-pointer">
+                Add to cart · ₹749
+              </button>
+            </div>
+          </form>
+
+          <!-- Shipping & Assurance Card (Shopify Theme Customizer Block) -->
+          <div data-shopify-block="shipping_assurance" class="rounded-[20px] bg-white border border-brand-line/80 p-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 text-[15px] text-brand-blue">
+              <div class="flex items-center gap-2">
+                <span class="grid size-6 shrink-0 place-items-center rounded-full bg-[#E8F6E3] text-brand-green text-[13px] leading-none" aria-hidden="true">✓</span>
+                <span>Free delivery on orders ₹999+</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="grid size-6 shrink-0 place-items-center rounded-full bg-[#E8F6E3] text-brand-green text-[13px] leading-none" aria-hidden="true">✓</span>
+                <span>Pan-India dispatch in 24–48 hrs</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="grid size-6 shrink-0 place-items-center rounded-full bg-[#E8F6E3] text-brand-green text-[13px] leading-none" aria-hidden="true">✓</span>
+                <span>14-day unopened returns</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="grid size-6 shrink-0 place-items-center rounded-full bg-[#E8F6E3] text-brand-green text-[13px] leading-none" aria-hidden="true">✓</span>
+                <span>Batch-tested purity</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Clean Buy-Box Accordions -->
+          <div class="divide-y divide-brand-line/80 rounded-[22px] bg-white border border-brand-line/80 overflow-hidden">
+            <details class="pdp-accordion group px-4 py-3.5" open>
+              <summary class="flex items-center justify-between gap-3 text-[18px] text-brand-blue">
+                <span>Key Ingredients &amp; Doses</span>
+                <span class="pdp-acc-icon grid size-7 shrink-0 place-items-center rounded-full bg-brand-milk text-brand-blue text-[18px] leading-none" aria-hidden="true">+</span>
+              </summary>
+              <div id="pdp-acc-ingredients" data-shopify-field="product.metafields.custom.ingredients" class="mt-2.5 text-[16px] text-brand-brown leading-[1.45] space-y-1.5">
+                <p>Shade-dried <strong>Moringa &amp; Amla</strong> (250 mg), <strong>Vegan Algal DHA</strong> (40 mg), <strong>Chicory-root Prebiotic Fibre</strong> (1.5 g) + <strong>1B CFU Probiotics</strong>, and <strong>14 bio-active vitamins &amp; minerals</strong> (D3, K2, A, C, E, B-complex, calcium, iron, zinc, iodine).</p>
+                <p class="text-[14px] text-brand-muted">Zero refined white sugar, zero maltodextrins, zero artificial colours or preservatives.</p>
+              </div>
+            </details>
+            <details class="pdp-accordion group px-4 py-3.5">
+              <summary class="flex items-center justify-between gap-3 text-[18px] text-brand-blue">
+                <span>How to Prepare (Warm or Chilled)</span>
+                <span class="pdp-acc-icon grid size-7 shrink-0 place-items-center rounded-full bg-brand-milk text-brand-blue text-[18px] leading-none" aria-hidden="true">+</span>
+              </summary>
+              <div data-shopify-field="product.metafields.custom.how_to_use" class="mt-2.5 text-[16px] text-brand-brown leading-[1.45] space-y-1">
+                <p>1. Pour <strong>150–200 ml</strong> of warm (not boiling) or chilled milk — dairy, almond, or oat all work.</p>
+                <p>2. Tear one pre-measured sachet and empty directly into the glass.</p>
+                <p>3. Stir well for 15–20 seconds (or shake in a bottle) and serve fresh.</p>
+              </div>
+            </details>
+            <details class="pdp-accordion group px-4 py-3.5">
+              <summary class="flex items-center justify-between gap-3 text-[18px] text-brand-blue">
+                <span>Storage, Shelf Life &amp; Safety</span>
+                <span class="pdp-acc-icon grid size-7 shrink-0 place-items-center rounded-full bg-brand-milk text-brand-blue text-[18px] leading-none" aria-hidden="true">+</span>
+              </summary>
+              <div data-shopify-field="product.metafields.custom.storage_safety" class="mt-2.5 text-[16px] text-brand-brown leading-[1.45] space-y-1">
+                <p>Each single-serve sachet is nitrogen-flushed to lock in freshness without preservatives. Store in a cool, dry place away from direct sunlight.</p>
+                <p><strong>Shelf life:</strong> 9 months from manufacturing date. Formulated specifically for ages 3–12; consult your paediatrician for known dairy or ingredient allergies.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 4 SUPERFOOD PILLARS & CLEAN-LABEL HIGHLIGHTS (Shopify: sections/product-pillars.liquid) -->
+    <section id="pdp-details" data-shopify-section="product-pillars" class="bg-brand-blue text-brand-cream py-12 lg:py-16">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+          <div>
+            <p class="text-[16px] text-brand-custard">Everything parents check on the label</p>
+            <h2 class="font-arco text-[clamp(1.6rem,3vw,2.4rem)] text-brand-cream mt-1">Inside every <span class="text-brand-green">add8 sachet</span></h2>
+          </div>
+          <button type="button" data-open-nutrition class="self-start md:self-auto px-4 py-2 rounded-full bg-brand-paper/15 hover:bg-brand-paper/25 border border-brand-cream/35 text-brand-cream text-[15px] transition cursor-pointer">
+            View full nutrition facts →
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <article class="rounded-[24px] bg-brand-paper text-brand-blue p-5 flex flex-col gap-3">
+            <img src="assets/ing-moringa-amla.png" alt="Moringa and Amla" width="84" height="84" loading="lazy" class="size-20 rounded-full object-cover bg-brand-cream border-2 border-brand-cream" />
+            <span class="self-start rounded-full bg-brand-custard px-2.5 py-0.5 text-[13px]">Superfood · 250 mg</span>
+            <h3 class="font-arco text-[19px] leading-tight">Moringa &amp; Amla</h3>
+            <p class="text-[16px] text-brand-brown leading-[1.4]">Traditional Indian leaf and berry superfoods rich in plant iron, antioxidants, and whole-food vitamin C.</p>
+          </article>
+          <article class="rounded-[24px] bg-brand-paper text-brand-blue p-5 flex flex-col gap-3">
+            <img src="assets/ing-algal-dha.png" alt="Algal DHA Omega-3" width="84" height="84" loading="lazy" class="size-20 rounded-full object-cover bg-brand-cream border-2 border-brand-cream" />
+            <span class="self-start rounded-full bg-brand-milk px-2.5 py-0.5 text-[13px]">Cognitive · 40 mg</span>
+            <h3 class="font-arco text-[19px] leading-tight">Algal DHA</h3>
+            <p class="text-[16px] text-brand-brown leading-[1.4]">100% vegetarian microalgae Omega-3 crafted for curious focus and memory with zero fishy taste.</p>
+          </article>
+          <article class="rounded-[24px] bg-brand-paper text-brand-blue p-5 flex flex-col gap-3">
+            <img src="assets/ing-probiotics.png" alt="Prebiotics and Probiotics" width="84" height="84" loading="lazy" class="size-20 rounded-full object-cover bg-brand-cream border-2 border-brand-cream" />
+            <span class="self-start rounded-full bg-brand-aqua/60 px-2.5 py-0.5 text-[13px]">Digestive · 1B CFU</span>
+            <h3 class="font-arco text-[19px] leading-tight">Pre + Probiotics</h3>
+            <p class="text-[16px] text-brand-brown leading-[1.4]">Gentle chicory-root fibre paired with shelf-stable friendly cultures for calm tummies and smooth uptake.</p>
+          </article>
+          <article class="rounded-[24px] bg-brand-paper text-brand-blue p-5 flex flex-col gap-3">
+            <img src="assets/ing-vitamins-minerals.png" alt="14 Vitamins and Minerals" width="84" height="84" loading="lazy" class="size-20 rounded-full object-cover bg-brand-cream border-2 border-brand-cream" />
+            <span class="self-start rounded-full bg-[#E8F6E3] px-2.5 py-0.5 text-[13px]">Immunity · 14 Active</span>
+            <h3 class="font-arco text-[19px] leading-tight">Vitamins &amp; Minerals</h3>
+            <p class="text-[16px] text-brand-brown leading-[1.4]">Age-calibrated D3 + K2, calcium, iron, zinc, iodine and active B-complex with zero megadoses.</p>
+          </article>
+        </div>
+
+        <!-- Clean-Label Highlights Bar -->
+        <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 rounded-[24px] bg-brand-paper/10 border border-brand-cream/25 p-4 sm:p-5 text-center">
+          <div>
+            <span class="block font-arco text-[18px] sm:text-[20px] text-brand-custard leading-tight">0 g</span>
+            <span class="block mt-1 text-[15px] text-brand-cream">Refined Sugar</span>
+          </div>
+          <div>
+            <span class="block font-arco text-[18px] sm:text-[20px] text-brand-custard leading-tight">0%</span>
+            <span class="block mt-1 text-[15px] text-brand-cream">Preservatives</span>
+          </div>
+          <div>
+            <span class="block font-arco text-[18px] sm:text-[20px] text-brand-custard leading-tight">100%</span>
+            <span class="block mt-1 text-[15px] text-brand-cream">Vegetarian</span>
+          </div>
+          <div>
+            <span class="block font-arco text-[18px] sm:text-[20px] text-brand-custard leading-tight">Paediatric</span>
+            <span class="block mt-1 text-[15px] text-brand-cream">Council Reviewed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 3-STEP DAILY RITUAL STRIP -->
+    <section class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 py-12 lg:py-16">
+      <div class="text-center max-w-xl mx-auto mb-8">
+        <h2 class="font-arco text-[clamp(1.6rem,2.8vw,2.2rem)] text-brand-blue">Ready in <span class="text-brand-green">30 seconds</span></h2>
+        <p class="mt-2 text-[18px] text-brand-brown">Tear, pour, stir — one calm morning ritual kids actually finish.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="rounded-[24px] bg-white border border-brand-line/80 overflow-hidden">
+          <img src="assets/ritual-scoop.jpg" alt="Tear one pre-measured add8 sachet" width="440" height="280" loading="lazy" class="w-full h-52 object-cover" />
+          <div class="p-4 sm:p-5">
+            <span class="inline-block rounded-full bg-brand-custard px-3 py-0.5 text-[14px] text-brand-blue">Step 1</span>
+            <h3 class="font-arco text-[19px] text-brand-blue mt-2">Tear &amp; pour</h3>
+            <p class="mt-1 text-[16px] text-brand-brown">No sticky jars or half-scoops — every sachet holds the exact age-calibrated dose.</p>
+          </div>
+        </article>
+        <article class="rounded-[24px] bg-white border border-brand-line/80 overflow-hidden">
+          <img src="assets/ritual-stir.jpg" alt="Stir add8 into warm or chilled milk" width="440" height="280" loading="lazy" class="w-full h-52 object-cover" />
+          <div class="p-4 sm:p-5">
+            <span class="inline-block rounded-full bg-brand-milk px-3 py-0.5 text-[14px] text-brand-blue">Step 2</span>
+            <h3 class="font-arco text-[19px] text-brand-blue mt-2">Stir into milk</h3>
+            <p class="mt-1 text-[16px] text-brand-brown">Blends smoothly into 150–200 ml of warm or chilled milk in seconds.</p>
+          </div>
+        </article>
+        <article class="rounded-[24px] bg-white border border-brand-line/80 overflow-hidden">
+          <img src="assets/ritual-enjoy.jpg" alt="Happy kid finishing their glass of add8" width="440" height="280" loading="lazy" class="w-full h-52 object-cover" />
+          <div class="p-4 sm:p-5">
+            <span class="inline-block rounded-full bg-[#E8F6E3] px-3 py-0.5 text-[14px] text-brand-blue">Step 3</span>
+            <h3 class="font-arco text-[19px] text-brand-blue mt-2">Sip &amp; shine</h3>
+            <p class="mt-1 text-[16px] text-brand-brown">No chalky settling, no refined sugar spike — just steady goodness for school and play.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. VERIFIED PARENT REVIEWS (Shopify OS 2.0 @app block: replace inner markup with {% render block %} for Judge.me Free / Product Reviews) -->
+    <section id="pdp-reviews" data-feature="reviews" hidden aria-hidden="true" data-shopify-block="@app" class="bg-brand-cream/45 border-y border-brand-cream py-12 lg:py-16 scroll-mt-24">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="text-[16px] text-brand-brown">Honest feedback from real families</p>
+            <h2 class="font-arco text-[clamp(1.6rem,2.8vw,2.2rem)] text-brand-blue mt-1">Parent reviews</h2>
+            <div class="mt-2 flex flex-wrap items-center gap-2.5 text-[18px]">
+              <span class="text-[#C7C2B2] tracking-wide" aria-hidden="true">☆☆☆☆☆</span>
+              <span class="text-brand-muted">No reviews yet</span>
+            </div>
+          </div>
+          <button id="pdp-write-review-btn" type="button" aria-expanded="false" aria-controls="pdp-review-form-wrap"
+            class="self-start md:self-auto px-5 py-2.5 rounded-full bg-brand-blue hover:bg-brand-green text-brand-custard hover:text-brand-blue text-[16px] transition press cursor-pointer">
+            Write a review
+          </button>
+        </div>
+
+        <!-- Polished 0-Reviews Empty State -->
+        <div id="pdp-reviews-empty" class="rounded-[28px] bg-white border border-brand-line/80 p-6 sm:p-9">
+          <div class="max-w-xl mx-auto text-center">
+            <div class="mx-auto mb-4 flex justify-center" aria-hidden="true">
+              <svg width="88" height="72" viewBox="0 0 88 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="44" cy="36" r="32" fill="#FDF49B" fill-opacity="0.7" />
+                <circle cx="44" cy="36" r="24" fill="#E8F6E3" stroke="#61BB46" stroke-width="2" />
+                <path d="M44 21.5L47.3 29.2L55.6 30L49.3 35.5L51.2 43.7L44 39.4L36.8 43.7L38.7 35.5L32.4 30L40.7 29.2L44 21.5Z" fill="#FDF49B" stroke="#342C80" stroke-width="2" stroke-linejoin="round" />
+                <path d="M16 20L17.6 24.4L22 26L17.6 27.6L16 32L14.4 27.6L10 26L14.4 24.4L16 20Z" fill="#61BB46" />
+                <path d="M72 44L73.2 47.4L76.6 48.6L73.2 49.8L72 53.2L70.8 49.8L67.4 48.6L70.8 47.4L72 44Z" fill="#342C80" />
+                <circle cx="71" cy="20" r="3" fill="#CD1F4C" />
+                <circle cx="17" cy="49" r="2.5" fill="#342C80" fill-opacity="0.45" />
+              </svg>
+            </div>
+            <h3 class="font-arco text-[clamp(1.25rem,2.2vw,1.6rem)] text-brand-blue leading-tight">Be the first parent to review add8</h3>
+            <p class="mt-2.5 text-[17px] text-brand-brown leading-[1.48]">
+              We’ve just launched! Tried a sachet with your child? Share your honest take on taste, mixing, and how your little one liked it.
+            </p>
+            <button type="button" data-open-review-form
+              class="mt-5 inline-flex items-center justify-center rounded-full bg-brand-green hover:bg-brand-blue text-brand-blue hover:text-brand-custard px-6 py-3 text-[17px] shadow-sm press transition cursor-pointer">
+              Write the first review →
+            </button>
+          </div>
+
+          <!-- 3 Honest Launch-Trust Micro-Pillars -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-6 mt-6 border-t border-brand-line/60">
+            <div class="rounded-[18px] bg-brand-paper/80 px-4 py-3 text-center">
+              <span class="block text-[16px] text-brand-blue font-bold">Verified buyers only</span>
+              <span class="block mt-0.5 text-[14px] text-brand-muted leading-snug">Reviews publish from real family orders.</span>
+            </div>
+            <div class="rounded-[18px] bg-brand-paper/80 px-4 py-3 text-center">
+              <span class="block text-[16px] text-brand-blue font-bold">Unedited parent takes</span>
+              <span class="block mt-0.5 text-[14px] text-brand-muted leading-snug">Honest wins and picky-eater tips welcome.</span>
+            </div>
+            <div class="rounded-[18px] bg-brand-paper/80 px-4 py-3 text-center">
+              <span class="block text-[16px] text-brand-blue font-bold">Paediatrician-guided</span>
+              <span class="block mt-0.5 text-[14px] text-brand-muted leading-snug">Formulated with Dr. Monisha &amp; our 6-doctor council.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Inline "Write a review" Form -->
+        <div id="pdp-review-form-wrap" hidden class="rounded-[28px] bg-white border-2 border-brand-blue/20 p-5 sm:p-8 mt-5">
+          <form id="pdp-review-form" class="space-y-4" novalidate>
+            <div class="flex items-center justify-between gap-3 pb-3 border-b border-brand-line/60">
+              <h3 class="font-arco text-[19px] sm:text-[21px] text-brand-blue">Share your experience</h3>
+              <button id="pdp-review-cancel-btn" type="button" class="px-3.5 py-1.5 rounded-full bg-brand-milk hover:bg-brand-cream text-brand-blue text-[14px] transition cursor-pointer">
+                Cancel
+              </button>
+            </div>
+
+            <!-- Star Rating Picker -->
+            <div>
+              <span class="block text-[15px] text-brand-blue mb-1.5">Your rating</span>
+              <input id="pdp-rating-value" type="hidden" name="rating" value="5" />
+              <div class="flex flex-wrap items-center gap-3">
+                <div class="inline-flex items-center gap-1" role="group" aria-label="Select star rating">
+                  <button type="button" data-star-rating="1" aria-label="Rate 1 star" class="pdp-star-btn is-active">★</button>
+                  <button type="button" data-star-rating="2" aria-label="Rate 2 stars" class="pdp-star-btn is-active">★</button>
+                  <button type="button" data-star-rating="3" aria-label="Rate 3 stars" class="pdp-star-btn is-active">★</button>
+                  <button type="button" data-star-rating="4" aria-label="Rate 4 stars" class="pdp-star-btn is-active">★</button>
+                  <button type="button" data-star-rating="5" aria-label="Rate 5 stars" class="pdp-star-btn is-active">★</button>
+                </div>
+                <span id="pdp-rating-label" aria-live="polite" class="text-[15px] text-brand-muted">5 out of 5 stars</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div>
+                <label for="pdp-review-name" class="block text-[15px] text-brand-blue mb-1">Parent name <span class="text-brand-berry">*</span></label>
+                <input id="pdp-review-name" type="text" required placeholder="e.g. Aarav’s mom"
+                  class="checkout-input w-full px-3.5 py-2.5 rounded-xl text-[15px]" />
+              </div>
+              <div>
+                <label for="pdp-review-meta" class="block text-[15px] text-brand-blue mb-1">City &amp; child’s age</label>
+                <input id="pdp-review-meta" type="text" placeholder="e.g. Bengaluru · 6 yrs"
+                  class="checkout-input w-full px-3.5 py-2.5 rounded-xl text-[15px]" />
+              </div>
+              <div>
+                <label for="pdp-review-flavour" class="block text-[15px] text-brand-blue mb-1">Flavour tried</label>
+                <select id="pdp-review-flavour" class="checkout-input w-full px-3.5 py-2.5 rounded-xl text-[15px] bg-white">
+                  <option value="chocolate">Chocolate</option>
+                  <option value="vanilla">Vanilla</option>
+                  <option value="strawberry">Strawberry</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="pdp-review-title" class="block text-[15px] text-brand-blue mb-1">Review title <span class="text-brand-berry">*</span></label>
+              <input id="pdp-review-title" type="text" required placeholder="Sum up your child’s reaction"
+                class="checkout-input w-full px-3.5 py-2.5 rounded-xl text-[15px]" />
+            </div>
+
+            <div>
+              <label for="pdp-review-body" class="block text-[15px] text-brand-blue mb-1">Your review <span class="text-brand-berry">*</span></label>
+              <textarea id="pdp-review-body" rows="3" required placeholder="How did it taste, mix, and fit into your daily routine?"
+                class="checkout-input w-full px-3.5 py-2.5 rounded-xl text-[15px] resize-y"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button type="submit"
+                class="rounded-full bg-brand-green hover:bg-brand-blue text-brand-blue hover:text-brand-custard px-6 py-2.5 text-[16px] shadow-sm press transition cursor-pointer">
+                Submit review
+              </button>
+              <p id="pdp-review-error" hidden aria-live="polite" class="text-[14px] text-brand-berry"></p>
+            </div>
+          </form>
+        </div>
+
+        <!-- Submission Confirmation Banner -->
+        <div id="pdp-review-thanks" hidden role="status" aria-live="polite" class="rounded-[22px] bg-[#E8F6E3] border border-[#61BB46]/45 p-5 mt-5">
+          <div class="flex items-start gap-3">
+            <span class="grid size-8 shrink-0 place-items-center rounded-full bg-brand-green text-brand-blue text-[16px] leading-none" aria-hidden="true">✓</span>
+            <div>
+              <p class="text-[18px] text-brand-blue leading-tight">Thank you for sharing your feedback!</p>
+              <p class="mt-1 text-[15px] text-brand-brown leading-snug">Your review has been received for verification and will appear once approved.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PRODUCT FAQS -->
+    <section id="pdp-faqs" class="max-w-[920px] mx-auto px-4 sm:px-6 lg:px-10 py-12 lg:py-16">
+      <h2 class="font-arco text-[clamp(1.5rem,2.6vw,2.1rem)] text-brand-blue text-center mb-7">Quick product FAQs</h2>
+      <div class="space-y-3">
+        <details class="pdp-accordion rounded-[20px] bg-white border border-brand-line/80 px-5 py-4">
+          <summary class="flex items-center justify-between gap-3 text-[19px] text-brand-blue">
+            <span>What is the difference between 3–7 yrs and 8–12 yrs packs?</span>
+            <span class="pdp-acc-icon grid size-7 shrink-0 place-items-center rounded-full bg-brand-milk text-brand-blue text-[18px] leading-none" aria-hidden="true">+</span>
+          </summary>
+          <p class="mt-2.5 text-[17px] text-brand-brown leading-[1.45]">The 3–7 yrs trial box contains 15 sachets of 10 g calibrated for younger kids, while the 8–12 yrs monthly box contains 30 sachets of 15 g with higher nutrient support for faster growth and school-age energy.</p>
+        </details>
+        <details class="pdp-accordion rounded-[20px] bg-white border border-brand-line/80 px-5 py-4">
+          <summary class="flex items-center justify-between gap-3 text-[19px] text-brand-blue">
+            <span>Does it contain any refined sugar or artificial sweeteners?</span>
+            <span class="pdp-acc-icon grid size-7 shrink-0 place-items-center rounded-full bg-brand-milk text-brand-blue text-[18px] leading-none" aria-hidden="true">+</span>
+          </summary>
+          <p class="mt-2.5 text-[17px] text-brand-brown leading-[1.45]">No — every add8 sachet contains 0 g refined white sugar, zero high-fructose syrups, zero preservatives, and zero artificial colours.</p>
+        </details>
+        <details class="pdp-accordion rounded-[20px] bg-white border border-brand-line/80 px-5 py-4">
+          <summary class="flex items-center justify-between gap-3 text-[19px] text-brand-blue">
+            <span>Can I mix it in cold milk or smoothies?</span>
+            <span class="pdp-acc-icon grid size-7 shrink-0 place-items-center rounded-full bg-brand-milk text-brand-blue text-[18px] leading-none" aria-hidden="true">+</span>
+          </summary>
+          <p class="mt-2.5 text-[17px] text-brand-brown leading-[1.45]">Yes! It dissolves cleanly in warm or chilled dairy, almond, or oat milk — and tastes great blended into morning banana or berry smoothies too.</p>
+        </details>
+        <details class="pdp-accordion rounded-[20px] bg-white border border-brand-line/80 px-5 py-4">
+          <summary class="flex items-center justify-between gap-3 text-[19px] text-brand-blue">
+            <span>Is it safe for picky eaters and everyday use?</span>
+            <span class="pdp-acc-icon grid size-7 shrink-0 place-items-center rounded-full bg-brand-milk text-brand-blue text-[18px] leading-none" aria-hidden="true">+</span>
+          </summary>
+          <p class="mt-2.5 text-[17px] text-brand-brown leading-[1.45]">Yes — formulated with add8’s paediatrician-led council with gentle, age-appropriate amounts (no megadoses) and tested per batch for purity and label accuracy.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- 8. ALSO LOVED BY FAMILIES (Shopify: sections/product-recommendations.liquid) -->
+    <section id="pdp-related" data-shopify-section="product-recommendations" class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 pb-14 lg:pb-20">
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+        <div>
+          <p class="text-[16px] text-brand-muted">Pair or switch flavours anytime</p>
+          <h2 class="font-arco text-[clamp(1.5rem,2.6vw,2.1rem)] text-brand-blue mt-0.5">Also loved by families</h2>
+        </div>
+        <a href="index.html#routine-studio" class="text-[17px] text-brand-blue underline decoration-brand-green decoration-2 underline-offset-4 hover:text-brand-green transition-colors">Build a Tasting Duo →</a>
+      </div>
+      <div id="pdp-related-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+    </section>
+  </main>
+
+  <!-- MOBILE STICKY BOTTOM BUY BAR -->
+  <div id="pdp-sticky-bar" aria-hidden="true"
+    class="pdp-sticky-bar lg:hidden fixed inset-x-0 bottom-0 z-30 bg-[#FAF8F0]/95 backdrop-blur-md border-t border-brand-line px-4 pt-3 shadow-[0_-10px_28px_rgba(52,44,128,0.12)]">
+    <div class="flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <p id="pdp-sticky-label" class="text-[14px] text-brand-muted truncate">Chocolate · 3–7 yrs (15 sachets)</p>
+        <p id="pdp-sticky-price" class="font-arco text-[20px] text-brand-blue leading-tight tabular-nums">₹749</p>
+      </div>
+      <button id="pdp-sticky-add-btn" type="button"
+        class="btn-sheen shrink-0 min-h-12 px-6 rounded-full bg-brand-green hover:bg-brand-custard text-brand-blue text-[17px] shadow-md press transition cursor-pointer">
+        Add to cart
+      </button>
+    </div>
+  </div>
+
+  <!-- 11. SHARED FOOTER -->
+  <footer class="relative overflow-clip bg-brand-blue pt-11 pb-[88px] text-[19px] leading-[1.2] text-brand-cream [font-synthesis:none] lg:pt-12 lg:pb-[72px]">
+    <div class="relative z-10 mx-auto max-w-[1440px] px-5 lg:px-10">
+      <div class="grid gap-9 lg:grid-cols-[minmax(0,3fr)_minmax(0,6fr)_minmax(0,3.2fr)] lg:gap-0">
+        <div class="lg:pr-8">
+          <img src="assets/add8-logo-light.svg" alt="add8" width="117" height="44" class="block h-11 w-auto" />
+          <p class="mt-2.5 text-[22px]">Growing healthy, growing happy — one glass at a time.</p>
+        </div>
+
+        <nav aria-label="Footer" class="grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-4 lg:px-8 lg:border-l lg:border-brand-cream/20">
+          <div>
+            <h2 class="font-arco font-bold text-[16px] leading-none text-brand-custard">Quick links</h2>
+            <ul class="mt-3.5 grid gap-0.5">
+              <li><a class="inline-block py-1 text-left transition-colors hover:text-brand-custard" href="index.html#home">Home</a></li>
+              <li><a class="inline-block py-1 text-left transition-colors hover:text-brand-custard" href="index.html#products">Shop</a></li>
+              <li><a class="inline-block py-1 text-left transition-colors hover:text-brand-custard" href="our-story.html">Our story</a></li>
+              <li><a class="inline-block py-1 text-left transition-colors hover:text-brand-custard" href="blog.html">Blog</a></li>
+              <li><a class="inline-block py-1 text-left transition-colors hover:text-brand-custard" href="index.html#faqs">FAQs</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="font-arco font-bold text-[16px] leading-none text-brand-custard">Product info</h2>
+            <ul class="mt-3.5 grid gap-0.5">
+              <li><a class="inline-block py-1 text-left transition-colors hover:text-brand-custard" href="index.html#essentials">7 Essentials</a></li>
+              <li><a class="inline-block py-1 text-left transition-colors hover:text-brand-custard" href="index.html#ingredients">Ingredients</a></li>
+              <li><button type="button" id="open-nutrition-btn" class="inline-block py-1 text-left transition-colors hover:text-brand-custard">Nutrition facts</button></li>
+              <li><a class="inline-block py-1 text-left transition-colors hover:text-brand-custard" href="our-story.html">Our story</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="font-arco font-bold text-[16px] leading-none text-brand-custard">Support</h2>
+            <ul class="mt-3.5 grid gap-0.5">
+              <li><button type="button" data-toast="Reach us at care@add8nutrition.com" class="inline-block py-1 text-left transition-colors hover:text-brand-custard">Contact us</button></li>
+              <li><button type="button" data-toast="Order tracking opens after checkout" class="inline-block py-1 text-left transition-colors hover:text-brand-custard">Track order</button></li>
+              <li><button type="button" data-toast="Easy 14-day unopened pack returns" class="inline-block py-1 text-left transition-colors hover:text-brand-custard">Returns &amp; refunds</button></li>
+              <li><button type="button" data-toast="Help Centre: Mon–Sat, 9am–6pm IST" class="inline-block py-1 text-left transition-colors hover:text-brand-custard">Help centre</button></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="font-arco font-bold text-[16px] leading-none text-brand-custard">Legal</h2>
+            <ul class="mt-3.5 grid gap-0.5">
+              <li><button type="button" data-toast="Terms &amp; Conditions — ADD8 Nutraceuticals" class="inline-block py-1 text-left transition-colors hover:text-brand-custard">Terms &amp; conditions</button></li>
+              <li><button type="button" data-toast="We respect your family's privacy" class="inline-block py-1 text-left transition-colors hover:text-brand-custard">Privacy policy</button></li>
+              <li><button type="button" data-toast="Free shipping on orders above ₹999" class="inline-block py-1 text-left transition-colors hover:text-brand-custard">Shipping policy</button></li>
+              <li><button type="button" data-toast="Orders can be cancelled before dispatch" class="inline-block py-1 text-left transition-colors hover:text-brand-custard">Cancellation policy</button></li>
+            </ul>
+          </div>
+        </nav>
+
+        <div class="lg:pl-8 lg:border-l lg:border-brand-cream/20">
+          <h2 class="font-arco font-bold text-[16px] leading-none text-brand-custard text-[18px]">Stay connected</h2>
+          <p class="mt-2">Join parents getting paediatric tips, new flavours &amp; subscriber-only offers.</p>
+          <form id="newsletter-form" class="relative mt-3.5 max-w-[420px]" novalidate>
+            <input id="newsletter-email" type="email" placeholder="Enter your email" aria-label="Email address" autocomplete="email" required
+              class="h-[52px] w-full rounded-full border-0 bg-brand-paper pl-5 pr-[60px] text-[19px] text-brand-blue placeholder:text-brand-muted" />
+            <button type="submit" aria-label="Subscribe to newsletter"
+              class="absolute right-1 top-1 grid size-11 place-items-center rounded-full bg-brand-green text-brand-blue transition hover:bg-brand-custard press">
+              <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10h12M11 5l5 5-5 5"></path>
+              </svg>
+            </button>
+          </form>
+          <p id="newsletter-feedback" class="mt-2 min-h-[22px] text-[17px] text-brand-custard" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="mt-7 flex flex-col items-center gap-3 border-t border-brand-cream/20 pt-6 text-center text-[17px] lg:mt-10 lg:flex-row lg:justify-between lg:px-[72px]">
+        <p>© 2026 add8. All rights reserved.</p>
+        <p class="inline-flex items-center gap-1.5">Powered by
+          <a href="https://www.pugazhvi.com/" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-9 items-center rounded-full bg-brand-paper px-3 py-1 transition hover:scale-105">
+            <img src="assets/pugazhvi-logo.webp" alt="Pugazhvi Tech" width="72" height="24" loading="lazy" class="block h-6 w-auto" />
+          </a>
+        </p>
+        <p class="inline-flex flex-wrap items-center justify-center gap-1.5">
+          Made with
+          <svg class="size-4 text-brand-green" viewBox="0 0 24 24" role="img" aria-label="love">
+            <path fill="currentColor" d="M12 20.5s-7-4.4-8.8-9.1C2 8.2 4.2 5 7.4 5c2 0 3.5 1.1 4.6 2.6C13.1 6.1 14.6 5 16.6 5 19.8 5 22 8.2 20.8 11.4 19 16.1 12 20.5 12 20.5Z"></path>
+          </svg>
+          for healthier, happier kids · India
+        </p>
+      </div>
+    </div>
+
+    <img src="assets/leaf-cluster.webp" alt="" aria-hidden="true" loading="lazy" class="pointer-events-none absolute -left-1.5 bottom-1.5 z-[2] w-[60px] select-none lg:w-[88px]" />
+    <img src="assets/leaf-cluster.webp" alt="" aria-hidden="true" loading="lazy" class="pointer-events-none absolute -right-1.5 bottom-1.5 z-[2] w-[60px] -scale-x-100 select-none lg:w-[88px]" />
+    <svg class="pointer-events-none absolute bottom-0 left-0 block h-[22px] w-full lg:h-7" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,12 C320,30 620,2 960,18 C1180,28 1340,8 1440,14 L1440,28 L0,28 Z" fill="#FDF49B"></path>
+    </svg>
+  </footer>
+
+  <!-- OVERLAYS -->
+  <div id="overlay-backdrop" class="overlay-backdrop fixed inset-0 bg-[#211C54]/70 backdrop-blur-[2px] z-50"></div>
+
+  <!-- MOBILE DRAWER -->
+  <aside id="mobile-drawer" aria-label="Mobile Navigation" aria-hidden="true" inert
+    class="lg:hidden drawer-right fixed top-0 right-0 h-full w-[88%] max-w-[360px] bg-[#FAF8F0] z-50 flex flex-col px-[18px] py-4 overflow-y-auto">
+    <div class="flex items-center justify-between">
+      <img src="assets/add8-logo.svg" alt="add8" width="112" height="42" class="h-[26px] w-auto block" />
+      <button id="menu-close-btn" type="button" aria-label="Close menu"
+        class="w-11 h-11 rounded-full bg-[#DFDEEF] flex items-center justify-center text-[#342C80] hover:bg-[#EDE2B8] transition">
+        <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mt-5">
+      <a data-drawer-link class="w-full flex items-center justify-between px-1 py-3 border-b border-[#D3D0DC] text-[24px] leading-none text-[#342C80] hover:text-[#61BB46] transition" href="index.html#home">Home</a>
+      <a data-drawer-link class="w-full flex items-center justify-between px-1 py-3 border-b border-[#D3D0DC] text-[24px] leading-none text-[#342C80] hover:text-[#61BB46] transition" href="index.html#products">Shop All</a>
+      <a data-drawer-link class="w-full flex items-center justify-between px-1 py-3 border-b border-[#D3D0DC] text-[24px] leading-none text-[#342C80] hover:text-[#61BB46] transition" href="index.html#essentials">7 essentials</a>
+      <a data-drawer-link class="w-full flex items-center justify-between px-1 py-3 border-b border-[#D3D0DC] text-[24px] leading-none text-[#342C80] hover:text-[#61BB46] transition" href="index.html#ingredients">Ingredients</a>
+      <a data-drawer-link class="w-full flex items-center justify-between px-1 py-3 border-b border-[#D3D0DC] text-[24px] leading-none text-[#342C80] hover:text-[#61BB46] transition" href="our-story.html">Our story</a>
+      <a data-drawer-link class="w-full flex items-center justify-between px-1 py-3 border-b border-[#D3D0DC] text-[24px] leading-none text-[#342C80] hover:text-[#61BB46] transition" href="blog.html">Blog</a>
+      <a data-drawer-link class="w-full flex items-center justify-between px-1 py-3 border-b border-[#D3D0DC] text-[24px] leading-none text-[#342C80] hover:text-[#61BB46] transition" href="index.html#faqs">FAQs</a>
+    </nav>
+  </aside>
+
+  <!-- QUICK SHOP SHEET -->
+  <section id="shop-sheet" role="dialog" aria-modal="true" aria-labelledby="shop-sheet-title" aria-hidden="true" inert
+    class="sheet-bottom fixed z-50 w-full max-w-[460px] rounded-t-[28px] bg-brand-paper px-5 pb-[max(24px,env(safe-area-inset-bottom))] pt-3 text-brand-blue [font-synthesis:none] sm:p-6">
+    <div class="mx-auto mb-3 h-1 w-10 rounded-full bg-brand-line sm:hidden"></div>
+    <div class="flex items-start justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <img src="assets/prod-superfood-choco.svg" alt="" width="72" height="72" class="size-[72px] shrink-0 rounded-[20px] bg-brand-cream object-contain p-1.5" />
+        <div>
+          <h2 id="shop-sheet-title" class="font-arco text-[18px] uppercase leading-none">Superfood Drink Mix</h2>
+          <p class="mt-1.5 text-[17px] leading-[1.15] text-brand-brown">Chocolate · zero refined sugar</p>
+        </div>
+      </div>
+      <button id="shop-close-btn" type="button" aria-label="Close quick shop" class="-mr-1.5 grid size-11 shrink-0 place-items-center rounded-full bg-brand-milk transition-colors hover:bg-brand-cream">
+        <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <fieldset class="mt-5">
+      <legend class="text-[17px] leading-none">Choose a pack</legend>
+      <div class="mt-2.5 grid grid-cols-2 gap-2.5">
+        <button type="button" data-pack-option="15" aria-pressed="false" class="relative rounded-[20px] px-4 py-3 text-left transition-colors bg-brand-cream hover:bg-brand-milk">
+          <span class="block text-[19px] leading-[1.15]">15 sachets</span>
+          <span data-pack-sub class="block text-[16px] leading-[1.2] text-brand-brown">15-day trial pack</span>
+          <span class="mt-1.5 block text-[20px] leading-none tabular-nums">₹749</span>
+        </button>
+        <button type="button" data-pack-option="30" aria-pressed="true" class="relative rounded-[20px] px-4 py-3 text-left transition-colors bg-brand-blue text-brand-custard">
+          <span class="absolute -top-2.5 right-3 rounded-full bg-brand-berry px-2.5 py-0.5 text-[15px] leading-[1.2] text-brand-custard">Best value</span>
+          <span class="block text-[19px] leading-[1.15]">30 sachets</span>
+          <span data-pack-sub class="block text-[16px] leading-[1.2] text-brand-paper">30-day pack</span>
+          <span class="mt-1.5 block text-[20px] leading-none tabular-nums">₹1,299</span>
+        </button>
+      </div>
+    </fieldset>
+
+    <div class="mt-5 flex items-center gap-3">
+      <div role="group" aria-label="Quantity" class="flex h-14 items-center rounded-full border border-brand-line bg-white">
+        <button id="shop-qty-minus" type="button" aria-label="Decrease quantity" disabled class="grid size-12 place-items-center rounded-full text-[22px] leading-none transition-colors hover:bg-brand-milk disabled:opacity-40">−</button>
+        <span id="shop-qty-val" aria-live="polite" class="w-7 text-center text-[19px] leading-none tabular-nums">1</span>
+        <button id="shop-qty-plus" type="button" aria-label="Increase quantity" class="grid size-12 place-items-center rounded-full text-[22px] leading-none transition-colors hover:bg-brand-milk disabled:opacity-40">+</button>
+      </div>
+      <button id="add-to-cart-btn" type="button" class="flex min-h-14 flex-1 items-center justify-center rounded-full bg-brand-green px-5 text-[19px] text-brand-blue transition-colors hover:bg-brand-blue hover:text-brand-custard press">
+        Add to cart · ₹1,299
+      </button>
+    </div>
+  </section>
+
+  <!-- SLIDE-OVER SIDE CART DRAWER (SHARED WITH INDEX.HTML) -->
+  <aside id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true" inert
+    class="drawer-right fixed top-0 right-0 z-50 flex h-full w-full max-w-[440px] flex-col bg-brand-paper text-brand-blue [font-synthesis:none] sm:border-l sm:border-brand-line">
+    <header class="shrink-0 px-5 pb-3.5 pt-[max(16px,env(safe-area-inset-top))] border-b border-brand-line/70">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <h2 id="cart-title" class="font-arco text-[22px] uppercase leading-none">Your cart</h2>
+          <span id="cart-count-pill" class="px-2.5 py-0.5 rounded-full bg-brand-milk text-brand-blue text-[13px] hidden">0 items</span>
+        </div>
+        <button id="cart-close-btn" type="button" aria-label="Close cart" class="-mr-1.5 grid size-11 place-items-center rounded-full bg-brand-milk transition-colors hover:bg-brand-cream">
+          <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="cart-shipping-banner" class="hidden mt-3 bg-[#E8F6E3] border border-[#61BB46]/45 rounded-2xl px-3 py-2">
+        <p id="shipping-note" class="text-[14px] text-[#342C80] leading-snug">Add ₹999+ for FREE delivery!</p>
+        <div class="cart-progress-track w-full h-2 rounded-full mt-1.5">
+          <div id="cart-progress-fill" class="cart-progress-fill h-full rounded-full" style="width: 0%;"></div>
+        </div>
+        <div class="flex items-center justify-between text-[12px] text-[#676477] mt-1">
+          <span id="cart-milestone-ship">₹999 Free Delivery</span>
+          <span id="cart-milestone-bundle">₹1,799 Extra 5% Off</span>
+        </div>
+      </div>
+    </header>
+
+    <div id="cart-scroll-body" class="flex-1 overflow-y-auto px-5 py-4 space-y-4">
+      <div id="cart-items-container"></div>
+
+      <section id="cart-upsell-section" aria-label="Recommended Add-ons" class="hidden pt-3 border-t border-brand-line/80">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h4 class="text-[17px] text-brand-blue">Pair With Your Pack</h4>
+          <span class="px-2.5 py-0.5 rounded-full bg-brand-custard text-brand-blue text-[12px]">Popular Add-ons</span>
+        </div>
+        <div id="cart-upsell-track" class="h-scroll-rail no-scrollbar gap-2.5 py-0.5"></div>
+      </section>
+
+      <section id="cart-coupon-section" aria-label="Coupons and Offers" class="hidden pt-3 border-t border-brand-line/80">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h4 class="text-[17px] text-brand-blue">Coupons &amp; Offers</h4>
+          <span class="text-[13px] text-brand-muted">Tap to apply</span>
+        </div>
+
+        <div id="cart-applied-coupon-banner" class="hidden mb-2.5 rounded-xl bg-[#E8F6E3] border border-[#61BB46] px-3 py-2 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[15px] text-brand-blue truncate"><span id="cart-applied-code"></span> Applied</div>
+            <div id="cart-applied-savings-text" class="text-[13px] text-brand-green"></div>
+          </div>
+          <button id="cart-remove-coupon-btn" type="button" class="shrink-0 px-2.5 py-1 rounded-full bg-white border border-brand-line text-[13px] text-brand-brown hover:bg-brand-cream transition">Remove</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <input id="cart-coupon-input" type="text" placeholder="Enter code (e.g. SUPER150)" autocomplete="off"
+            class="checkout-input flex-1 min-w-0 px-3 py-2 rounded-xl text-[14px] uppercase tracking-wide" />
+          <button id="cart-coupon-apply-btn" type="button"
+            class="shrink-0 px-4 py-2 rounded-xl bg-brand-blue hover:bg-brand-green text-brand-custard hover:text-brand-blue text-[14px] transition press">
+            Apply
+          </button>
+        </div>
+        <p id="cart-coupon-feedback" class="hidden mt-1.5 text-[13px]"></p>
+        <div id="cart-coupon-list" class="mt-2.5 space-y-2"></div>
+      </section>
+    </div>
+
+    <div id="cart-footer-summary" class="hidden shrink-0 px-5 pt-3 pb-4 border-t border-brand-line bg-white/95 shadow-[0_-8px_24px_rgba(52,44,128,0.06)]">
+      <div id="cart-bill-panel" class="cart-bill-panel" aria-hidden="true">
+        <div class="cart-bill-panel-inner">
+          <div class="mb-2.5 rounded-2xl border border-brand-line/70 bg-brand-paper/90 px-3.5 py-2.5 space-y-1 text-[14px] text-brand-muted">
+            <div class="flex items-center justify-between pb-1 mb-1 border-b border-brand-line/60 text-[13px] text-brand-blue">
+              <span>Bill &amp; Discount Summary</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span>Total MRP</span>
+              <span id="cart-mrp" class="text-brand-blue tabular-nums">₹0</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span>Product Discount</span>
+              <span id="cart-product-discount" class="text-brand-green tabular-nums">-₹0</span>
+            </div>
+            <div id="cart-bundle-row" class="hidden flex items-center justify-between">
+              <span>Auto Bundle Discount (5%)</span>
+              <span id="cart-bundle-discount" class="text-brand-green tabular-nums">-₹0</span>
+            </div>
+            <div id="cart-coupon-row" class="hidden flex items-center justify-between">
+              <span>Coupon (<span id="cart-summary-coupon-code"></span>)</span>
+              <span id="cart-coupon-discount" class="text-brand-green tabular-nums">-₹0</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span>Delivery</span>
+              <span id="cart-delivery-fee" class="text-brand-blue tabular-nums">FREE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="cart-savings-pill" class="hidden mb-2 px-3 py-1 rounded-xl bg-brand-custard border border-brand-cream text-[14px] text-brand-blue text-center"></div>
+
+      <button id="cart-bill-toggle" type="button" aria-expanded="false" aria-controls="cart-bill-panel"
+        class="cart-bill-toggle group w-full flex items-center justify-between gap-2 rounded-2xl px-2 py-1.5 -mx-2 mb-2 text-left text-brand-blue hover:bg-brand-milk/45 transition-colors">
+        <span class="flex items-center gap-2 min-w-0">
+          <span class="text-[18px] leading-tight">Total Payable</span>
+          <span id="cart-bill-toggle-hint" class="inline-block rounded-full bg-brand-milk px-2 py-0.5 text-[12px] text-brand-blue leading-none">View bill</span>
+        </span>
+        <span class="flex items-center gap-2 shrink-0">
+          <span id="cart-subtotal" class="text-[19px] tabular-nums">₹0</span>
+          <span class="cart-bill-arrow-badge grid size-8 shrink-0 place-items-center rounded-full bg-brand-milk group-hover:bg-brand-custard text-brand-blue transition-colors">
+            <svg class="cart-bill-chevron size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12.5 10 7.5l5 5" />
+            </svg>
+          </span>
+        </span>
+      </button>
+      <button id="checkout-btn" type="button"
+        class="btn-sheen w-full py-3 rounded-full bg-brand-green hover:bg-brand-custard text-brand-blue font-display text-[17px] shadow-md press transition">
+        Proceed to Checkout →
+      </button>
+    </div>
+  </aside>
+
+  <!-- NUTRITION / STORY MODAL -->
+  <div id="story-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true" inert
+    class="modal-center fixed inset-0 z-50 m-auto h-fit max-h-[88vh] w-[calc(100%-2rem)] max-w-[520px] overflow-y-auto rounded-[28px] bg-brand-paper p-5 text-[18px] leading-[1.3] text-brand-brown shadow-2xl sm:p-8">
+    <div class="flex items-start gap-4">
+      <div class="min-w-0 flex-1">
+        <p id="modal-kicker" class="text-[16px] leading-none text-brand-muted">What's in every sachet</p>
+        <h3 id="modal-title" class="mt-2 font-arco text-[22px] text-brand-blue [text-wrap:balance] sm:text-[24px]">Nutrition facts</h3>
+      </div>
+      <button id="modal-close-btn" type="button" aria-label="Close dialog"
+        class="-mr-2 -mt-2 grid size-11 shrink-0 place-items-center rounded-full bg-brand-milk text-brand-blue transition-colors hover:bg-brand-cream">
+        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+    <div id="modal-body" class="mt-5 space-y-3"></div>
+  </div>
+
+  <!-- FLOATING BACK TO TOP -->
+  <button id="back-to-top-btn" type="button" aria-label="Back to top"
+    class="back-to-top fixed bottom-5 right-4 sm:right-6 z-40 w-11 h-11 rounded-full bg-[#342C80] hover:bg-[#61BB46] text-[#FDF49B] hover:text-[#342C80] shadow-lg border-2 border-[#EDE2B8] flex items-center justify-center press">
+    <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 15V5M5 10l5-5 5 5" />
+    </svg>
+  </button>
+
+  <!-- TOAST -->
+  <div id="toast" role="status" aria-live="polite"
+    class="toast-pill fixed bottom-5 left-1/2 z-[60] bg-[#342C80] text-[#FDF49B] border border-[#EDE2B8]/35 text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-xl whitespace-nowrap max-w-[90vw] truncate">
+  </div>
+
+  <script src="app.js?v=38"></script>
+  <script src="pdp.js?v=4"></script>
+</body>
+</html>

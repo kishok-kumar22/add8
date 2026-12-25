@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Dr. Srinivasan sample portrait">
+  <defs>
+    <radialGradient id="bg-ds" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#FFFDF2"/>
+      <stop offset="65%" stop-color="#EDE2B8"/>
+      <stop offset="100%" stop-color="#DFCFA0"/>
+    </radialGradient>
+    <linearGradient id="skin-ds" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B9805A"/>
+      <stop offset="100%" stop-color="#9E6846"/>
+    </linearGradient>
+    <linearGradient id="coat-ds" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E7E9F2"/>
+    </linearGradient>
+    <clipPath id="clip-ds"><rect width="240" height="240"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip-ds)">
+    <rect width="240" height="240" fill="url(#bg-ds)"/>
+    <!-- Soft subtle halo -->
+    <circle cx="120" cy="108" r="78" fill="#FDF49B" fill-opacity="0.35"/>
+
+    <!-- Shoulders / White Medical Coat -->
+    <path d="M26 240 C30 186 64 166 120 166 C176 166 210 186 214 240 Z" fill="url(#coat-ds)"/>
+    <!-- Light blue collared shirt inside coat -->
+    <path d="M90 168 L120 218 L150 168 L138 162 L102 162 Z" fill="#C9E2EE"/>
+    <path d="M99 162 L120 184 L106 192 L92 170 Z" fill="#DFEFF7"/>
+    <path d="M141 162 L120 184 L134 192 L148 170 Z" fill="#DFEFF7"/>
+    <!-- Coat lapels -->
+    <path d="M84 168 L108 240 L84 240 L72 192 Z" fill="#EEF0F7"/>
+    <path d="M156 168 L132 240 L156 240 L168 192 Z" fill="#EEF0F7"/>
+    <path d="M84 168 L104 202 L90 206 L74 178 Z" fill="#FFFFFF" stroke="#D7DBE8" stroke-width="1.2"/>
+    <path d="M156 168 L136 202 L150 206 L166 178 Z" fill="#FFFFFF" stroke="#D7DBE8" stroke-width="1.2"/>
+
+    <!-- Stethoscope -->
+    <path d="M82 170 C74 194 78 214 96 226" fill="none" stroke="#342C80" stroke-width="5" stroke-linecap="round"/>
+    <path d="M158 170 C166 194 162 214 148 222" fill="none" stroke="#342C80" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="147" cy="224" r="9" fill="#342C80"/>
+    <circle cx="147" cy="224" r="5" fill="#B6C0D6"/>
+    <rect x="92" y="218" width="8" height="14" rx="4" fill="#61BB46" transform="rotate(-18 96 225)"/>
+
+    <!-- Neck -->
+    <path d="M101 138 L101 168 C101 178 139 178 139 168 L139 138 Z" fill="#9B6442"/>
+    <path d="M101 138 Q120 156 139 138 L139 152 Q120 164 101 152 Z" fill="#824F31" fill-opacity="0.35"/>
+
+    <!-- Ears -->
+    <ellipse cx="75" cy="108" rx="9" ry="13" fill="#A8704D"/>
+    <ellipse cx="165" cy="108" rx="9" ry="13" fill="#A8704D"/>
+
+    <!-- Face -->
+    <path d="M77 96 C77 62 96 46 120 46 C144 46 163 62 163 96 C163 130 144 152 120 152 C96 152 77 130 77 96 Z" fill="url(#skin-ds)"/>
+    <!-- Gentle cheek warmth -->
+    <ellipse cx="94" cy="118" rx="10" ry="6" fill="#C9735B" fill-opacity="0.22"/>
+    <ellipse cx="146" cy="118" rx="10" ry="6" fill="#C9735B" fill-opacity="0.22"/>
+
+    <!-- Silver-streaked Hair -->
+    <path d="M73 98 C70 64 88 38 120 38 C152 38 170 64 167 98 C164 80 156 68 144 62 C131 56 105 56 91 64 C81 70 76 82 73 98 Z" fill="#464A57"/>
+    <path d="M84 62 C98 48 124 44 146 52 C132 50 112 52 94 64 Z" fill="#AEB4C2" fill-opacity="0.85"/>
+    <path d="M75 88 C75 76 82 68 89 66 C85 75 82 86 81 98 Z" fill="#BFC5D2" fill-opacity="0.85"/>
+    <path d="M165 88 C165 76 158 68 151 66 C155 75 158 86 159 98 Z" fill="#BFC5D2" fill-opacity="0.85"/>
+
+    <!-- Eyebrows -->
+    <path d="M90 92 Q101 87 112 91" fill="none" stroke="#4D4F59" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M128 91 Q139 87 150 92" fill="none" stroke="#4D4F59" stroke-width="3.4" stroke-linecap="round"/>
+
+    <!-- Eyes -->
+    <ellipse cx="101" cy="104" rx="4.2" ry="4.6" fill="#2A1F1B"/>
+    <circle cx="102.5" cy="102.5" r="1.4" fill="#FFFFFF"/>
+    <ellipse cx="139" cy="104" rx="4.2" ry="4.6" fill="#2A1F1B"/>
+    <circle cx="140.5" cy="102.5" r="1.4" fill="#FFFFFF"/>
+
+    <!-- Slim Glasses -->
+    <rect x="86" y="95" width="28" height="19" rx="8" fill="#FFFFFF" fill-opacity="0.14" stroke="#342C80" stroke-width="2.4"/>
+    <rect x="126" y="95" width="28" height="19" rx="8" fill="#FFFFFF" fill-opacity="0.14" stroke="#342C80" stroke-width="2.4"/>
+    <path d="M114 103 Q120 100 126 103" fill="none" stroke="#342C80" stroke-width="2.4"/>
+    <path d="M77 101 L86 102" stroke="#342C80" stroke-width="2.2"/>
+    <path d="M154 102 L163 101" stroke="#342C80" stroke-width="2.2"/>
+
+    <!-- Nose -->
+    <path d="M120 104 L118 119 Q120 123 125 120" fill="none" stroke="#7E4C2E" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Neat Mustache -->
+    <path d="M104 128 Q120 122 136 128 Q129 132 120 130 Q111 132 104 128 Z" fill="#5D616D"/>
+
+    <!-- Warm Smile -->
+    <path d="M105 133 Q120 144 135 133" fill="#FFFFFF" stroke="#6E3B25" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

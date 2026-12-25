@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="CA Aravindh Kumar S sample portrait">
+  <defs>
+    <radialGradient id="bg-ak" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#F6FCFC"/>
+      <stop offset="65%" stop-color="#DCEEEE"/>
+      <stop offset="100%" stop-color="#BDDADA"/>
+    </radialGradient>
+    <linearGradient id="skin-ak" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C18961"/>
+      <stop offset="100%" stop-color="#A46D49"/>
+    </linearGradient>
+    <clipPath id="clip-ak"><rect width="240" height="240"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip-ak)">
+    <rect width="240" height="240" fill="url(#bg-ak)"/>
+    <circle cx="120" cy="108" r="78" fill="#FFFFFF" fill-opacity="0.34"/>
+
+    <!-- Charcoal Blazer -->
+    <path d="M24 240 C30 185 66 166 120 166 C174 166 210 185 216 240 Z" fill="#323846"/>
+    <!-- Crisp White Shirt -->
+    <path d="M90 166 L120 226 L150 166 L136 160 L104 160 Z" fill="#FFFFFF"/>
+    <!-- Muted-green Tie -->
+    <path d="M114 178 L126 178 L123 190 L128 232 L120 240 L112 232 L117 190 Z" fill="#46964B"/>
+    <!-- Shirt Collar -->
+    <path d="M98 160 L120 181 L104 191 L90 170 Z" fill="#F2F5F8"/>
+    <path d="M142 160 L120 181 L136 191 L150 170 Z" fill="#F2F5F8"/>
+    <!-- Blazer Lapels -->
+    <path d="M84 166 L112 240 L92 240 L70 184 Z" fill="#41485A"/>
+    <path d="M156 166 L128 240 L148 240 L170 184 Z" fill="#41485A"/>
+
+    <!-- Neck -->
+    <path d="M102 138 L102 168 C102 178 138 178 138 168 L138 138 Z" fill="#A56F4B"/>
+    <path d="M102 138 Q120 155 138 138 L138 152 Q120 164 102 152 Z" fill="#824F31" fill-opacity="0.32"/>
+
+    <!-- Ears -->
+    <ellipse cx="76" cy="108" rx="8.5" ry="12" fill="#AD7651"/>
+    <ellipse cx="164" cy="108" rx="8.5" ry="12" fill="#AD7651"/>
+
+    <!-- Face -->
+    <path d="M78 96 C78 62 96 46 120 46 C144 46 162 62 162 96 C162 129 143 151 120 151 C97 151 78 129 78 96 Z" fill="url(#skin-ak)"/>
+
+    <!-- Light Groomed Beard -->
+    <path d="M80 112 C82 140 100 153 120 153 C140 153 158 140 160 112 C156 128 144 139 120 140 C96 139 84 128 80 112 Z" fill="#2A2429" fill-opacity="0.32"/>
+
+    <!-- Neat Dark Hair -->
+    <path d="M74 96 C72 58 91 34 120 34 C150 34 168 58 166 96 C162 76 154 62 142 58 C122 50 102 52 86 64 C78 72 76 82 74 96 Z" fill="#211D24"/>
+    <path d="M90 50 C106 38 134 38 150 50 C132 46 110 46 94 56 Z" fill="#3C3642"/>
+
+    <!-- Eyebrows -->
+    <path d="M90 93 Q101 88 112 92" fill="none" stroke="#251F24" stroke-width="3.3" stroke-linecap="round"/>
+    <path d="M128 92 Q139 88 150 93" fill="none" stroke="#251F24" stroke-width="3.3" stroke-linecap="round"/>
+
+    <!-- Eyes -->
+    <ellipse cx="101" cy="105" rx="4.2" ry="4.4" fill="#23181A"/>
+    <circle cx="102.5" cy="103.5" r="1.4" fill="#FFFFFF"/>
+    <ellipse cx="139" cy="105" rx="4.2" ry="4.4" fill="#23181A"/>
+    <circle cx="140.5" cy="103.5" r="1.4" fill="#FFFFFF"/>
+
+    <!-- Nose -->
+    <path d="M120 104 L118 119 Q120 123 124 120" fill="none" stroke="#825030" stroke-width="2.1" stroke-linecap="round"/>
+
+    <!-- Neat Mustache -->
+    <path d="M105 127 Q120 121 135 127 Q128 130 120 128.5 Q112 130 105 127 Z" fill="#2A2429" fill-opacity="0.72"/>
+
+    <!-- Reassuring Smile -->
+    <path d="M106 132 Q120 142 134 132" fill="#FFFFFF" stroke="#6E3B25" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

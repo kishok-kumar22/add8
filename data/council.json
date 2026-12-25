@@ -1,0 +1,50 @@
+[
+  {
+    "display_order": 1,
+    "name": "Dr. Srinivasan",
+    "role": "Chairperson and Chief Child Health Advisor",
+    "bio": "A paediatrician with 35 years of experience and a former State Nodal Officer for Child Health. He leads the Council, oversees paediatric safety and guides add8’s mission against hidden hunger, including our community nutrition programme with MVKS.",
+    "photo": "assets/council-dr-srinivasan.jpg",
+    "initials": "DS"
+  },
+  {
+    "display_order": 2,
+    "name": "Dr. Vijayalakshmi Samuel",
+    "role": "Head of Nutrition Science and Formulation",
+    "bio": "Head of a pharmacology department and a board-certified nutritionist with 24 years of experience. She ensures every add8 formulation is precisely dosed for each age group, meets recommended nutrient standards and is backed by science.",
+    "photo": "assets/council-dr-vijayalakshmi.jpg",
+    "initials": "VS"
+  },
+  {
+    "display_order": 3,
+    "name": "M. Victor James Edward",
+    "role": "Strategy and Commercial Advisor",
+    "bio": "He has 40 years of pharma leadership, including launching new divisions at Dr. Reddy’s and building rural business models. He steers add8’s go-to-market strategy, distribution channels and commercial growth.",
+    "photo": "assets/council-victor-edward.jpg",
+    "initials": "VE"
+  },
+  {
+    "display_order": 4,
+    "name": "Ramesh Srinivasalu",
+    "role": "Brand and Community Advisor",
+    "bio": "An MMA award-winning brand strategist who has guided over 100,000 students and parents, with deep experience in community development and public-private partnerships. He shapes add8’s brand, its outreach to parents and schools, and its community impact.",
+    "photo": "assets/council-ramesh-srinivasalu.jpg",
+    "initials": "RS"
+  },
+  {
+    "display_order": 5,
+    "name": "Dr. Uma Rajmohan",
+    "role": "Consumer Insights and Parent Education Advisor",
+    "bio": "She brings together the science of how people think and the practice of how brands earn trust. Her AC Nielsen studies of Complan and Horlicks gave her first-hand insight into how Indian parents choose health drinks. She leads add8’s parent research, educational content and institutional partnerships.",
+    "photo": "assets/council-dr-uma-rajmohan.jpg",
+    "initials": "UR"
+  },
+  {
+    "display_order": 6,
+    "name": "CA Aravindh Kumar S",
+    "role": "Finance, Governance and Compliance Advisor",
+    "bio": "A Chartered Accountant, Partner at S G & Associates mentored by Shri S. Gurumurthy and co-founder of Growth Matrix Advisors. He specialises in virtual CFO services, GST, internal controls and investment readiness for healthcare and wellness companies.",
+    "photo": "assets/council-aravindh-kumar.jpg",
+    "initials": "AK"
+  }
+]

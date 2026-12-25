@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Ramesh Srinivasalu sample portrait">
+  <defs>
+    <radialGradient id="bg-rs" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="65%" stop-color="#FDF49B"/>
+      <stop offset="100%" stop-color="#EAD86F"/>
+    </radialGradient>
+    <linearGradient id="skin-rs" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C08860"/>
+      <stop offset="100%" stop-color="#A46D49"/>
+    </linearGradient>
+    <clipPath id="clip-rs"><rect width="240" height="240"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip-rs)">
+    <rect width="240" height="240" fill="url(#bg-rs)"/>
+    <circle cx="120" cy="108" r="78" fill="#FFFFFF" fill-opacity="0.32"/>
+
+    <!-- Smart-casual Indigo Jacket -->
+    <path d="M26 240 C30 185 66 166 120 166 C174 166 210 185 214 240 Z" fill="#342C80"/>
+    <!-- Warm Off-white Shirt -->
+    <path d="M90 166 L120 220 L150 166 L138 160 L102 160 Z" fill="#FAF8F0"/>
+    <path d="M98 160 L120 182 L106 190 L92 170 Z" fill="#FFFFFF"/>
+    <path d="M142 160 L120 182 L134 190 L148 170 Z" fill="#FFFFFF"/>
+    <!-- Jacket Lapels -->
+    <path d="M84 166 L108 240 L86 240 L68 186 Z" fill="#433A99"/>
+    <path d="M156 166 L132 240 L154 240 L172 186 Z" fill="#433A99"/>
+    <!-- Small lapel accent -->
+    <circle cx="80" cy="204" r="4" fill="#61BB46"/>
+
+    <!-- Neck -->
+    <path d="M102 138 L102 168 C102 178 138 178 138 168 L138 138 Z" fill="#A66F4B"/>
+    <path d="M102 138 Q120 154 138 138 L138 152 Q120 164 102 152 Z" fill="#824F31" fill-opacity="0.3"/>
+
+    <!-- Ears -->
+    <ellipse cx="76" cy="108" rx="8.5" ry="12" fill="#AE7651"/>
+    <ellipse cx="164" cy="108" rx="8.5" ry="12" fill="#AE7651"/>
+
+    <!-- Face -->
+    <path d="M78 96 C78 62 96 46 120 46 C144 46 162 62 162 96 C162 129 143 151 120 151 C97 151 78 129 78 96 Z" fill="url(#skin-rs)"/>
+    <ellipse cx="94" cy="118" rx="9" ry="5.5" fill="#CF745D" fill-opacity="0.22"/>
+    <ellipse cx="146" cy="118" rx="9" ry="5.5" fill="#CF745D" fill-opacity="0.22"/>
+
+    <!-- Neat Dark Hair -->
+    <path d="M74 96 C71 60 90 36 120 36 C152 36 169 58 166 96 C163 76 154 62 140 58 C124 53 102 52 88 64 C78 72 76 82 74 96 Z" fill="#221E29"/>
+    <path d="M90 54 C106 42 132 42 148 54 C132 48 110 48 94 58 Z" fill="#3D374A"/>
+
+    <!-- Eyebrows -->
+    <path d="M90 91 Q101 86 112 90" fill="none" stroke="#28222B" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M128 90 Q139 86 150 91" fill="none" stroke="#28222B" stroke-width="3.2" stroke-linecap="round"/>
+
+    <!-- Eyes -->
+    <ellipse cx="101" cy="104" rx="4.2" ry="4.4" fill="#23181A"/>
+    <circle cx="102.5" cy="102.5" r="1.4" fill="#FFFFFF"/>
+    <ellipse cx="139" cy="104" rx="4.2" ry="4.4" fill="#23181A"/>
+    <circle cx="140.5" cy="102.5" r="1.4" fill="#FFFFFF"/>
+
+    <!-- Modern Eyeglasses -->
+    <rect x="85" y="94" width="30" height="20" rx="7" fill="#FFFFFF" fill-opacity="0.16" stroke="#221E29" stroke-width="2.9"/>
+    <rect x="125" y="94" width="30" height="20" rx="7" fill="#FFFFFF" fill-opacity="0.16" stroke="#221E29" stroke-width="2.9"/>
+    <path d="M115 103 L125 103" stroke="#221E29" stroke-width="2.9"/>
+    <path d="M77 101 L85 101" stroke="#221E29" stroke-width="2.6"/>
+    <path d="M155 101 L163 101" stroke="#221E29" stroke-width="2.6"/>
+
+    <!-- Nose -->
+    <path d="M120 105 L118 119 Q120 123 124 120" fill="none" stroke="#825030" stroke-width="2.1" stroke-linecap="round"/>
+
+    <!-- Warm Friendly Smile -->
+    <path d="M104 130 Q120 142 136 130" fill="#FFFFFF" stroke="#6E3B25" stroke-width="2.1" stroke-linecap="round"/>
+  </g>
+</svg>
